@@ -5,141 +5,181 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teman Suci</title>
 <meta name="description" content="Pendamping haid dan ibadah muslimah. Prototipe uji.">
-<meta name="theme-color" content="#9e2f4a">
+<meta name="theme-color" content="#e2557b">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* VOICE everyday, tender: a private companion, calm and respectful
-   IDEA a prayer-time card on a mukena-white page: one big "today" verdict, like a jadwal sholat board
-   PICTURE the cycle ring in a deep rose field, today's marker on it, verdict in the middle
-   COLOUR white ground, deep rose field (haid), sage (suci), saffron (masa subur), ink plum-black
-   TYPE Plus Jakarta Sans 800 for the verdict + Plus Jakarta Sans text
-   LAYOUT phone-first single column app, rose band with ring on top, status rows, bottom tab bar; centred 480px column on wide screens */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#241820,#f3e9ee);--mut:light-dark(#6e5c66,#b9a7b0);--line:light-dark(#eadfe4,#33262c);--panel:light-dark(#faf5f7,#1d1619);--rose:light-dark(#9e2f4a,#7a2239);--rose2:light-dark(#c94f6d,#e07791);--sage:light-dark(#2c7a68,#5cbfa6);--saf:light-dark(#c8860f,#f0b440);--warn:light-dark(#a3530a,#f2a65a)}
+/* VOICE everyday, tender: a calm private companion, Flo-simple
+   IDEA a soft blush notebook: one big "today" circle, two buttons, everything else one tap away
+   PICTURE the cycle circle on the Today screen, with a week strip above it
+   COLOUR blush ground, white cards, rose (haid), sage (suci), saffron (masa subur), plum ink
+   TYPE Plus Jakarta Sans 800 display + Plus Jakarta Sans text
+   LAYOUT phone-first 480px column; header, week strip, circle, 2 buttons, status chips, cards; bottom tabs */
+:root{color-scheme:light dark;--bg:light-dark(#fbf2f5,#140f12);--card:light-dark(#ffffff,#1f171c);--ink:light-dark(#2a1a23,#f6e9ef);--mut:light-dark(#7d6873,#b8a3ad);--line:light-dark(#f1e1e7,#33252c);--rose:light-dark(#e2557b,#ef7395);--rosed:light-dark(#b8355c,#f59ab3);--rosel:light-dark(#fde4eb,#3a1f2a);--sage:light-dark(#2f9a80,#5cc8ab);--sagel:light-dark(#dcf3ec,#16302a);--saf:light-dark(#e99a1f,#f3b54a);--safl:light-dark(#fdf0d8,#33280f);--plum:light-dark(#6b3058,#d9a1c4);--plml:light-dark(#f3e4ee,#2d1a27);--sh:0 8px 28px light-dark(rgba(184,53,92,.09),rgba(0,0,0,.35))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer}
-.app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding-bottom:76px}
-.sample{background:var(--panel);border-bottom:1px solid var(--line);padding:10px 16px;font-size:14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
-.sample button{border:1px solid var(--rose2);background:none;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--rose2);white-space:nowrap}
-.hero{background:var(--rose);color:#fff;padding:18px 16px 22px;position:relative;overflow:hidden}
-.hero.suci{background:var(--sage)}
-.hero.mandi{background:light-dark(#7b3f63,#5a2d49)}
-.hero .bgp{position:absolute;inset:0;opacity:.09;pointer-events:none}
-.hero header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;position:relative}
-.brand{font-weight:800;font-size:18px;letter-spacing:-.01em}
-.dates{font-size:13px;text-align:right;opacity:.9}
-.ringbox{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:14px auto 4px}
-.ringbox svg{position:absolute;inset:0;width:100%;height:100%}
-.center{position:absolute;inset:18%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.center .big{font-size:clamp(30px,9vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.02em}
-.center .sub{font-size:14px;opacity:.92;margin-top:4px}
-.legend{display:flex;justify-content:center;gap:14px;font-size:13px;opacity:.95;position:relative}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
-main{padding:0 16px}
-h2{font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:22px 0 10px}
-.rows{border:1px solid var(--line);border-radius:16px;margin-top:-1px;background:var(--bg)}
-.row{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
-.row:first-child{border-top:0}
-.row b{display:block;font-size:16px}
-.row span{font-size:14px;color:var(--mut)}
-.ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center}
-.ico.ok{background:color-mix(in srgb,var(--sage) 16%,transparent);color:var(--sage)}
-.ico.no{background:color-mix(in srgb,var(--rose2) 16%,transparent);color:var(--rose2)}
-.ico.wr{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
-.note{font-size:13px;color:var(--mut);margin:8px 2px 0}
-.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
-.btn{min-height:48px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-weight:600;padding:10px 12px;transition:transform .15s ease-out}
+.app{max-width:480px;margin:0 auto;min-height:100%;padding:0 16px 96px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
+.top h1{font-size:24px;line-height:1.1;margin:0;letter-spacing:-.02em}
+.top small{display:block;font-size:13px;color:var(--mut);font-weight:500}
+.icb{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center}
+.icb svg{width:22px;height:22px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:10px 0 4px;text-align:center}
+.wk{border:0;background:none;padding:6px 0;border-radius:14px;font-size:13px;color:var(--mut)}
+.wk b{display:grid;place-items:center;width:34px;height:34px;margin:4px auto 0;border-radius:50%;font-size:15px;color:var(--ink)}
+.wk.p b{background:var(--rose);color:#fff}
+.wk.pr b{border:2px dashed var(--rose)}
+.wk.f b{background:var(--safl);color:var(--ink)}
+.wk.t{background:var(--card);box-shadow:var(--sh);color:var(--ink);font-weight:700}
+.hero{position:relative;width:min(84vw,330px);aspect-ratio:1;margin:8px auto 0}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.disc{position:absolute;inset:11%;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 12%;color:#fff;background:radial-gradient(120% 120% at 30% 20%,#f58aa6,#d8406b 70%)}
+.disc.suci{background:radial-gradient(120% 120% at 30% 20%,#ffffff,#ffe9ef 75%);color:var(--plum);box-shadow:inset 0 0 0 2px #f6d2dd}
+.disc.mandi{background:radial-gradient(120% 120% at 30% 20%,#9a5a85,#6b3058 75%)}
+.disc.fert{background:radial-gradient(120% 120% at 30% 20%,#fff6e6,#fde4b5 75%);color:#6b4410}
+.disc .lb{font-size:15px;font-weight:600;opacity:.9}
+.disc .bg{font-size:clamp(34px,10vw,46px);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin:4px 0}
+.disc .sb{font-size:14px;opacity:.9}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.btn{min-height:52px;border-radius:999px;border:0;font-weight:700;font-size:16px;padding:12px 18px;background:var(--card);box-shadow:var(--sh);transition:transform .15s ease-out}
 .btn:active{transform:scale(.97)}
-.btn.pri{background:var(--rose2);border-color:var(--rose2);color:#fff}
-.btn.sg{background:var(--sage);border-color:var(--sage);color:#fff}
-.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.day:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.btn.pri{background:var(--rose);color:#fff}
+.btn.sg{background:var(--sage);color:#fff}
+.btn.gh{box-shadow:none;background:transparent;border:1.5px solid var(--line)}
+.btn.w{width:100%}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.day:focus-visible,.icb:focus-visible,.art:focus-visible,.row:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+.status{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:8px;margin-top:14px}
+.st{background:var(--card);border-radius:18px;padding:10px 8px;text-align:center;box-shadow:var(--sh)}
+.st i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;margin:0 auto 4px}
+.st i svg{width:16px;height:16px}
+.st b{display:block;font-size:14px;line-height:1.2}
+.st span{display:block;font-size:13px;color:var(--mut);line-height:1.25;margin-top:2px}
+.ok i{background:var(--sagel);color:var(--sage)}.no i{background:var(--rosel);color:var(--rosed)}.wr i{background:var(--safl);color:#a86a0a}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:var(--sh);margin-top:14px}
+.card h3{margin:0 0 4px;font-size:17px;letter-spacing:-.01em}
+.card p{margin:4px 0;color:var(--mut);font-size:15px}
+.cta{display:flex;gap:12px;align-items:center}
+.cta .btn{flex:none;min-height:44px;padding:8px 16px;font-size:15px}
+.link{border:0;background:none;color:var(--rosed);font-weight:700;padding:8px 0;font-size:15px}
+h2{font-size:21px;letter-spacing:-.02em;margin:24px 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.stats b{display:block;font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.stats small{font-size:13px;color:var(--mut)}
+.cyc{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.cyc:first-child{border-top:0}
+.cyc .d{font-size:13px;color:var(--mut);line-height:1.3}
+.cyc .d b{display:block;color:var(--ink);font-size:15px}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.bar .bp{background:var(--rose)}.bar .bf{background:var(--saf)}.bar .bn{background:transparent}
+.cyc .n{font-size:13px;color:var(--mut);margin-top:4px}
+.scrollx{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:0 -2px}
+.scrollx>*{scroll-snap-align:start;flex:none}
+.art{width:168px;border:0;text-align:left;background:var(--card);border-radius:20px;box-shadow:var(--sh);padding:0;overflow:hidden}
+.art .cv{height:96px;position:relative}
+.art .cv svg{position:absolute;inset:0;width:100%;height:100%}
+.art b{display:block;font-size:15px;line-height:1.25;padding:10px 12px 2px}
+.art small{display:block;padding:0 12px 12px;color:var(--mut);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.grid .art{width:auto}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{min-height:40px;border:1px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--bg);font-size:14px}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.card{border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;background:var(--bg)}
-.card h3{margin:0 0 4px;font-size:17px}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}
-.bar>i{display:block;height:100%;background:var(--sage);border-radius:99px}
-.num{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1}
-.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin-top:8px}
-.kv small{display:block;font-size:13px;color:var(--mut)}
+.chip{min-height:40px;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;background:var(--card);font-size:14px;font-weight:600}
+.chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#fff}
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--sh);margin:14px 0}
+.seg button{border:0;background:none;border-radius:999px;min-height:40px;font-weight:700;color:var(--mut)}
+.seg button[aria-pressed=true]{background:var(--rose);color:#fff}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin:6px 0 10px}
+.calhead b{font-size:19px}
+.nav{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);box-shadow:var(--sh);font-size:20px}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .cal .wd{font-size:13px;color:var(--mut);padding:4px 0}
-.day{aspect-ratio:1;border-radius:12px;border:1px solid transparent;background:none;font-size:15px;position:relative;display:grid;place-items:center;padding:0}
-.day.out{opacity:.35}
-.day.p{background:var(--rose2);color:#fff;font-weight:700}
-.day.pr{border:2px dashed var(--rose2)}
-.day.f{background:color-mix(in srgb,var(--saf) 22%,transparent)}
+.day{aspect-ratio:1;border-radius:50%;border:0;background:none;font-size:15px;position:relative;display:grid;place-items:center;padding:0}
+.day.p{background:var(--rose);color:#fff;font-weight:700}
+.day.pr{box-shadow:inset 0 0 0 2px var(--rose);color:var(--rosed)}
+.day.f{background:var(--safl)}
 .day.ov{box-shadow:inset 0 0 0 2px var(--saf)}
 .day.t{outline:2px solid var(--ink);outline-offset:1px}
-.day .sp{position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
-.calhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 10px}
-.calhead b{font-size:20px}
-.nav{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
-.keys{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin:12px 0}
-.keys i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+.day .dot{position:absolute;bottom:3px;width:5px;height:5px;border-radius:50%;background:var(--plum)}
+.keys{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mut);margin:12px 0 0}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.num{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;margin-top:10px}
+.kv small{display:block;font-size:13px;color:var(--mut)}
+.pbar{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:12px 0}
+.pbar i{display:block;height:100%;background:var(--sage);border-radius:99px}
 .q{display:grid;grid-template-columns:28px 1fr 36px;gap:8px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .q input{width:22px;height:22px;accent-color:var(--sage)}
 .q.done span{text-decoration:line-through;color:var(--mut)}
 .x{width:36px;height:36px;border:0;background:none;color:var(--mut);border-radius:10px}
-select,input[type=text],input[type=password],textarea{font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:44px}
-textarea{width:100%;min-height:90px}
-details{border-top:1px solid var(--line);padding:12px 0}
-summary{font-weight:600;cursor:pointer;min-height:28px}
-details p,details li{font-size:15px}
-.draft{display:inline-block;font-size:12px;font-weight:600;color:var(--warn);border:1px solid var(--warn);border-radius:999px;padding:1px 8px;margin-left:6px}
-table{border-collapse:collapse;width:100%;font-size:14px}
-th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.seg button{min-height:44px;border:0;background:var(--bg);font-size:14px;font-weight:600}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.widget{width:170px;border-radius:22px;padding:14px;color:#fff;background:var(--rose)}
-.widget.suci{background:var(--sage)}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
+select,input[type=text],input[type=password],input[type=date],textarea{font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);color:var(--ink);min-height:46px}
+textarea{width:100%;min-height:80px}
+.list{background:var(--card);border-radius:22px;box-shadow:var(--sh);margin-top:10px;overflow:hidden}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:12px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:16px}
+.row:first-child{border-top:0}
+.row span{color:var(--mut);font-size:14px;text-align:right}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--line);position:relative;flex:none;transition:background .2s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:left .2s}
+.sw.on{background:var(--rose)}.sw.on::after{left:23px}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:44px;height:44px;border-radius:50%;border:0;background:var(--rosel);color:var(--rosed);font-size:22px;font-weight:700}
+.step b{font-size:28px;min-width:48px;text-align:center}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--safl);color:#8a560a}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);box-shadow:0 -4px 20px rgba(0,0,0,.05);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom,0)}
 .tabs div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:480px}
-.tab{border:0;background:none;min-height:64px;font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-.tab[aria-current=page]{color:var(--rose2)}
-.tab svg{width:22px;height:22px}
-.foot{font-size:13px;color:var(--mut);text-align:center;padding:18px 16px 8px}
-.shade{position:fixed;inset:0;background:rgb(20 10 15/.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
+.tab{border:0;background:none;min-height:66px;font-size:13px;font-weight:600;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.tab[aria-current=page]{color:var(--rose)}
+.tab svg{width:24px;height:24px}
+.shade{position:fixed;inset:0;background:rgb(30 10 20/.45);display:none;align-items:flex-end;justify-content:center;z-index:9}
 .shade.on{display:flex}
-.sheet{background:var(--bg);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:18px 16px 24px;max-height:88%;overflow:auto}
-.sheet h3{font-size:20px;margin:0 0 6px}
-.lbl{font-size:14px;font-weight:600;margin:14px 0 8px}
-.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:14px;display:none;gap:12px;align-items:center;z-index:8;width:max-content;max-width:92vw}
+.sheet{background:var(--bg);width:100%;max-width:480px;border-radius:26px 26px 0 0;padding:10px 16px 28px;max-height:92%;overflow:auto}
+.sheet.full{max-height:100%;height:100%;border-radius:0}
+.grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-size:22px;letter-spacing:-.02em;margin:4px 0 6px}
+.lbl{font-size:15px;font-weight:700;margin:18px 0 8px}
+.shd{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.shd h3{flex:1;margin:0}
+.reader h1{font-size:28px;line-height:1.12;letter-spacing:-.02em;margin:10px 0}
+.reader p,.reader li{font-size:16px;line-height:1.65}
+.reader .src{font-size:14px;color:var(--mut)}
+.reader .src a{color:var(--rosed);overflow-wrap:anywhere}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:14px;font-size:14px;display:none;gap:12px;align-items:center;z-index:12;width:max-content;max-width:92vw}
 .toast.on{display:flex}
 .toast button{border:0;background:none;color:var(--saf);font-weight:700}
+.ob{position:fixed;inset:0;background:var(--bg);z-index:15;overflow:auto;display:none}
+.ob.on{display:block}
+.obi{max-width:480px;margin:0 auto;padding:32px 20px 40px;min-height:100%;display:flex;flex-direction:column}
+.obi h1{font-size:30px;line-height:1.1;letter-spacing:-.02em;margin:14px 0 8px}
+.obi p{color:var(--mut)}
+.dots{display:flex;gap:6px;margin-bottom:8px}.dots i{width:22px;height:5px;border-radius:9px;background:var(--line)}.dots i.on{background:var(--rose)}
+.grow{flex:1}
 .lock{position:fixed;inset:0;background:var(--rose);color:#fff;z-index:20;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px}
 .lock.on{display:flex}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}#todayDot{animation:none!important}}
-@keyframes pulse{0%,100%{r:7}50%{r:9}}
+.foot{font-size:13px;color:var(--mut);text-align:center;padding:22px 8px 0}
+@media(prefers-reduced-motion:reduce){.btn,.sw,.sw::after{transition:none}}
 </style>
 </head>
 <body>
-<div class="lock" id="lock"><div class="brand">Teman Suci</div><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:160px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:160px">Buka</button><p id="pinMsg" style="margin:0;font-size:14px"></p></div>
-<div class="app">
-  <div class="sample" id="sampleBar" hidden><span>Ini data contoh untuk dicoba.</span><button data-act="clearSample">Mulai dengan data saya</button></div>
-  <div id="view"></div>
-  <p class="foot">Prototipe uji. Aturan fikih dan medis di aplikasi ini masih rancangan dan <b>belum ditinjau ustadzah maupun bidan</b>. Data hanya tersimpan di perangkat ini. <a href="privasi.html" style="color:inherit">Kebijakan privasi</a></p>
-</div>
+<div class="lock" id="lock"><b style="font-size:22px">Teman Suci</b><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:170px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:170px">Buka</button><p id="pinMsg" style="margin:0"></p></div>
+<div class="ob" id="ob"></div>
+<div class="app"><div id="view"></div><p class="foot">Prototipe uji. Aturan fikih dan informasi kesehatan masih rancangan dan <b>belum ditinjau ustadzah maupun bidan/dokter</b>. Data hanya tersimpan di perangkat ini.</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
-  <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="4" r="2" fill="currentColor"/></svg>Hari Ini</button>
-  <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
-  <button class="tab" data-tab="ibadah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c2 3 5 4 5 8a5 5 0 0 1-10 0c0-4 3-5 5-8z"/><path d="M4 21h16"/></svg>Ibadah</button>
-  <button class="tab" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Lainnya</button>
+<button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
+<button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
+<button class="tab" data-tab="ibadah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Ibadah</button>
+<button class="tab" data-tab="insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>Wawasan</button>
 </div></nav>
 <div class="shade" id="shade"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="undoBtn">Urungkan</button></div>
 <script>
 {
-const KEY='temansuci_v1';
+const KEY='temansuci_v2';
 const pad=n=>String(n).padStart(2,'0');
 const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
@@ -147,223 +187,326 @@ const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
 const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const HR=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const fmt=s=>{const d=pd(s);return d.getDate()+' '+BLN[d.getMonth()].slice(0,3)+' '+d.getFullYear()};
+const fs=s=>{const d=pd(s);return d.getDate()+' '+BLN[d.getMonth()].slice(0,3)};
 const T=ds(new Date());
 const RAMADAN=[{h:'1446 H',s:'2025-03-01',e:'2025-03-30'},{h:'1447 H',s:'2026-02-19',e:'2026-03-19'}];
 const SHOLAT=['Subuh','Dzuhur','Ashar','Maghrib','Isya'];
-const GEJALA=['Nyeri perut','Pegal','Mules','Pusing','Kembung','Jerawat','Lemas'];
-const MOOD=['Tenang','Sensitif','Mudah emosi','Sedih','Semangat'];
+const FLOW=['Flek','Sedikit','Sedang','Banyak'];
+const GEJALA=['Kram perut','Pegal','Sakit kepala','Kembung','Nyeri payudara','Jerawat','Lemas','Mual'];
+const MOOD=['Tenang','Senang','Sensitif','Mudah marah','Sedih','Cemas'];
+const KPT=['Tidak ada','Bening/licin','Putih kental','Menggumpal','Kuning/hijau','Berbau'];
 
-function sample(){
-  return {sample:true,mode:'biasa',pin:'',
-    periods:[{s:addD(T,-91),e:addD(T,-85)},{s:addD(T,-63),e:addD(T,-57)},{s:addD(T,-34),e:addD(T,-28)},{s:addD(T,-6),e:T},{s:'2026-03-03',e:'2026-03-09'}],
-    spots:[addD(T,-2)],ghusl:{[addD(T,-91)]:1,[addD(T,-63)]:1,[addD(T,-34)]:1,'2026-03-03':1},
-    logs:{[T]:{g:['Pegal'],m:['Tenang']},[addD(T,-5)]:{g:['Nyeri perut','Mules'],m:['Sensitif'],f:'Banyak'}},
-    paid:{'1447 H':3,'1446 H':6},
-    qadha:[{id:1,t:'Dzuhur, '+fmt(addD(T,-6))+' (haid datang sebelum sempat sholat)',d:false}]};
-}
-function blank(){return {sample:false,mode:'biasa',pin:'',periods:[],spots:[],ghusl:{},logs:{},paid:{},qadha:[]}}
-let S;
-try{S=JSON.parse(localStorage.getItem(KEY))||sample()}catch(e){S=sample()}
+/* ---------- Wawasan: ditulis ulang dari rujukan, status rancangan ---------- */
+const CAT={fikih:['Fikih haid','#6b3058','#f3e4ee'],siklus:['Haid & siklus','#e2557b','#fde4eb'],intim:['Kesehatan intim','#2f9a80','#dcf3ec'],pasutri:['Suami-istri','#b8355c','#fbe0e8'],meno:['Perimenopause','#c8860f','#fdf0d8']};
+const NU='https://nu.or.id/';
+const A=[
+{id:'batas',c:'fikih',pop:1,m:3,t:'Batas haid dan suci menurut mazhab Syafi\'i',b:`<p>Dalam mazhab Syafi'i, darah disebut haid bila memenuhi tiga syarat: keluar paling sedikit sehari semalam (24 jam), tidak lebih dari 15 hari 15 malam, dan didahului masa suci paling sedikit 15 hari 15 malam.</p><p>Kebiasaan umum haid adalah 6 atau 7 hari, dan suci umumnya 23 atau 24 hari. Darah yang kurang dari 24 jam atau melebihi 15 hari tidak dihukumi haid.</p><p>Teman Suci memakai batas inilah untuk menentukan status "Hari ini".</p>`,s:[['Wanita Keluar Flek Darah Berwarna Cokelat, Apakah Dihukumi Haid? (NU Online)',NU+'syariah/wanita-keluar-flek-darah-berwarna-cokelat-apakah-dihukumi-haid-3KfQK'],['Pengertian dan Cara Menghitung Waktu Haid (NU Online)',NU+'syariah/pengertian-dan-cara-menghitung-waktu-haid-Ih8wm']]},
+{id:'flek',c:'fikih',pop:1,m:3,t:'Flek dan darah yang terputus-putus',b:`<p>Darah haid tidak selalu keluar lancar. Ada kalanya berhenti sebentar lalu muncul lagi, atau hanya berupa flek.</p><p>Pendapat yang dipegang (mu'tamad) dalam mazhab Syafi'i: selama seluruh rentangnya tidak melebihi 15 hari dan jumlah darahnya mencapai minimal 24 jam, hari-hari bersih di antaranya ikut dihitung haid. Pendapat ini dikenal sebagai <i>qaul sahb</i>.</p><p>Warna darah, termasuk cokelat atau kekuningan, tidak mengubah statusnya selama syarat haid terpenuhi.</p><p>Karena itu, bila Anda mencatat flek kurang dari 15 hari sejak awal haid, Teman Suci menganggap haid masih berlangsung.</p>`,s:[['Tentang Darah Haid dan Istihadhoh (NU Online)',NU+'bahtsul-masail/tentang-darah-haid-dan-istihadhoh-oyi7K'],['Wanita Keluar Flek Darah Berwarna Cokelat (NU Online)',NU+'syariah/wanita-keluar-flek-darah-berwarna-cokelat-apakah-dihukumi-haid-3KfQK']]},
+{id:'qadha',c:'fikih',pop:1,m:3,t:'Kapan sholat wajib diqadha saat haid mulai atau berhenti',b:`<p>Sholat yang ditinggalkan selama haid tidak perlu diganti. Namun ada dua kondisi yang membuat sholat wajib diqadha.</p><ul><li><b>Haid datang setelah masuk waktu sholat</b>, dan sebenarnya masih cukup waktu untuk sholat sebelum darah keluar. Sholat waktu itu wajib diqadha setelah suci.</li><li><b>Haid berhenti di akhir waktu</b>. Bila suci di waktu Ashar, wajib Ashar dan juga Dzuhur. Bila suci di waktu Isya, wajib Isya dan juga Maghrib.</li></ul><p>Fitur "Catat haid" menanyakan waktu sholat agar daftar qadha terisi otomatis.</p>`,s:[['Ketentuan Qadha Shalat saat Mulai dan Berhenti Haid (NU Online)',NU+'syariah/ketentuan-qadha-shalat-saat-mulai-dan-berhenti-haid-gHW40'],['Keluar Darah Haid ketika Belum Shalat, Apakah Wajib Diqadha? (NU Online)',NU+'syariah/keluar-darah-haid-ketika-belum-shalat-apakah-wajib-diqadha-seL8j']]},
+{id:'mandi',c:'fikih',m:2,t:'Tata cara mandi wajib setelah haid',b:`<p>Setelah darah benar-benar berhenti, larangan haid belum berakhir sampai mandi wajib dilakukan.</p><ol><li>Niat dalam hati menghilangkan hadas besar karena haid. Lafal yang biasa diajarkan: <i>Nawaitul ghusla liraf'il hadatsil akbari minal haidhi fardhan lillahi ta'ala</i>.</li><li>Basuh kedua tangan dan bersihkan kemaluan.</li><li>Berwudhu seperti wudhu untuk sholat.</li><li>Siram kepala hingga air sampai ke pangkal rambut.</li><li>Ratakan air ke seluruh tubuh, dimulai dari sisi kanan.</li></ol><p>Yang wajib adalah niat dan meratakan air ke seluruh tubuh. Langkah lain adalah kesempurnaan (sunnah).</p>`,s:[['Bersetubuh saat Haid Sudah Berhenti, Tapi Belum Mandi Wajib (NU Online)',NU+'syariah/bersetubuh-saat-haid-sudah-berhenti-tapi-belum-mandi-wajib-vGh14']]},
+{id:'isti',c:'fikih',m:2,t:'Istihadhah: darah lebih dari 15 hari',b:`<p>Darah yang keluar di luar batas haid disebut istihadhah atau darah penyakit. Menurut mazhab Syafi'i, perempuan istihadhah tetap wajib sholat dan puasa, tanpa perbedaan pendapat di dalam mazhab.</p><p>Caranya: bersihkan dan sumbat atau balut tempat keluarnya darah, lalu berwudhu setiap kali masuk waktu sholat.</p><p>Menentukan mana yang haid dan mana yang istihadhah bisa rumit, karena bergantung pada warna darah dan kebiasaan haid sebelumnya. Tanyakan langsung kepada ustadzah. Periksakan juga ke bidan atau dokter, karena perdarahan panjang perlu dicari penyebabnya.</p>`,s:[['Perempuan Istihadhah, Apakah Tetap Wajib Puasa? (NU Online)',NU+'ramadhan/perempuan-istihadhah-apakah-tetap-wajib-puasa-XNPwJ'],['Lima Jenis Pengalaman Perempuan Haid dalam Fiqih Thaharah (NU Online)',NU+'syariah/lima-jenis-pengalaman-perempuan-haid-dalam-fiqih-thaharah-zPax5']]},
+{id:'puasa',c:'fikih',m:2,t:'Utang puasa Ramadan karena haid',b:`<p>Perempuan haid tidak berpuasa. Berbeda dengan sholat, puasa Ramadan yang ditinggalkan wajib diganti (qadha) di hari lain.</p><p>Bila darah berhenti sebelum Subuh, puasa hari itu tetap sah walaupun mandi wajib baru dilakukan setelah Subuh, asalkan sudah berniat.</p><p>Teman Suci menghitung utang puasa dari hari haid yang jatuh di bulan Ramadan, lalu mencatat pelunasannya. Usahakan dilunasi sebelum Ramadan berikutnya.</p>`,s:[['Ketentuan Qadha Shalat saat Mulai dan Berhenti Haid (NU Online)',NU+'syariah/ketentuan-qadha-shalat-saat-mulai-dan-berhenti-haid-gHW40']]},
+{id:'normal',c:'siklus',pop:1,m:2,t:'Siklus haid normal itu berapa hari?',b:`<p>Siklus dihitung dari hari pertama haid sampai sehari sebelum haid berikutnya. Pada kebanyakan perempuan dewasa panjangnya 21 sampai 35 hari, dengan lama haid sekitar 2 sampai 7 hari.</p><p>Maju atau mundur beberapa hari masih wajar. Yang perlu diperhatikan adalah bila siklus sering di luar rentang itu, atau panjangnya berubah-ubah jauh dari bulan ke bulan.</p><p>Semakin sering Anda mencatat, semakin akurat prediksi di aplikasi ini.</p>`,s:[['What are menstrual irregularities? (NICHD, NIH)','https://www.nichd.nih.gov/health/topics/menstruation/conditioninfo/irregularities'],['Ini Perbedaan Siklus Menstruasi yang Normal dan Tidak (Halodoc)','https://www.halodoc.com/artikel/ini-perbedaan-siklus-menstruasi-yang-normal-dan-tidak']]},
+{id:'berhenti',c:'siklus',pop:1,m:3,t:'Haid tiba-tiba berhenti atau telat',b:`<p>Haid yang telat lebih dari 35 hari patut diperhatikan. Bila tidak haid selama tiga siklus berturut-turut padahal sebelumnya teratur, secara medis disebut <b>amenore sekunder</b>.</p><p>Penyebab yang paling sering:</p><ul><li>Kehamilan. Ini yang pertama perlu dipastikan, misalnya dengan test pack.</li><li>Menyusui.</li><li>Stres berat, kurang tidur, atau olahraga sangat berat.</li><li>Berat badan turun atau naik drastis.</li><li>Gangguan hormon, seperti PCOS atau masalah tiroid.</li><li>Masa menjelang menopause.</li></ul><p>Jangan minum jamu atau obat pelancar haid sebelum penyebabnya jelas. Periksakan diri ke bidan atau dokter.</p>`,s:[['Penyebab Darah Haid Sedikit dan Tidak Lancar (Halodoc)','https://www.halodoc.com/artikel/penyebab-darah-haid-sedikit-dan-tidak-lancar-yang-wajib-tahu'],['Amenorrhea (Alodokter)','https://www.alodokter.com/amenorrhea']]},
+{id:'nyeri',c:'siklus',pop:1,m:3,t:'Solusi praktis atasi nyeri haid',b:`<p>Kram perut saat haid (dismenore) umumnya terjadi karena rahim berkontraksi. Biasanya paling terasa di hari pertama dan kedua.</p><ul><li>Kompres hangat di perut bagian bawah atau punggung.</li><li>Olahraga ringan secara rutin, misalnya jalan kaki atau peregangan.</li><li>Istirahat cukup dan perbanyak minum.</li><li>Pereda nyeri yang dijual bebas boleh dipakai sesuai aturan di kemasan atau saran apoteker.</li></ul><p><b>Segera ke dokter</b> bila nyeri sangat berat sampai mengganggu aktivitas, tidak membaik dengan obat, baru muncul di usia 25 tahun ke atas, atau disertai demam, keputihan tidak normal, atau nyeri saat berhubungan.</p>`,s:[['Nyeri Haid: Gejala dan Kapan ke Dokter (Alodokter)','https://www.alodokter.com/nyeri-haid/gejala'],['7 Cara Mengatasi Nyeri Haid (Halodoc)','https://www.halodoc.com/artikel/7-cara-mengatasi-nyeri-haid-secara-alami-dan-cepat-reda']]},
+{id:'mood',c:'siklus',m:2,t:'Mood yang berubah menjelang haid',b:`<p>Beberapa hari sebelum haid, banyak perempuan merasa lebih sensitif, mudah marah, atau sedih tanpa sebab jelas. Ini bagian dari sindrom pramenstruasi (PMS), dan biasanya mereda setelah haid dimulai.</p><ul><li>Catat suasana hati di "Catat gejala" untuk melihat apakah polanya berulang setiap siklus.</li><li>Tidur cukup, kurangi kafein, dan tetap bergerak.</li><li>Beri tahu keluarga atau pasangan agar lebih memahami.</li></ul><p>Bila perubahan suasana hati sangat berat, sampai merasa putus asa atau mengganggu pekerjaan dan hubungan, bicarakan dengan dokter atau psikolog.</p>`,s:[['Perbedaan Premenopause dan Perimenopause (Hello Sehat)','https://hellosehat.com/wanita/menopause/perbedaan-premenopause-dan-perimenopause/']]},
+{id:'masalah',c:'siklus',m:2,t:'Panduan masalah haid: kapan perlu periksa',b:`<p>Periksakan diri ke bidan atau dokter bila mengalami salah satu dari ini:</p><ul><li>Siklus lebih pendek dari 21 hari atau lebih panjang dari 35 hari.</li><li>Haid lebih dari 7 hari.</li><li>Darah sangat banyak, misalnya harus mengganti pembalut setiap 1–2 jam.</li><li>Tidak haid tiga siklus berturut-turut.</li><li>Perdarahan di luar jadwal haid atau setelah berhubungan.</li><li>Nyeri sangat berat.</li></ul><p>Bawa laporan siklus dari Teman Suci (Pengaturan, lalu Laporan untuk bidan) agar pemeriksaan lebih cepat.</p>`,s:[['Ini yang Perlu Diketahui tentang Gangguan Siklus Menstruasi (Halodoc)','https://www.halodoc.com/artikel/ini-yang-perlu-diketahui-tentang-gangguan-siklus-menstruasi']]},
+{id:'keputihan',c:'intim',pop:1,m:3,t:'Keputihan: normal atau tidak?',b:`<p>Keputihan adalah cara tubuh menjaga vagina tetap bersih, lembap, dan terlindung dari infeksi. Keputihan normal bening atau putih susu, tidak berbau menyengat, dan tidak gatal. Jumlahnya bisa bertambah menjelang masa subur.</p><p>Keputihan <b>tidak normal</b> bila:</p><ul><li>Berwarna kuning, hijau, atau abu-abu.</li><li>Berbau amis atau busuk.</li><li>Menggumpal seperti ampas tahu.</li><li>Disertai gatal, perih, atau nyeri.</li></ul><p>Keputihan tidak normal bisa disebabkan infeksi jamur, bakteri, atau parasit, dan pada sebagian kecil kasus menjadi tanda masalah di rahim atau leher rahim. Periksakan ke bidan atau dokter.</p>`,s:[['Keputihan Normal >< Keputihan Tidak Normal (Kemenkes)','https://keslan.kemkes.go.id/view_artikel/2582/keputihan-normal-lt-keputihan-tidak-normal']]},
+{id:'jamur',c:'intim',m:2,t:'Infeksi jamur pada vagina',b:`<p>Infeksi jamur (kandidiasis) disebabkan jamur <i>Candida</i> yang tumbuh berlebihan. Tandanya keputihan putih kental menggumpal, gatal hebat, dan kemerahan di area kemaluan.</p><ul><li>Pakai celana dalam katun dan ganti bila lembap.</li><li>Hindari sabun pembersih kewanitaan yang berparfum dan jangan membilas ke dalam vagina (douching).</li><li>Saat haid, ganti pembalut secara rutin.</li></ul><p>Infeksi jamur perlu obat antijamur dari dokter atau bidan. Jangan menebak sendiri, karena gejalanya bisa mirip infeksi lain.</p>`,s:[['Keluar Keputihan Tanda Apa? (Halodoc)','https://www.halodoc.com/artikel/keluar-keputihan-tanda-apa-kenali-ciri-normalnya'],['Keputihan Normal >< Tidak Normal (Kemenkes)','https://keslan.kemkes.go.id/view_artikel/2582/keputihan-normal-lt-keputihan-tidak-normal']]},
+{id:'gineko',c:'intim',m:2,t:'Panduan ke bidan atau dokter kandungan',b:`<p>Memeriksakan kesehatan reproduksi itu wajar, bukan hanya saat hamil. Bidan di puskesmas bisa menjadi tempat pertama; bila perlu, Anda akan dirujuk ke dokter spesialis kandungan (Sp.OG).</p><p>Agar konsultasi lancar, siapkan:</p><ul><li>Tanggal hari pertama haid terakhir.</li><li>Rata-rata panjang siklus dan lama haid (ada di laporan Teman Suci).</li><li>Keluhan yang dirasakan, sejak kapan, dan seberapa sering.</li><li>Obat atau KB yang sedang dipakai.</li></ul><p>Anda boleh meminta diperiksa oleh tenaga kesehatan perempuan.</p>`,s:[['Ini yang Perlu Diketahui tentang Gangguan Siklus Menstruasi (Halodoc)','https://www.halodoc.com/artikel/ini-yang-perlu-diketahui-tentang-gangguan-siklus-menstruasi']]},
+{id:'boleh',c:'pasutri',intim:1,pop:1,m:2,t:'Kapan boleh berhubungan lagi setelah haid?',b:`<p>Berhubungan suami-istri saat haid hukumnya haram berdasarkan Surat Al-Baqarah ayat 222.</p><p>Menurut mayoritas ulama, termasuk mazhab Syafi'i, kebolehan kembali ada dua syarat: darah haid sudah berhenti <b>dan</b> istri sudah mandi wajib. Jadi meskipun darah sudah berhenti, tunggu sampai mandi wajib selesai.</p><p>Status "Hubungan suami-istri" di layar Hari Ini mengikuti aturan ini.</p>`,s:[['Bersetubuh saat Haid Sudah Berhenti, Tapi Belum Mandi Wajib (NU Online)',NU+'syariah/bersetubuh-saat-haid-sudah-berhenti-tapi-belum-mandi-wajib-vGh14'],['Hukum Berhubungan Suami Istri saat Haid dan Konsekuensinya (NU Online)',NU+'syariah/hukum-berhubungan-suami-istri-saat-haid-dan-konsekuensinya-xBijf']]},
+{id:'edu',c:'pasutri',intim:1,m:3,t:'Edukasi seks dalam pernikahan',b:`<p>Dalam Islam, hubungan suami-istri adalah bagian dari ibadah dan hak kedua belah pihak, bukan hanya hak suami.</p><ul><li><b>Waktu terlarang:</b> saat istri haid dan nifas, serta sebelum mandi wajib setelahnya.</li><li><b>Kerelaan:</b> hubungan yang baik dibangun di atas kerelaan dan kenyamanan kedua pihak.</li><li><b>Kebersihan:</b> buang air kecil setelah berhubungan membantu mencegah infeksi saluran kemih.</li><li><b>Kesehatan:</b> nyeri, perdarahan, atau keputihan tidak normal setelah berhubungan perlu diperiksakan.</li></ul><p>Doa sebelum berhubungan dan mandi junub setelahnya adalah bagian dari adab yang diajarkan.</p>`,s:[['Hukum Berhubungan Suami Istri saat Haid dan Konsekuensinya (NU Online)',NU+'syariah/hukum-berhubungan-suami-istri-saat-haid-dan-konsekuensinya-xBijf'],['Hukum Egois Salah Satu Pasutri dalam Hubungan Badan (NU Online)',NU+'bahtsul-masail/hukum-egois-salah-satu-pasutri-dalam-hubungan-badan-AUPf2']]},
+{id:'nikmat',c:'pasutri',intim:1,m:2,t:'Seks dan kenikmatan: hak istri juga',b:`<p>Kepuasan istri diperhatikan dalam fikih. Ulama mazhab Syafi'i menjelaskan bahwa bila suami selesai lebih dulu, makruh baginya berhenti sebelum istri juga tuntas.</p><p>Artinya, kenikmatan dalam hubungan bukan hal tabu untuk dibicarakan. Ia bagian dari mempergauli pasangan dengan baik.</p><ul><li>Luangkan waktu untuk pemanasan dan kemesraan sebelumnya.</li><li>Bicarakan apa yang nyaman dan tidak nyaman, di luar kamar dan dengan santun.</li><li>Kelelahan dan stres sangat memengaruhi gairah, untuk keduanya.</li></ul>`,s:[['Hukum Egois Salah Satu Pasutri dalam Hubungan Badan (NU Online)',NU+'bahtsul-masail/hukum-egois-salah-satu-pasutri-dalam-hubungan-badan-AUPf2']]},
+{id:'puas',c:'pasutri',intim:1,m:2,t:'Tips meningkatkan kepuasan bersama',b:`<ul><li><b>Komunikasi:</b> sampaikan keinginan dan keluhan dengan lembut; tanyakan juga perasaan pasangan.</li><li><b>Waktu yang tepat:</b> pilih saat keduanya tidak terlalu lelah.</li><li><b>Kenali siklus:</b> banyak perempuan merasakan gairah lebih tinggi di sekitar masa subur.</li><li><b>Atasi rasa tidak nyaman:</b> vagina kering, misalnya menjelang menopause atau saat menyusui, bisa dibantu pelumas berbahan dasar air.</li><li><b>Jangan abaikan nyeri:</b> nyeri saat berhubungan bukan hal yang harus ditahan. Periksakan ke dokter.</li></ul>`,s:[['Perimenopause (Hello Sehat)','https://hellosehat.com/wanita/menopause/perbedaan-premenopause-dan-perimenopause/'],['Hukum Egois Salah Satu Pasutri dalam Hubungan Badan (NU Online)',NU+'bahtsul-masail/hukum-egois-salah-satu-pasutri-dalam-hubungan-badan-AUPf2']]},
+{id:'peri',c:'meno',pop:1,m:3,t:'Perimenopause: tanda dan cara menghadapinya',b:`<p>Perimenopause adalah masa peralihan menuju menopause. Umumnya mulai di usia 40-an, kadang lebih awal, dan berakhir 12 bulan setelah haid terakhir.</p><p>Tanda yang sering muncul:</p><ul><li>Siklus jadi tidak teratur, lebih pendek atau lebih panjang.</li><li>Rasa panas tiba-tiba (hot flash) dan keringat malam.</li><li>Sulit tidur dan suasana hati naik turun.</li><li>Vagina lebih kering dan gairah berubah.</li></ul><p>Di masa ini, menentukan haid dan istihadhah bisa makin membingungkan. Terus mencatat sangat membantu, baik untuk konsultasi dengan dokter maupun bertanya kepada ustadzah.</p>`,s:[['Understanding perimenopause (Department of Health, Australia)','https://www.health.gov.au/perimenopause/understanding/perimenopause'],['Perimenopause (Alodokter)','https://www.alodokter.com/perimenopause']]}
+];
+
+/* ---------- state ---------- */
+function blank(){return {v:2,ob:0,set:{cyc:0,len:0,goal:'pantau',hideIntim:false,pin:''},periods:[],spots:[],ghusl:{},logs:{},paid:{},qadha:[]}}
+function sample(){const s=blank();s.ob=1;s.sample=1;
+ s.periods=[{s:addD(T,-91),e:addD(T,-85)},{s:addD(T,-63),e:addD(T,-57)},{s:addD(T,-34),e:addD(T,-28)},{s:addD(T,-6),e:T},{s:'2026-03-03',e:'2026-03-09'}];
+ s.spots=[addD(T,-2)];s.ghusl={[addD(T,-91)]:1,[addD(T,-63)]:1,[addD(T,-34)]:1,'2026-03-03':1};
+ s.logs={[addD(T,-5)]:{f:'Banyak',g:['Kram perut','Pegal'],m:['Sensitif']},[addD(T,-4)]:{f:'Sedang',g:['Kram perut']}};
+ s.paid={'1447 H':3,'1446 H':6};s.qadha=[{id:1,t:'Dzuhur, '+fmt(addD(T,-6))+' (haid datang sebelum sempat sholat)',d:false}];return s}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||S.v!==2)S=blank();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-let undo=null,tab='today',calM=pd(T);calM.setDate(1);
+let undo=null,tab='today',calM=pd(T),calView='cal',insCat='all';calM.setDate(1);
 
 const sorted=()=>S.periods.slice().sort((a,b)=>a.s<b.s?-1:1);
-function stats(){
-  const p=sorted();let gaps=[],lens=[];
-  for(let i=1;i<p.length;i++){const g=diff(p[i-1].s,p[i].s);if(g>=20&&g<=45)gaps.push(g)}
-  p.forEach(x=>{if(x.e)lens.push(diff(x.s,x.e)+1)});
-  const avg=a=>a.length?Math.round(a.slice(-6).reduce((x,y)=>x+y,0)/Math.min(a.length,6)):0;
-  return {cyc:avg(gaps)||28,len:avg(lens)||6,known:gaps.length};
-}
-function lastStart(){const p=sorted().filter(x=>x.s<=T);return p.length?p[p.length-1]:null}
-function predict(n=3){
-  const L=lastStart();if(!L)return [];const st=stats();let out=[],s=L.s,k=0;
-  while(out.length<n&&k<40){s=addD(s,st.cyc);k++;if(s>T||!out.length&&addD(s,st.len)>T)out.push({s,e:addD(s,st.len-1),ov:addD(s,-14)})}
-  return out;
-}
-function inPeriod(d){return S.periods.some(p=>p.s<=d&&(p.e?d<=p.e:d<=T))}
-function status(){
-  const L=lastStart();
-  if(L&&!L.e){const d=diff(L.s,T)+1;return d>15?{k:'isti',d,L}:{k:'haid',d,L}}
-  if(L&&L.e&&!S.ghusl[L.s]&&diff(L.e,T)<=15)return {k:'mandi',L};
-  return {k:'suci',L};
-}
-const IC={ok:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>',no:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>',wr:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 7v6M12 17v.5"/></svg>'};
-const row=(c,t,s)=>`<div class="row"><div class="ico ${c}">${IC[c]}</div><div><b>${t}</b><span>${s}</span></div></div>`;
-function hijri(){try{return new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return ''}}
-function star(){return `<svg class="bgp" aria-hidden="true"><defs><pattern id="st" width="56" height="56" patternUnits="userSpaceOnUse"><g fill="none" stroke="#fff" stroke-width="1.4"><rect x="14" y="14" width="28" height="28"/><rect x="14" y="14" width="28" height="28" transform="rotate(45 28 28)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#st)"/></svg>`}
+function stats(){const p=sorted();let g=[],l=[];
+ for(let i=1;i<p.length;i++){const x=diff(p[i-1].s,p[i].s);if(x>=18&&x<=45)g.push(x)}
+ p.forEach(x=>{if(x.e)l.push(diff(x.s,x.e)+1)});
+ const avg=a=>a.length?Math.round(a.slice(-6).reduce((x,y)=>x+y,0)/Math.min(a.length,6)):0;
+ const ag=avg(g),al=avg(l);
+ return {cyc:S.set.cyc||ag||S.set.cycHint||28,len:S.set.len||al||6,auto:!S.set.cyc,known:g.length,vari:g.length>1?Math.max(...g.slice(-6))-Math.min(...g.slice(-6)):0}}
+const lastStart=()=>{const p=sorted().filter(x=>x.s<=T);return p.length?p[p.length-1]:null};
+function predict(n=3){const L=lastStart();if(!L)return[];const st=stats();let out=[],s=L.s,k=0;
+ while(out.length<n&&k<60){s=addD(s,st.cyc);k++;if(addD(s,st.len-1)>=T&&(L.e||s>T))out.push({s,e:addD(s,st.len-1),ov:addD(s,-14)})}return out}
+const inPeriod=d=>S.periods.some(p=>p.s<=d&&(p.e?d<=p.e:d<=T));
+function fertile(d){const st=stats(),L=lastStart();const ovs=predict(3).map(p=>p.ov);if(L)ovs.unshift(addD(L.s,st.cyc-14));return ovs.some(o=>d>=addD(o,-5)&&d<=addD(o,1))}
+const isOv=d=>{const st=stats(),L=lastStart();return predict(3).some(p=>p.ov===d)||(L&&addD(L.s,st.cyc-14)===d)};
+const prHaid=d=>d>T&&predict(3).some(p=>d>=p.s&&d<=p.e);
+function status(){const L=lastStart();if(!L)return{k:'none'};
+ if(!L.e){const d=diff(L.s,T)+1;return d>15?{k:'isti',d,L}:{k:'haid',d,L}}
+ if(!S.ghusl[L.s]&&diff(L.e,T)<=15)return{k:'mandi',L};return{k:'suci',L}}
+const IC={ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>',no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>',wr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M12 6v8M12 18v.5"/></svg>',gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 5l-7 7 7 7"/></svg>'};
+function hijri(){try{return new Intl.DateTimeFormat('id-ID-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(new Date())}catch(e){return''}}
+const visibleA=()=>A.filter(a=>!(S.set.hideIntim&&a.intim));
 
-function ring(st){
-  const s=stats(),L=st.L,N=s.cyc,cx=100,cy=100,R=84,day=L?((diff(L.s,T))%N+N)%N:0;
-  let segs='';
-  for(let i=0;i<N;i++){
-    const a0=(i/N)*2*Math.PI-Math.PI/2+.02,a1=((i+1)/N)*2*Math.PI-Math.PI/2-.02;
-    const ovi=N-14,fert=i>=ovi-5&&i<=ovi+1,per=i<s.len;
-    const col=per?'#fff':fert?'var(--saf)':'rgba(255,255,255,.28)';
-    segs+=`<path d="M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}" style="stroke:${col}" stroke-width="${per?13:10}" fill="none"/>`;
-  }
-  const a=((day+.5)/N)*2*Math.PI-Math.PI/2;
-  return `<svg viewBox="0 0 200 200" role="img" aria-label="Lingkaran siklus, hari ke-${day+1} dari ${N}">${segs}<circle id="todayDot" cx="${cx+R*Math.cos(a)}" cy="${cy+R*Math.sin(a)}" r="8" stroke="#fff" stroke-width="3" style="fill:var(--ink);animation:pulse 2.4s ease-in-out infinite"/></svg>`;
-}
+const MOTIF={fikih:(c,l)=>`<circle cx="128" cy="44" r="30" fill="${c}"/><circle cx="142" cy="34" r="26" fill="${l}"/><circle cx="96" cy="22" r="2.5" fill="${c}"/><circle cx="108" cy="70" r="2" fill="${c}"/>`,
+ siklus:(c,l)=>`<path d="M128 10C128 10 102 42 102 60a26 26 0 0 0 52 0C154 42 128 10 128 10z" fill="${c}"/><ellipse cx="118" cy="56" rx="5" ry="9" fill="#fff" opacity=".35"/>`,
+ intim:(c,l)=>`<ellipse cx="128" cy="34" rx="12" ry="24" fill="${c}"/><ellipse cx="128" cy="34" rx="12" ry="24" fill="${c}" opacity=".6" transform="rotate(60 128 54)"/><ellipse cx="128" cy="34" rx="12" ry="24" fill="${c}" opacity=".6" transform="rotate(-60 128 54)"/><circle cx="128" cy="54" r="7" fill="${l}"/>`,
+ pasutri:(c,l)=>`<circle cx="116" cy="48" r="22" fill="none" stroke="${c}" stroke-width="7"/><circle cx="140" cy="48" r="22" fill="none" stroke="${c}" stroke-width="7" opacity=".7"/>`,
+ meno:(c,l)=>`<circle cx="128" cy="46" r="18" fill="${c}"/>${Array.from({length:8},(_,i)=>`<rect x="126" y="8" width="4" height="12" rx="2" fill="${c}" transform="rotate(${i*45} 128 46)"/>`).join('')}`};
+function cover(a){const[n,c,l]=CAT[a.c];
+ return `<svg viewBox="0 0 168 96" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g${a.id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="168" height="96" fill="url(#g${a.id})"/>${MOTIF[a.c](c,l)}<text x="12" y="86" font-size="12" font-weight="700" fill="${c}" font-family="Plus Jakarta Sans,sans-serif">${n}</text></svg>`}
+const artCard=a=>`<button class="art" data-act="read" data-id="${a.id}"><div class="cv">${cover(a)}</div><b>${esc(a.t)}</b><small>${a.m} menit baca</small></button>`;
 
-function vToday(){
-  const st=status(),pr=predict(1)[0],s=stats();
-  let big,sub,cls,rows,acts;
-  if(st.k==='haid'){big='Haid hari ke-'+st.d;sub='Mulai '+fmt(st.L.s);cls='';
-    rows=row('no','Sholat','Tidak sholat selama haid, dan tidak perlu diganti')+row('no','Puasa','Tidak berpuasa; puasa wajib diganti di hari lain')+row('no','Hubungan suami-istri','Belum boleh sampai haid selesai dan mandi wajib');
-    acts=`<button class="btn sg" data-act="stop">Darah berhenti</button><button class="btn" data-act="spot">Catat flek</button>`;}
-  else if(st.k==='isti'){big='Lebih dari 15 hari';sub='Darah sejak '+fmt(st.L.s);cls='mandi';
-    rows=row('wr','Sholat','Kemungkinan istihadhah: tetap sholat, wudhu tiap waktu sholat')+row('ok','Puasa','Tetap berpuasa')+row('wr','Perlu dipastikan','Tanyakan ke ustadzah, dan periksa ke bidan atau dokter');
-    acts=`<button class="btn sg" data-act="stop">Darah berhenti</button><button class="btn" data-act="spot">Catat flek</button>`;}
-  else if(st.k==='mandi'){big='Sudah bersih';sub='Darah berhenti '+fmt(st.L.e);cls='mandi';
-    rows=row('wr','Sholat','Sudah wajib sholat. Segera mandi wajib, lalu sholat')+row('ok','Puasa','Boleh berpuasa bila darah berhenti sebelum Subuh')+row('no','Hubungan suami-istri','Setelah mandi wajib');
-    acts=`<button class="btn pri" data-act="ghusl">Sudah mandi wajib</button><button class="btn" data-act="spot">Flek muncul lagi</button>`;}
-  else{const cd=st.L?diff(st.L.s,T)+1:0;big='Suci';sub=st.L?'Hari ke-'+cd+' siklus':'Belum ada catatan haid';cls='suci';
-    rows=row('ok','Sholat','Sholat seperti biasa')+row('ok','Puasa','Boleh berpuasa')+row('ok','Hubungan suami-istri','Boleh');
-    acts=`<button class="btn pri" data-act="start">Haid mulai hari ini</button><button class="btn" data-act="spot">Catat flek</button>`;}
-  const next=pr?Math.max(0,diff(T,pr.s)):null;
-  const lg=S.logs[T]||{};
-  return `<section class="hero ${cls}">${star()}<header><span class="brand">Teman Suci</span><span class="dates">${fmt(T)}<br>${esc(hijri())}</span></header>
-  <div class="ringbox">${ring(st)}<div class="center"><div class="big">${big}</div><div class="sub">${sub}</div></div></div>
-  <div class="legend"><span><i style="background:#fff"></i>Haid</span><span><i style="background:var(--saf)"></i>Masa subur</span><span><i style="background:var(--ink);box-shadow:0 0 0 2px #fff"></i>Hari ini</span></div></section>
-  <main><h2>Status hari ini</h2><div class="rows">${rows}</div>
-  <p class="note">Aturan rancangan, belum ditinjau ustadzah.</p>
-  <div class="acts">${acts}</div>
-  ${pr?`<div class="card" style="margin-top:16px"><h3>${next===0?'Haid diperkirakan mulai hari ini':'Haid berikutnya sekitar '+next+' hari lagi'}</h3><span class="note">Perkiraan ${fmt(pr.s)}. Masa subur ${fmt(addD(pr.ov,-5))} sampai ${fmt(addD(pr.ov,1))}. Rata-rata siklus ${s.cyc} hari${s.known?'':' (bawaan, belum cukup data)'}.</span></div>`:''}
-  <h2>Hari ini terasa</h2>
-  <div class="chips">${GEJALA.map(g=>`<button class="chip" data-act="tg" data-d="${T}" data-k="g" data-v="${g}" aria-pressed="${(lg.g||[]).includes(g)}">${g}</button>`).join('')}</div>
-  <div class="chips" style="margin-top:8px">${MOOD.map(g=>`<button class="chip" data-act="tg" data-d="${T}" data-k="m" data-v="${g}" aria-pressed="${(lg.m||[]).includes(g)}">${g}</button>`).join('')}</div>
-  </main>`;
-}
+function ring(st){const s=stats(),N=s.cyc,L=st.L,cx=100,cy=100,R=94,day=L?((diff(L.s,T))%N+N)%N:-1;let g='';
+ for(let i=0;i<N;i++){const a0=(i/N)*2*Math.PI-Math.PI/2+.03,a1=((i+1)/N)*2*Math.PI-Math.PI/2-.03,ov=N-14,fe=i>=ov-5&&i<=ov+1,pe=i<s.len;
+  const col=pe?'var(--rose)':fe?'var(--saf)':'var(--line)';
+  g+=`<path d="M${cx+R*Math.cos(a0)} ${cy+R*Math.sin(a0)} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a1)} ${cy+R*Math.sin(a1)}" style="stroke:${col}" stroke-width="7" stroke-linecap="round" fill="none"/>`}
+ if(day>=0){const a=((day+.5)/N)*2*Math.PI-Math.PI/2;g+=`<circle cx="${cx+R*Math.cos(a)}" cy="${cy+R*Math.sin(a)}" r="8" style="fill:var(--ink);stroke:var(--card)" stroke-width="3"/>`}
+ return `<svg viewBox="0 0 200 200" aria-hidden="true">${g}</svg>`}
 
-function vCal(){
-  const y=calM.getFullYear(),m=calM.getMonth(),first=new Date(y,m,1),off=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
-  const pr=predict(3),s=stats();
-  const prH=d=>pr.some(p=>d>=p.s&&d<=p.e),fert=d=>{const all=pr.slice();const L=lastStart();if(L)all.unshift({ov:addD(L.s,s.cyc-14)});return all.some(p=>d>=addD(p.ov,-5)&&d<=addD(p.ov,1))},ov=d=>{const L=lastStart();return pr.some(p=>p.ov===d)||(L&&addD(L.s,s.cyc-14)===d)};
-  let cells=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(w=>`<div class="wd">${w}</div>`).join('');
-  for(let i=0;i<off;i++)cells+='<div></div>';
-  for(let d=1;d<=days;d++){const k=ds(new Date(y,m,d));let c='day';
-    if(inPeriod(k))c+=' p';else if(k>T&&prH(k))c+=' pr';else if(fert(k))c+=' f';
-    if(ov(k))c+=' ov';if(k===T)c+=' t';
-    cells+=`<button class="${c}" data-act="day" data-d="${k}" aria-label="${fmt(k)}">${d}${S.spots.includes(k)?'<span class="sp"></span>':''}</button>`;}
-  const mt=S.mode==='hamil'?'Mode Program Hamil: masa subur adalah waktu terbaik untuk berikhtiar.':S.mode==='jarang'?'Mode Menjarangkan: prediksi kalender tidak andal untuk mencegah kehamilan. Diskusikan KB dengan bidan.':'Ketuk tanggal untuk mencatat atau mengubah.';
-  return `<main><div class="calhead"><button class="nav" data-act="mon" data-v="-1" aria-label="Bulan sebelumnya">‹</button><b>${BLN[m]} ${y}</b><button class="nav" data-act="mon" data-v="1" aria-label="Bulan berikutnya">›</button></div>
-  <div class="cal">${cells}</div>
-  <div class="keys"><span><i style="background:var(--rose2)"></i>Haid</span><span><i style="border:2px dashed var(--rose2)"></i>Perkiraan haid</span><span><i style="background:color-mix(in srgb,var(--saf) 30%,transparent)"></i>Masa subur</span><span><i style="box-shadow:inset 0 0 0 2px var(--saf)"></i>Perkiraan ovulasi</span><span><i style="background:var(--warn);border-radius:50%;width:8px;height:8px"></i>Flek</span></div>
-  <p class="note">${mt}</p></main>`;
-}
+function stChip(c,t,s){return `<div class="st ${c}"><i>${IC[c]}</i><b>${t}</b><span>${s}</span></div>`}
+function vToday(){const st=status(),pr=predict(1)[0],s=stats();let lb,bg,sb,cls='',chips;
+ const intim=!S.set.hideIntim;
+ if(st.k==='none'){lb='Selamat datang';bg='Catat haid';sb='Tekan "Catat haid" saat haid dimulai';cls='suci';chips=''}
+ else if(st.k==='haid'){lb='Haid';bg='Hari ke-'+st.d;sb='Perkiraan selesai '+fs(addD(st.L.s,s.len-1));
+  chips=stChip('no','Sholat','Tidak sholat')+stChip('no','Puasa','Ganti nanti')+(intim?stChip('no','Suami-istri','Belum boleh'):'')}
+ else if(st.k==='isti'){lb='Darah lebih dari 15 hari';bg='Istihadhah?';sb='Tetap sholat dan puasa';cls='mandi';
+  chips=stChip('wr','Sholat','Wudhu tiap waktu')+stChip('ok','Puasa','Tetap puasa')+(intim?stChip('wr','Suami-istri','Tanya ustadzah'):'')}
+ else if(st.k==='mandi'){lb='Darah berhenti';bg='Mandi wajib';sb='lalu sholat seperti biasa';cls='mandi';
+  chips=stChip('wr','Sholat','Wajib, mandi dulu')+stChip('ok','Puasa','Boleh')+(intim?stChip('no','Suami-istri','Setelah mandi'):'')}
+ else{const cd=diff(st.L.s,T)+1,n=pr?diff(T,pr.s):null,fe=fertile(T);
+  lb='Haid berikutnya';bg=n===null?'Suci':n>0?n+' hari lagi':n===0?'Hari ini':'Telat '+(-n)+' hari';sb='Hari ke-'+cd+' siklus';cls='suci';
+  if(fe){cls='fert';lb='Masa subur';sb='Haid berikutnya '+(n>0?n+' hari lagi':'segera')+' · hari ke-'+cd;bg=S.set.goal==='hamil'?'Waktu terbaik':'Peluang hamil tinggi';}
+  chips=stChip('ok','Sholat','Seperti biasa')+stChip('ok','Puasa','Boleh')+(intim?stChip('ok','Suami-istri','Boleh'):'')}
+ const d0=new Date();const wk=[-3,-2,-1,0,1,2,3].map(o=>{const k=addD(T,o),d=pd(k);let c='wk';if(inPeriod(k))c+=' p';else if(prHaid(k))c+=' pr';else if(fertile(k))c+=' f';if(o===0)c+=' t';
+  return `<button class="${c}" data-act="day" data-d="${k}" aria-label="${fmt(k)}">${o===0?'Hari ini':HR[d.getDay()]}<b>${d.getDate()}</b></button>`}).join('');
+ let ctx='';
+ if(st.k==='mandi')ctx=`<div class="card cta"><div style="flex:1"><h3>Sudah mandi wajib?</h3><p>Tekan setelah mandi agar status kembali suci.</p></div><button class="btn sg" data-act="ghusl">Sudah</button></div>`;
+ const openQ=S.qadha.filter(q=>!q.d).length;
+ if(openQ)ctx+=`<div class="card cta"><div style="flex:1"><h3>${openQ} sholat perlu diqadha</h3><p>Lihat di tab Ibadah.</p></div><button class="btn gh" data-tab="ibadah">Lihat</button></div>`;
+ const cyc=cycles().slice(0,3);
+ const hist=cyc.length?`<div class="card"><div class="shd"><h3>Siklusku</h3><button class="link" data-act="hist">Riwayat lengkap</button></div>
+  <div class="stats"><div><b>${s.cyc}</b><small>hari siklus</small></div><div><b>${s.len}</b><small>hari haid</small></div><div><b>${s.known?(s.vari<=7?'Teratur':'Bervariasi'):'–'}</b><small>pola</small></div></div>
+  <div style="margin-top:10px">${cyc.map(cycRow).join('')}</div></div>`:'';
+ const rec=pickArticles(st);
+ return `<div class="top"><div><h1>${greet()}</h1><small>${fmt(T)} · ${esc(hijri())}</small></div><button class="icb" data-act="settings" aria-label="Pengaturan">${IC.gear}</button></div>
+ ${S.sample?`<div class="card cta" style="margin-top:6px"><div style="flex:1"><h3>Ini data contoh</h3><p>Coba dulu, lalu mulai dengan data Anda.</p></div><button class="btn pri" data-act="restart">Mulai</button></div>`:''}
+ <div class="week">${wk}</div>
+ <div class="hero">${ring(st)}<div class="disc ${cls}"><div class="lb">${lb}</div><div class="bg">${bg}</div><div class="sb">${sb}</div></div></div>
+ <div class="two"><button class="btn pri" data-act="logP">Catat haid</button><button class="btn" data-act="logS" data-d="${T}">Catat gejala</button></div>
+ ${chips?`<div class="status" style="--n:${intim?3:2}">${chips}</div><button class="link" data-act="read" data-id="batas">Kenapa statusnya begini?</button>`:''}
+ ${ctx}${hist}
+ <h2>Wawasan untukmu</h2><div class="scrollx">${rec.map(artCard).join('')}</div>`}
+function greet(){const h=new Date().getHours();return h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam'}
+function pickArticles(st){const v=visibleA(),by=id=>v.find(a=>a.id===id);let ids=st.k==='haid'?['nyeri','mood','qadha']:st.k==='mandi'?['mandi','flek','boleh']:st.k==='isti'?['isti','masalah','batas']:['normal','keputihan','berhenti'];
+ const out=ids.map(by).filter(Boolean);v.filter(a=>a.pop).forEach(a=>{if(out.length<5&&!out.includes(a))out.push(a)});return out}
+
+function cycles(){const p=sorted(),out=[];for(let i=p.length-1;i>=0;i--){const x=p[i],nx=p[i+1];const len=x.e?diff(x.s,x.e)+1:diff(x.s,T)+1;const cl=nx?diff(x.s,nx.s):null;if(cl!==null&&cl>60)continue;out.push({s:x.s,len,cl,cur:!nx})}return out}
+function cycRow(c){const s=stats(),tot=Math.max(c.cl||diff(c.s,T)+1,c.len,1),scale=Math.max(tot,s.cyc);const ov=(c.cl||s.cyc)-14,fs0=Math.max(c.len,ov-5),fe=Math.min(tot,ov+2);
+ const w=n=>(n/scale*100).toFixed(1)+'%';let b=`<i class="bp" style="width:${w(Math.min(c.len,tot))}"></i>`;
+ if(fe>fs0&&c.cl){b+=`<i class="bn" style="width:${w(fs0-c.len)}"></i><i class="bf" style="width:${w(fe-fs0)}"></i>`}
+ return `<div class="cyc"><div class="d"><b>${fs(c.s)}</b>${c.cur?'Siklus berjalan':c.cl+' hari'}</div><div><div class="bar">${b}</div><div class="n">Haid ${c.len} hari${c.cl?'':' · hari ke-'+(diff(c.s,T)+1)}</div></div></div>`}
+
+function vCal(){const seg=`<div class="seg"><button data-act="cv" data-v="cal" aria-pressed="${calView==='cal'}">Kalender</button><button data-act="cv" data-v="hist" aria-pressed="${calView==='hist'}">Riwayat siklus</button></div>`;
+ if(calView==='hist'){const s=stats(),cy=cycles();return `<div class="top"><h1>Kalender</h1></div>${seg}
+  <div class="card"><div class="stats"><div><b>${s.cyc}</b><small>rata-rata siklus</small></div><div><b>${s.len}</b><small>rata-rata haid</small></div><div><b>${s.known?s.vari+' hr':'–'}</b><small>variasi siklus</small></div></div>
+  ${s.known?'':'<p style="text-align:center">Catat minimal 2 haid untuk melihat rata-rata Anda.</p>'}</div>
+  <div class="card">${cy.length?cy.map(cycRow).join(''):'<p>Belum ada catatan haid.</p>'}<div class="keys"><span><i style="background:var(--rose)"></i>Haid</span><span><i style="background:var(--saf)"></i>Perkiraan masa subur</span></div></div>
+  <button class="btn w" style="margin-top:14px" data-act="report">Laporan untuk bidan</button>`}
+ const y=calM.getFullYear(),m=calM.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ let c=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(w=>`<div class="wd">${w}</div>`).join('');for(let i=0;i<off;i++)c+='<div></div>';
+ for(let d=1;d<=days;d++){const k=ds(new Date(y,m,d));let cl='day';if(inPeriod(k))cl+=' p';else if(prHaid(k))cl+=' pr';else if(fertile(k))cl+=' f';if(isOv(k))cl+=' ov';if(k===T)cl+=' t';
+  const lg=S.logs[k];c+=`<button class="${cl}" data-act="day" data-d="${k}" aria-label="${fmt(k)}">${d}${(lg&&(lg.g||lg.m||lg.f||lg.k))||S.spots.includes(k)?'<span class="dot"></span>':''}</button>`}
+ const mt=S.set.goal==='hamil'?'Mode Program Hamil: masa subur adalah waktu terbaik untuk berikhtiar.':S.set.goal==='jarang'?'Prediksi kalender tidak andal untuk mencegah kehamilan. Diskusikan KB dengan bidan.':'Ketuk tanggal untuk mencatat atau mengubah haid.';
+ return `<div class="top"><h1>Kalender</h1></div>${seg}<div class="card"><div class="calhead"><button class="nav" data-act="mon" data-v="-1" aria-label="Bulan sebelumnya">‹</button><b>${BLN[m]} ${y}</b><button class="nav" data-act="mon" data-v="1" aria-label="Bulan berikutnya">›</button></div><div class="cal">${c}</div>
+ <div class="keys"><span><i style="background:var(--rose)"></i>Haid</span><span><i style="box-shadow:inset 0 0 0 2px var(--rose)"></i>Perkiraan haid</span><span><i style="background:var(--safl);box-shadow:inset 0 0 0 1px var(--saf)"></i>Masa subur</span><span><i style="background:var(--plum);width:6px;height:6px"></i>Ada catatan</span></div></div><p class="sub" style="margin-top:12px">${mt}</p>`}
 
 function owed(r){let n=0;S.periods.forEach(p=>{const e=p.e||T;for(let d=p.s;d<=e;d=addD(d,1))if(d>=r.s&&d<=r.e)n++});return n}
-function vIbadah(){
-  const cards=RAMADAN.slice().reverse().map(r=>{const o=owed(r),p=Math.min(S.paid[r.h]||0,o),left=o-p;
-    return `<div class="card"><h3>Ramadan ${r.h}</h3><span class="note">${fmt(r.s)} sampai ${fmt(r.e)} (perkiraan, mengikuti sidang isbat)</span>
-    <div class="kv"><div><div class="num">${o}</div><small>hari utang</small></div><div><div class="num">${p}</div><small>sudah diganti</small></div><div><div class="num" style="color:${left?'var(--rose2)':'var(--sage)'}">${left}</div><small>sisa</small></div></div>
-    <div class="bar"><i style="width:${o?p/o*100:100}%"></i></div>
-    ${o?`<div class="acts" style="margin-top:6px"><button class="btn sg" data-act="paid" data-h="${r.h}" data-v="1" ${left?'':'disabled'}>+1 hari diganti</button><button class="btn" data-act="paid" data-h="${r.h}" data-v="-1" ${p?'':'disabled'}>Kurangi</button></div>`:'<p class="note">Tidak ada haid tercatat di Ramadan ini.</p>'}</div>`}).join('');
-  const qs=S.qadha.map(q=>`<div class="q ${q.d?'done':''}"><input type="checkbox" data-act="qd" data-id="${q.id}" ${q.d?'checked':''} aria-label="Sudah diqadha"><span>${esc(q.t)}</span><button class="x" data-act="qx" data-id="${q.id}" aria-label="Hapus">✕</button></div>`).join('')||'<p class="note">Belum ada sholat yang perlu diqadha.</p>';
-  return `<main><h2>Utang puasa Ramadan</h2><p class="note" style="margin-bottom:12px">Dihitung otomatis dari catatan haid yang jatuh di bulan Ramadan.</p>${cards}
-  <h2>Sholat yang perlu diqadha</h2><div class="card">${qs}
-  <div class="lbl">Tambah sendiri</div><div style="display:flex;gap:8px;flex-wrap:wrap"><select id="qSh">${SHOLAT.map(x=>`<option>${x}</option>`).join('')}</select><button class="btn" data-act="qadd">Tambah</button></div></div>
-  <p class="note">Daftar ini terisi otomatis saat Anda mencatat haid mulai atau berhenti di tengah waktu sholat.</p></main>`;
-}
+function vIbadah(){const cards=RAMADAN.slice().reverse().map(r=>{const o=owed(r),p=Math.min(S.paid[r.h]||0,o),l=o-p;
+ return `<div class="card"><h3>Ramadan ${r.h}</h3><p>${fs(r.s)} – ${fmt(r.e)} (perkiraan)</p><div class="kv"><div><div class="num">${o}</div><small>hari utang</small></div><div><div class="num">${p}</div><small>sudah diganti</small></div><div><div class="num" style="color:${l?'var(--rose)':'var(--sage)'}">${l}</div><small>sisa</small></div></div>
+ <div class="pbar"><i style="width:${o?p/o*100:100}%"></i></div>${o?`<div class="two" style="margin:0"><button class="btn sg" data-act="paid" data-h="${r.h}" data-v="1" ${l?'':'disabled'}>+1 hari diganti</button><button class="btn gh" data-act="paid" data-h="${r.h}" data-v="-1" ${p?'':'disabled'}>Kurangi</button></div>`:'<p>Tidak ada haid tercatat di Ramadan ini.</p>'}</div>`}).join('');
+ const qs=S.qadha.map(q=>`<div class="q ${q.d?'done':''}"><input type="checkbox" data-act="qd" data-id="${q.id}" ${q.d?'checked':''} aria-label="Sudah diqadha"><span>${esc(q.t)}</span><button class="x" data-act="qx" data-id="${q.id}" aria-label="Hapus">✕</button></div>`).join('')||'<p>Belum ada sholat yang perlu diqadha.</p>';
+ return `<div class="top"><h1>Ibadah</h1></div><h2>Utang puasa Ramadan</h2><p class="sub">Dihitung otomatis dari hari haid yang jatuh di bulan Ramadan.</p>${cards}
+ <h2>Sholat yang perlu diqadha</h2><p class="sub">Terisi otomatis saat haid mulai atau berhenti di tengah waktu sholat.</p><div class="card">${qs}<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><select id="qSh">${SHOLAT.map(x=>`<option>${x}</option>`).join('')}</select><button class="btn gh" data-act="qadd">Tambah sendiri</button></div></div>
+ <button class="link" data-act="read" data-id="qadha">Pelajari aturan qadha sholat</button>`}
 
-function vMore(){
-  const p=sorted(),st=status(),s=stats();
-  const rows=p.slice().reverse().map((x,i,a)=>{const nx=p[p.indexOf(x)+1];return `<tr><td>${fmt(x.s)}</td><td class="n">${x.e?diff(x.s,x.e)+1+' hr':'berjalan'}</td><td class="n">${nx?diff(x.s,nx.s)+' hr':'–'}</td></tr>`}).join('');
-  const wcls=st.k==='suci'?'suci':'';
-  return `<main><h2>Masa subur</h2><div class="seg">${[['biasa','Biasa'],['hamil','Program hamil'],['jarang','Menjarangkan']].map(([k,l])=>`<button data-act="mode" data-v="${k}" aria-pressed="${S.mode===k}">${l}</button>`).join('')}</div>
-  <p class="note">Perkiraan ovulasi dihitung 14 hari sebelum haid berikutnya. Bukan alat kontrasepsi.</p>
-  <h2>Riwayat siklus</h2><div class="card" style="overflow-x:auto"><table><thead><tr><th>Mulai</th><th class="n">Lama haid</th><th class="n">Panjang siklus</th></tr></thead><tbody>${rows||'<tr><td colspan="3">Belum ada catatan.</td></tr>'}</tbody></table>
-  <p class="note">Rata-rata: siklus ${s.cyc} hari, haid ${s.len} hari.</p><button class="btn" data-act="report" style="width:100%;margin-top:8px">Salin laporan untuk bidan</button></div>
-  <h2>Panduan singkat</h2>
-  <details><summary>Kapan haid dianggap selesai?<span class="draft">Draf</span></summary><p>Haid selesai ketika darah benar-benar berhenti, ditandai keluarnya cairan bening atau kapas yang dimasukkan tetap bersih. Menurut mazhab Syafi'i, haid paling sedikit sehari semalam dan paling lama 15 hari.</p></details>
-  <details><summary>Tata cara mandi wajib<span class="draft">Draf</span></summary><ol><li>Niat dalam hati: <i>Nawaitul ghusla liraf'il hadatsil akbari minal haidhi fardhan lillahi ta'ala</i>.</li><li>Basuh kedua tangan, bersihkan kemaluan.</li><li>Berwudhu seperti untuk sholat.</li><li>Siram kepala tiga kali sampai ke pangkal rambut.</li><li>Ratakan air ke seluruh tubuh, mulai dari sisi kanan.</li></ol></details>
-  <details><summary>Flek muncul lagi setelah bersih<span class="draft">Draf</span></summary><p>Di aplikasi ini, flek yang muncul lagi sebelum 15 hari sejak awal haid dihitung sebagai bagian dari haid. Ini aturan sementara yang sedang ditinjau. Jika ragu, tanyakan ustadzah.</p></details>
-  <details><summary>Suci di tengah waktu sholat<span class="draft">Draf</span></summary><p>Bila haid berhenti di waktu Ashar, wajib sholat Ashar dan juga mengganti Dzuhur. Bila berhenti di waktu Isya, wajib Isya dan juga mengganti Maghrib.</p></details>
-  <details><summary>Kapan perlu ke bidan atau dokter?<span class="draft">Draf</span></summary><p>Bila haid lebih dari 15 hari, siklus kurang dari 21 atau lebih dari 35 hari selama beberapa bulan, darah sangat banyak, atau nyeri sangat berat.</p></details>
-  <h2>Privasi</h2><div class="card"><h3>Data hanya di perangkat ini</h3><p class="note">Tanpa akun, tanpa iklan, tanpa pelacak.</p>
-  <div class="lbl">Kunci dengan PIN</div><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" id="pinSet" inputmode="numeric" maxlength="6" placeholder="${S.pin?'PIN aktif':'4–6 angka'}" style="width:150px"><button class="btn" data-act="pin">${S.pin?'Ganti PIN':'Pasang PIN'}</button>${S.pin?'<button class="btn" data-act="pinoff">Matikan</button>':''}</div>
-  <div class="lbl">Cadangan</div><p class="note" style="margin-top:0">Salin kode cadangan dan simpan di tempat aman. Tempel kembali untuk memulihkan.</p>
-  <div class="acts"><button class="btn" data-act="bk">Salin cadangan</button><button class="btn" data-act="rs">Pulihkan</button></div><textarea id="bkTxt" placeholder="Tempel kode cadangan di sini" style="margin-top:10px"></textarea></div>
-  <h2>Widget layar utama</h2><div class="widget ${wcls}"><div style="font-size:13px;opacity:.9">Teman Suci</div><div style="font-size:22px;font-weight:800;line-height:1.1;margin:6px 0">${st.k==='haid'?'Haid hari ke-'+st.d:st.k==='mandi'?'Mandi wajib dulu':st.k==='isti'?'Tanya ustadzah':'Suci'}</div><div style="font-size:13px">${st.k==='suci'?'Sholat & puasa seperti biasa':st.k==='mandi'?'Lalu sholat':'Tidak sholat & puasa'}</div></div><p class="note">Pratinjau. Widget sungguhan hadir di versi aplikasi Android.</p>
-  <button class="btn" data-act="reset" style="width:100%;margin:20px 0 0">Hapus semua data</button></main>`;
-}
+function vInsight(){const v=visibleA();const cats=[['all','Semua'],['pop','Terpopuler'],...Object.entries(CAT).filter(([k])=>!(S.set.hideIntim&&k==='pasutri')).map(([k,x])=>[k,x[0]])];
+ const list=insCat==='all'?v:insCat==='pop'?v.filter(a=>a.pop):v.filter(a=>a.c===insCat);
+ return `<div class="top"><div><h1>Wawasan</h1><small>${v.length} artikel · semua masih rancangan</small></div></div><div class="scrollx" style="margin-top:6px">${cats.map(([k,n])=>`<button class="chip" data-act="ic" data-v="${k}" aria-pressed="${insCat===k}">${n}</button>`).join('')}</div>
+ <div class="grid">${list.map(artCard).join('')}</div>${S.set.hideIntim?'<p class="sub" style="margin-top:14px">Konten seputar hubungan suami-istri disembunyikan. Ubah di Pengaturan.</p>':''}`}
 
-function render(){
-  document.getElementById('sampleBar').hidden=!S.sample;
-  document.getElementById('view').innerHTML={today:vToday,cal:vCal,ibadah:vIbadah,more:vMore}[tab]();
-  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
-}
+function render(){document.getElementById('view').innerHTML={today:vToday,cal:vCal,ibadah:vIbadah,insight:vInsight}[tab]();
+ document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'))}
 function snap(){undo=JSON.stringify(S)}
-function copy(txt,ok){const fb=()=>{const t=document.getElementById('bkTxt');if(t){t.value=txt;t.focus();t.select()}toast('Teks ada di kotak di bawah, salin manual.',false)};try{navigator.clipboard.writeText(txt).then(()=>toast(ok,false),fb)}catch(err){fb()}}
 function toast(m,u=true){document.getElementById('toastMsg').textContent=m;document.getElementById('undoBtn').hidden=!u;const t=document.getElementById('toast');t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4500)}
-function commit(m){S.sample=S.sample&&true;save();render();if(m)toast(m)}
+function commit(m,u=true){S.sample=S.sample&&1;save();render();if(m)toast(m,u)}
+function copy(txt,ok){const fb=()=>{const t=document.getElementById('cpTxt');if(t){t.value=txt;t.focus();t.select()}toast('Salin manual dari kotak teks.',false)};try{navigator.clipboard.writeText(txt).then(()=>toast(ok,false),fb)}catch(e){fb()}}
 const shade=document.getElementById('shade'),sheet=document.getElementById('sheet');
-function open(h){sheet.innerHTML=h;shade.classList.add('on');const f=sheet.querySelector('button');f&&f.focus()}
+function open(h,full){sheet.className='sheet'+(full?' full':'');sheet.innerHTML=(full?'':'<div class="grab"></div>')+h;shade.classList.add('on');sheet.scrollTop=0}
 function close(){shade.classList.remove('on')}
-let nextQ=()=>Math.max(0,...S.qadha.map(q=>q.id))+1;
+const nextQ=()=>Math.max(0,...S.qadha.map(q=>q.id))+1;
 
-function askTime(kind){
-  const title=kind==='start'?'Haid mulai di waktu sholat apa?':'Darah berhenti di waktu sholat apa?';
-  const help=kind==='start'?'Pilih waktu sholat saat darah keluar, lalu jawab apakah sholat waktu itu sudah ditunaikan.':'Ini menentukan sholat mana yang wajib ditunaikan dan diganti.';
-  open(`<h3>${title}</h3><p class="note">${help}</p><div class="chips" style="margin-top:12px">${SHOLAT.map(x=>`<button class="chip" data-act="pickT" data-k="${kind}" data-v="${x}">${x}</button>`).join('')}</div>
-  ${kind==='start'?'<label style="display:flex;gap:10px;align-items:center;margin-top:16px;font-size:15px"><input type="checkbox" id="sudah" style="width:22px;height:22px"> Sholat waktu itu sudah saya tunaikan</label>':''}
-  <div class="acts"><button class="btn" data-act="pickT" data-k="${kind}" data-v="">Lewati</button><button class="btn" data-act="close">Batal</button></div>`);
-}
-function dayEditor(d){
-  const lg=S.logs[d]||{},inP=inPeriod(d),isStart=S.periods.some(p=>p.s===d);
-  open(`<h3>${fmt(d)}</h3><p class="note">${inP?'Tercatat haid':'Tidak tercatat haid'}</p>
-  <div class="acts">${isStart?`<button class="btn" data-act="delP" data-d="${d}">Hapus haid ini</button>`:`<button class="btn" data-act="markS" data-d="${d}">Haid mulai di sini</button>`}<button class="btn" data-act="markE" data-d="${d}">Haid berakhir di sini</button></div>
-  <div class="lbl">Banyaknya darah</div><div class="chips">${['Sedikit','Sedang','Banyak'].map(x=>`<button class="chip" data-act="flow" data-d="${d}" data-v="${x}" aria-pressed="${lg.f===x}">${x}</button>`).join('')}<button class="chip" data-act="spotD" data-d="${d}" aria-pressed="${S.spots.includes(d)}">Flek</button></div>
-  <div class="lbl">Gejala</div><div class="chips">${GEJALA.map(g=>`<button class="chip" data-act="tg" data-d="${d}" data-k="g" data-v="${g}" aria-pressed="${(lg.g||[]).includes(g)}">${g}</button>`).join('')}</div>
-  <div class="lbl">Suasana hati</div><div class="chips">${MOOD.map(g=>`<button class="chip" data-act="tg" data-d="${d}" data-k="m" data-v="${g}" aria-pressed="${(lg.m||[]).includes(g)}">${g}</button>`).join('')}</div>
-  <button class="btn pri" data-act="close" style="width:100%;margin-top:18px">Selesai</button>`);
-}
+/* ---------- sheets ---------- */
+let tmp={};
+function logPeriod(){const st=status();tmp={d:T,w:''};
+ if(st.k==='haid'||st.k==='isti'){open(`<h3>Haid sudah berhenti?</h3><p class="sub">Pilih waktu sholat saat darah berhenti. Ini menentukan sholat mana yang wajib ditunaikan dan diqadha.</p>
+  <div class="chips">${SHOLAT.map(x=>`<button class="chip" data-act="stopW" data-v="${x}">${x}</button>`).join('')}</div>
+  <button class="btn w gh" style="margin-top:16px" data-act="stopW" data-v="">Berhenti, waktu tidak ingat</button><button class="btn w" style="margin-top:10px" data-act="close">Belum, masih haid</button>
+  <button class="link" data-act="read" data-id="qadha">Kenapa ditanya waktu sholat?</button>`);return}
+ if(st.k==='mandi'){open(`<h3>Darah sudah berhenti</h3><p class="sub">Langkah berikutnya mandi wajib. Kalau darah atau flek muncul lagi, catat di sini.</p>
+  <button class="btn w sg" data-act="ghusl">Saya sudah mandi wajib</button><button class="btn w gh" style="margin-top:10px" data-act="spot">Darah/flek muncul lagi</button><button class="link" data-act="read" data-id="flek">Bagaimana hukum flek yang muncul lagi?</button>`);return}
+ open(`<h3>Kapan haid dimulai?</h3><div class="chips" id="dch">${[[T,'Hari ini'],[addD(T,-1),'Kemarin'],[addD(T,-2),'2 hari lalu']].map(([d,l])=>`<button class="chip" data-act="pickD" data-v="${d}" aria-pressed="${d===T}">${l}</button>`).join('')}</div>
+ <div class="lbl">Atau pilih tanggal</div><input type="date" id="dIn" max="${T}" value="${T}">
+ <div class="lbl">Di waktu sholat apa? <span class="sub">(opsional)</span></div><div class="chips">${SHOLAT.map(x=>`<button class="chip" data-act="pickW" data-v="${x}" aria-pressed="false">${x}</button>`).join('')}</div>
+ <label style="display:flex;gap:10px;align-items:center;margin-top:14px"><input type="checkbox" id="sudah" style="width:22px;height:22px;accent-color:var(--rose)"> Sholat waktu itu sudah saya tunaikan</label>
+ <button class="btn w pri" style="margin-top:20px" data-act="startSave">Simpan</button>`)}
+function logSym(d){const lg=S.logs[d]||{};const grp=(k,arr,sel)=>arr.map(x=>`<button class="chip" data-act="tg" data-d="${d}" data-k="${k}" data-v="${x}" aria-pressed="${k==='f'||k==='k'?sel===x:(sel||[]).includes(x)}">${x}</button>`).join('');
+ const inP=inPeriod(d),isStart=S.periods.some(p=>p.s===d);
+ open(`<div class="shd"><h3>${d===T?'Hari ini':fmt(d)}</h3><button class="btn pri" style="min-height:40px;padding:6px 16px" data-act="close">Selesai</button></div>
+ <p class="sub">${inP?'Tercatat haid':'Tidak tercatat haid'}</p>
+ ${d!==T||!inP?`<div class="two" style="margin:8px 0">${isStart?`<button class="btn gh" data-act="delP" data-d="${d}">Hapus haid ini</button>`:`<button class="btn gh" data-act="markS" data-d="${d}">Haid mulai di sini</button>`}<button class="btn gh" data-act="markE" data-d="${d}">Haid berakhir di sini</button></div>`:''}
+ <div class="lbl">Darah</div><div class="chips">${grp('f',FLOW,lg.f)}</div>
+ <div class="lbl">Gejala</div><div class="chips">${grp('g',GEJALA,lg.g)}</div>
+ <div class="lbl">Suasana hati</div><div class="chips">${grp('m',MOOD,lg.m)}</div>
+ <div class="lbl">Keputihan</div><div class="chips">${grp('k',KPT,lg.k)}</div>
+ ${lg.k&&['Menggumpal','Kuning/hijau','Berbau'].includes(lg.k)?'<div class="card"><h3>Keputihan ini perlu diperhatikan</h3><p>Bisa menjadi tanda infeksi. Periksakan ke bidan atau dokter.</p><button class="link" data-act="read" data-id="keputihan">Baca selengkapnya</button></div>':''}`)}
+function reader(id){const a=A.find(x=>x.id===id);if(!a)return;const[n,c]=CAT[a.c];const rev=a.c==='fikih'?'ustadzah':a.c==='pasutri'?'ustadzah & dokter':'bidan/dokter';
+ open(`<div class="shd"><button class="icb" data-act="close" aria-label="Tutup">${IC.back}</button><span style="flex:1"></span></div><div class="reader"><span class="tag">Rancangan, menunggu tinjauan ${rev}</span><p style="color:${c};font-weight:700;margin:14px 0 0">${n} · ${a.m} menit baca</p><h1>${esc(a.t)}</h1>${a.b}
+ <div class="card"><h3>Rujukan</h3><ul class="src">${a.s.map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join('')}</ul></div></div>`,true)}
+function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></span>`;
+ open(`<div class="shd"><button class="icb" data-act="close" aria-label="Tutup">${IC.back}</button><h3>Pengaturan</h3></div>
+ <div class="lbl">Siklus & laporan</div><div class="list">
+  <button class="row" data-act="setCyc">Panjang siklus<span>${s.cyc} hari${S.set.cyc?'':' (otomatis)'}</span></button>
+  <button class="row" data-act="setLen">Lama haid<span>${s.len} hari${S.set.len?'':' (otomatis)'}</span></button>
+  <button class="row" data-act="setGoal">Tujuan<span>${{pantau:'Pantau siklus',hamil:'Program hamil',jarang:'Menjarangkan kehamilan'}[S.set.goal]}</span></button>
+  <button class="row" data-act="hist">Riwayat siklus<span>›</span></button>
+  <button class="row" data-act="report">Laporan untuk bidan<span>›</span></button></div>
+ <div class="lbl">Ibadah & konten</div><div class="list">
+  <div class="row">Mazhab<span>Syafi'i</span></div>
+  <button class="row" data-act="tgIntim" role="switch" aria-checked="${S.set.hideIntim}">Sembunyikan konten suami-istri${sw(S.set.hideIntim)}</button></div>
+ <p class="sub" style="margin-top:6px">Menyembunyikan artikel seputar hubungan suami-istri dan status "Suami-istri" di layar Hari Ini.</p>
+ <div class="lbl">Privasi & keamanan</div><div class="list">
+  <button class="row" data-act="pinSet">Kunci dengan PIN<span>${S.set.pin?'Aktif':'Mati'}</span></button>
+  <button class="row" data-act="backup">Cadangan & pulihkan<span>›</span></button>
+  <a class="row" href="privasi.html" style="color:inherit;text-decoration:none">Kebijakan privasi<span>›</span></a>
+  <button class="row" data-act="reset" style="color:var(--rosed)">Hapus semua data<span></span></button></div>
+ <p class="sub" style="margin-top:6px">Data hanya tersimpan di perangkat ini. Tanpa akun, iklan, atau pelacak.</p>
+ <div class="lbl">Bantuan</div><div class="list">
+  <button class="row" data-act="help">Cara memakai Teman Suci<span>›</span></button>
+  <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
+  <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button>
+  <a class="row" href="https://github.com/infonugroho-web/teman-suci/issues" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Kirim masukan<span>›</span></a></div>
+ <p class="foot">Teman Suci v0.2 · prototipe uji</p>`,true)}
+function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
+ <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
+function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
+ open(`<h3>Laporan untuk bidan</h3><p class="sub">Tunjukkan atau kirim ke bidan/dokter saat konsultasi.</p><textarea id="cpTxt" rows="10" readonly>${esc(txt)}</textarea><button class="btn w pri" style="margin-top:12px" data-act="cpRep">Salin laporan</button>`);tmp.rep=txt}
+function help(){open(`<div class="shd"><button class="icb" data-act="close" aria-label="Tutup">${IC.back}</button><h3>Cara memakai</h3></div><div class="reader">
+ <details open><summary><b>1. Catat haid</b></summary><p>Tekan <b>Catat haid</b> saat haid dimulai, dan tekan lagi saat darah berhenti. Aplikasi menanyakan waktu sholat agar sholat yang wajib diqadha tercatat otomatis.</p></details>
+ <details><summary><b>2. Mandi wajib</b></summary><p>Setelah darah berhenti, status berubah menjadi "Mandi wajib". Tekan <b>Sudah</b> setelah mandi, dan status kembali suci.</p></details>
+ <details><summary><b>3. Catat gejala</b></summary><p>Catat banyaknya darah, gejala, suasana hati, dan keputihan. Catatan ini membantu Anda dan bidan melihat pola.</p></details>
+ <details><summary><b>4. Ibadah</b></summary><p>Tab Ibadah menghitung utang puasa Ramadan dan daftar sholat yang perlu diqadha.</p></details>
+ <details><summary><b>5. Lupa mencatat?</b></summary><p>Buka Kalender, ketuk tanggalnya, lalu pilih "Haid mulai di sini" atau "Haid berakhir di sini".</p></details>
+ <details><summary><b>6. Seberapa akurat prediksinya?</b></summary><p>Prediksi dihitung dari rata-rata siklus Anda. Masa subur diperkirakan sekitar 14 hari sebelum haid berikutnya. Prediksi ini bukan alat kontrasepsi.</p></details></div>`,true)}
+function backup(){open(`<h3>Cadangan & pulihkan</h3><p class="sub">Salin kode cadangan dan simpan di tempat aman, misalnya catatan pribadi. Tempel kembali untuk memulihkan di HP baru.</p><textarea id="cpTxt" placeholder="Tempel kode cadangan di sini"></textarea><div class="two"><button class="btn" data-act="bk">Salin cadangan</button><button class="btn pri" data-act="rs">Pulihkan</button></div>`)}
 
+/* ---------- onboarding ---------- */
+let ob={i:0,d:addD(T,-10),len:6,cyc:28,goal:'pantau',know:true};
+function obRender(){const el=document.getElementById('ob');const dots=`<div class="dots">${[0,1,2,3].map(i=>`<i class="${i<=ob.i?'on':''}"></i>`).join('')}</div>`;let h='';
+ if(ob.i===0)h=`<div class="hero" style="margin:20px auto">${'<svg viewBox="0 0 200 200">'+Array.from({length:28},(_,i)=>{const a0=i/28*6.283-1.571+.03,a1=(i+1)/28*6.283-1.571-.03,c=i<6?'var(--rose)':i>=9&&i<=15?'var(--saf)':'var(--line)';return `<path d="M${100+94*Math.cos(a0)} ${100+94*Math.sin(a0)} A94 94 0 0 1 ${100+94*Math.cos(a1)} ${100+94*Math.sin(a1)}" style="stroke:${c}" stroke-width="7" stroke-linecap="round" fill="none"/>`}).join('')+'</svg>'}<div class="disc"><div class="bg" style="font-size:34px">Teman Suci</div><div class="sb">haid & ibadah</div></div></div>
+  <h1>Assalamu'alaikum</h1><p>Teman Suci membantu Anda mencatat haid, mengetahui kapan boleh sholat dan puasa, serta melacak utang puasa. Semua data hanya tersimpan di HP Anda.</p><div class="grow"></div>
+  <button class="btn w pri" data-act="obN">Mulai</button><button class="btn w gh" style="margin-top:10px" data-act="loadSample">Coba dengan data contoh</button>`;
+ else if(ob.i===1)h=`${dots}<h1>Kapan hari pertama haid terakhir Anda?</h1><p>Perkiraan pun tidak apa-apa. Bisa diubah nanti.</p><input type="date" id="obD" max="${T}" value="${ob.d}" style="width:100%;margin-top:10px"><div class="grow"></div><button class="btn w pri" data-act="obN">Lanjut</button>`;
+ else if(ob.i===2)h=`${dots}<h1>Biasanya haid berapa hari?</h1><div class="step" style="justify-content:center;margin:28px 0"><button data-act="obS" data-k="len" data-v="-1" aria-label="Kurangi">−</button><b>${ob.len}</b><button data-act="obS" data-k="len" data-v="1" aria-label="Tambah">+</button></div>
+  <h1 style="font-size:24px">Jarak antar haid berapa hari?</h1><p>Dihitung dari hari pertama haid ke hari pertama haid berikutnya. Umumnya 21–35 hari.</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="obS" data-k="cyc" data-v="-1" aria-label="Kurangi">−</button><b>${ob.know?ob.cyc:'?'}</b><button data-act="obS" data-k="cyc" data-v="1" aria-label="Tambah">+</button></div>
+  <button class="chip" data-act="obK" aria-pressed="${!ob.know}" style="align-self:center">Saya tidak tahu</button><div class="grow"></div><button class="btn w pri" data-act="obN">Lanjut</button>`;
+ else h=`${dots}<h1>Apa tujuan Anda?</h1><p>Menentukan cara masa subur ditampilkan.</p><div style="display:grid;gap:10px;margin-top:12px">${[['pantau','Memantau siklus dan ibadah'],['hamil','Program hamil'],['jarang','Menjarangkan kehamilan']].map(([k,l])=>`<button class="btn ${ob.goal===k?'pri':''}" data-act="obG" data-v="${k}" style="text-align:left;border-radius:18px">${l}</button>`).join('')}</div>
+  <label style="display:flex;gap:10px;align-items:center;margin-top:20px"><input type="checkbox" id="obH" ${S.set.hideIntim?'checked':''} style="width:22px;height:22px;accent-color:var(--rose)"> Sembunyikan konten seputar hubungan suami-istri</label><div class="grow"></div><button class="btn w pri" data-act="obDone">Selesai</button>`;
+ el.innerHTML=`<div class="obi">${ob.i?`<button class="icb" data-act="obB" aria-label="Kembali">${IC.back}</button>`:''}${h}</div>`;el.classList.add('on')}
+
+/* ---------- events ---------- */
 document.addEventListener('click',e=>{
-  const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;render();window.scrollTo(0,0);return}
-  if(e.target===shade){close();return}
-  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset.d,v=b.dataset.v;
-  if(a==='close')return close();
-  if(a==='clearSample'){snap();S=blank();commit('Data contoh dihapus. Silakan mulai mencatat.');return}
-  if(a==='start'||a==='stop')return askTime(a);
-  if(a==='pickT'){snap();const k=b.dataset.k;
-    if(k==='start'){S.periods.push({s:T,e:null});const sud=document.getElementById('sudah');if(v&&!(sud&&sud.checked))S.qadha.push({id:nextQ(),t:v+', '+fmt(T)+' (haid datang sebelum sempat sholat)',d:false});close();commit('Haid dicatat mulai hari ini.');}
-    else{const L=lastStart();if(L)L.e=T;if(v==='Ashar')S.qadha.push({id:nextQ(),t:'Dzuhur, '+fmt(T)+' (suci di waktu Ashar)',d:false});if(v==='Isya')S.qadha.push({id:nextQ(),t:'Maghrib, '+fmt(T)+' (suci di waktu Isya)',d:false});close();commit(v?'Tercatat berhenti. Setelah mandi, tunaikan '+v+'.':'Tercatat berhenti. Segera mandi wajib.');}
-    return}
-  if(a==='ghusl'){snap();const L=lastStart();if(L)S.ghusl[L.s]=1;commit('Alhamdulillah, status kembali suci.');return}
-  if(a==='spot'){snap();const L=lastStart();if(!S.spots.includes(T))S.spots.push(T);
-    if(L&&!L.e)commit('Flek dicatat, masih dalam masa haid.');
-    else if(L&&L.e&&diff(L.s,T)<15){L.e=null;delete S.ghusl[L.s];commit('Flek dicatat dan dihitung bagian dari haid (aturan sementara).')}
-    else commit('Flek dicatat. Di luar masa haid, tanyakan ustadzah bila ragu.');return}
-  if(a==='tg'){snap();const lg=S.logs[d]=S.logs[d]||{},arr=lg[b.dataset.k]=lg[b.dataset.k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);save();b.setAttribute('aria-pressed',i<0);return}
-  if(a==='flow'){const lg=S.logs[d]=S.logs[d]||{};lg.f=lg.f===v?null:v;save();dayEditor(d);render();return}
-  if(a==='spotD'){const i=S.spots.indexOf(d);i<0?S.spots.push(d):S.spots.splice(i,1);save();dayEditor(d);render();return}
-  if(a==='markS'){snap();if(!inPeriod(d)){const nx=sorted().find(p=>p.s>d);let e2=addD(d,stats().len-1);if(nx&&e2>=nx.s)e2=addD(nx.s,-1);if(e2>T)e2=T;S.periods.push({s:d,e:d>=T?null:e2});S.ghusl[d]=d<T?1:0}save();render();dayEditor(d);toast('Awal haid dicatat.');return}
-  if(a==='markE'){snap();const p=sorted().filter(x=>x.s<=d).pop();if(p&&diff(p.s,d)<=20){p.e=d}save();render();dayEditor(d);toast(p?'Akhir haid dicatat.':'Catat awal haid dulu.');return}
-  if(a==='delP'){snap();S.periods=S.periods.filter(p=>p.s!==d);save();render();close();toast('Catatan haid dihapus.');return}
-  if(a==='day')return dayEditor(d);
-  if(a==='mon'){calM.setMonth(calM.getMonth()+Number(v));render();return}
-  if(a==='paid'){snap();S.paid[b.dataset.h]=Math.max(0,(S.paid[b.dataset.h]||0)+Number(v));commit(Number(v)>0?'Satu hari qadha dicatat. Semoga diterima.':'');return}
-  if(a==='qx'){snap();S.qadha=S.qadha.filter(q=>q.id!=b.dataset.id);commit('Dihapus.');return}
-  if(a==='qadd'){snap();S.qadha.push({id:nextQ(),t:document.getElementById('qSh').value+', '+fmt(T),d:false});commit('Ditambahkan.');return}
-  if(a==='mode'){S.mode=v;save();render();return}
-  if(a==='report'){const s=stats(),p=sorted();const txt='Laporan siklus haid (Teman Suci)\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\n'+p.map((x,i)=>'- '+fmt(x.s)+': '+(x.e?diff(x.s,x.e)+1+' hari':'berjalan')+(p[i+1]?', siklus '+diff(x.s,p[i+1].s)+' hari':'')).join('\n');
-    copy(txt,'Laporan disalin. Tempel di WhatsApp untuk bidan.');return}
-  if(a==='bk'){copy(JSON.stringify(S),'Kode cadangan disalin.');return}
-  if(a==='rs'){try{const o=JSON.parse(document.getElementById('bkTxt').value);if(!Array.isArray(o.periods))throw 0;snap();S=Object.assign(blank(),o);commit('Data dipulihkan.')}catch(err){toast('Kode cadangan tidak valid.',false)}return}
-  if(a==='pin'){const v2=document.getElementById('pinSet').value;if(!/^\d{4,6}$/.test(v2)){toast('PIN harus 4–6 angka.',false);return}S.pin=v2;save();render();toast('PIN aktif. Diminta saat aplikasi dibuka.',false);return}
-  if(a==='pinoff'){S.pin='';save();render();toast('PIN dimatikan.',false);return}
-  if(a==='reset'){open('<h3>Hapus semua data?</h3><p class="note">Semua catatan di perangkat ini akan hilang dan tidak bisa dikembalikan.</p><div class="acts"><button class="btn" data-act="close">Batal</button><button class="btn pri" data-act="resetOk">Hapus</button></div>');return}
-  if(a==='resetOk'){S=blank();save();close();render();toast('Semua data dihapus.',false);return}
+ const tb=e.target.closest('[data-tab]');if(tb){tab=tb.dataset.tab;close();render();window.scrollTo&&window.scrollTo(0,0);return}
+ if(e.target===shade){close();return}
+ const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset.d,v=b.dataset.v;
+ const st=()=>status();
+ switch(a){
+ case 'close':return close();
+ case 'logP':return logPeriod();
+ case 'logS':return logSym(d||T);
+ case 'day':return logSym(d);
+ case 'read':return reader(b.dataset.id);
+ case 'settings':return settings();
+ case 'help':return help();
+ case 'backup':return backup();
+ case 'report':return report();
+ case 'hist':close();tab='cal';calView='hist';render();return;
+ case 'cv':calView=v;render();return;
+ case 'ic':insCat=v;render();return;
+ case 'mon':calM.setMonth(calM.getMonth()+Number(v));render();return;
+ case 'pickD':tmp.d=v;document.getElementById('dIn').value=v;document.querySelectorAll('#dch .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===v));return;
+ case 'pickW':tmp.w=tmp.w===v?'':v;b.parentElement.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===tmp.w));return;
+ case 'startSave':{snap();const dd=document.getElementById('dIn').value||T;if(dd>T){toast('Tanggal tidak boleh di masa depan.',false);return}
+  if(inPeriod(dd)){toast('Tanggal itu sudah tercatat haid.',false);return}
+  const L=lastStart();if(L&&!L.e&&L.s<dd)L.e=addD(dd,-1);
+  S.periods.push({s:dd,e:null});const sud=document.getElementById('sudah');if(tmp.w&&dd===T&&!(sud&&sud.checked))S.qadha.push({id:nextQ(),t:tmp.w+', '+fmt(T)+' (haid datang sebelum sempat sholat)',d:false});
+  close();commit(dd===T?'Haid dicatat mulai hari ini.':'Haid dicatat mulai '+fmt(dd)+'.');return}
+ case 'stopW':{snap();const L=lastStart();if(L)L.e=T;if(v==='Ashar')S.qadha.push({id:nextQ(),t:'Dzuhur, '+fmt(T)+' (suci di waktu Ashar)',d:false});if(v==='Isya')S.qadha.push({id:nextQ(),t:'Maghrib, '+fmt(T)+' (suci di waktu Isya)',d:false});close();commit(v?'Tercatat berhenti. Setelah mandi wajib, tunaikan '+v+'.':'Tercatat berhenti. Segera mandi wajib.');return}
+ case 'ghusl':{snap();const L=lastStart();if(L)S.ghusl[L.s]=1;close();commit('Alhamdulillah, status kembali suci.');return}
+ case 'spot':{snap();const L=lastStart();if(!S.spots.includes(T))S.spots.push(T);const lg=S.logs[T]=S.logs[T]||{};lg.f='Flek';
+  if(L&&L.e&&diff(L.s,T)<15){L.e=null;delete S.ghusl[L.s];close();commit('Flek dicatat dan dihitung bagian dari haid.')}else{close();commit('Flek dicatat.')}return}
+ case 'tg':{const lg=S.logs[d]=S.logs[d]||{},k=b.dataset.k;
+  if(k==='f'||k==='k'){lg[k]=lg[k]===v?null:v;if(k==='f'){const i=S.spots.indexOf(d);if(lg.f==='Flek'&&i<0)S.spots.push(d);if(lg.f!=='Flek'&&i>=0)S.spots.splice(i,1)}save();render();logSym(d);return}
+  const arr=lg[k]=lg[k]||[];const i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);save();b.setAttribute('aria-pressed',i<0);render();return}
+ case 'markS':{snap();if(!inPeriod(d)){const nx=sorted().find(p=>p.s>d);let e2=addD(d,stats().len-1);if(nx&&e2>=nx.s)e2=addD(nx.s,-1);if(e2>T)e2=T;S.periods.push({s:d,e:d>=T?null:e2});if(d<T&&e2<T)S.ghusl[d]=1}save();render();logSym(d);toast('Awal haid dicatat.');return}
+ case 'markE':{snap();const p=sorted().filter(x=>x.s<=d).pop();if(p&&diff(p.s,d)<=20)p.e=d;save();render();logSym(d);toast(p?'Akhir haid dicatat.':'Catat awal haid dulu.');return}
+ case 'delP':snap();S.periods=S.periods.filter(p=>p.s!==d);save();render();close();toast('Catatan haid dihapus.');return;
+ case 'paid':snap();S.paid[b.dataset.h]=Math.max(0,(S.paid[b.dataset.h]||0)+Number(v));commit(Number(v)>0?'Satu hari qadha dicatat.':'');return;
+ case 'qx':snap();S.qadha=S.qadha.filter(q=>q.id!=b.dataset.id);commit('Dihapus.');return;
+ case 'qadd':snap();S.qadha.push({id:nextQ(),t:document.getElementById('qSh').value+', '+fmt(T),d:false});commit('Ditambahkan.');return;
+ case 'tgIntim':S.set.hideIntim=!S.set.hideIntim;save();render();settings();return;
+ case 'setCyc':return stepper('Panjang siklus','cyc',18,45,stats().cyc,'Jarak dari hari pertama haid ke hari pertama haid berikutnya.');
+ case 'setLen':return stepper('Lama haid','len',1,15,stats().len,'Berapa hari biasanya haid berlangsung.');
+ case 'stp':{const k=document.getElementById('stk'),el=document.getElementById('stv');el.textContent=Math.min(+k.dataset.max,Math.max(+k.dataset.min,+el.textContent+Number(v)));return}
+ case 'stpSave':{const k=document.getElementById('stk');S.set[k.dataset.k]=+document.getElementById('stv').textContent;save();render();settings();toast('Disimpan.',false);return}
+ case 'stpAuto':{const k=document.getElementById('stk');S.set[k.dataset.k]=0;save();render();settings();return}
+ case 'setGoal':open(`<h3>Tujuan</h3><div style="display:grid;gap:10px">${[['pantau','Memantau siklus dan ibadah'],['hamil','Program hamil'],['jarang','Menjarangkan kehamilan']].map(([k,l])=>`<button class="btn ${S.set.goal===k?'pri':''}" data-act="goal" data-v="${k}" style="text-align:left;border-radius:18px">${l}</button>`).join('')}</div>`);return;
+ case 'goal':S.set.goal=v;save();render();settings();return;
+ case 'cpRep':return copy(tmp.rep,'Laporan disalin. Tempel di WhatsApp untuk bidan.');
+ case 'bk':return copy(JSON.stringify(S),'Kode cadangan disalin.');
+ case 'rs':try{const o=JSON.parse(document.getElementById('cpTxt').value);if(o.v!==2)throw 0;snap();S=o;close();commit('Data dipulihkan.')}catch(err){toast('Kode cadangan tidak valid.',false)}return;
+ case 'pinSet':open(`<h3>Kunci dengan PIN</h3><p class="sub">PIN diminta setiap aplikasi dibuka. Jika lupa, data tidak bisa dibuka kecuali dihapus.</p><input type="password" id="pinNew" inputmode="numeric" maxlength="6" placeholder="4–6 angka" style="width:100%"><button class="btn w pri" style="margin-top:12px" data-act="pinOk">Simpan PIN</button>${S.set.pin?'<button class="btn w gh" style="margin-top:10px" data-act="pinOff">Matikan PIN</button>':''}`);return;
+ case 'pinOk':{const p=document.getElementById('pinNew').value;if(!/^\d{4,6}$/.test(p)){toast('PIN harus 4–6 angka.',false);return}S.set.pin=p;save();settings();toast('PIN aktif.',false);return}
+ case 'pinOff':S.set.pin='';save();settings();toast('PIN dimatikan.',false);return;
+ case 'reset':open('<h3>Hapus semua data?</h3><p class="sub">Semua catatan di perangkat ini akan hilang dan tidak bisa dikembalikan.</p><div class="two"><button class="btn gh" data-act="close">Batal</button><button class="btn pri" data-act="resetOk">Hapus</button></div>');return;
+ case 'resetOk':S=blank();save();close();ob.i=0;obRender();return;
+ case 'restart':{const keep=S.sample?blank().set:S.set;S=S.sample?blank():S;S.set=keep;S.ob=0;save();close();ob.i=0;obRender();return}
+ case 'loadSample':S=sample();save();close();document.getElementById('ob').classList.remove('on');tab='today';render();toast('Data contoh dimuat. Kembali kapan saja lewat Mulai.',false);return;
+ case 'obN':if(ob.i===1){const x=document.getElementById('obD').value;if(x&&x<=T)ob.d=x}ob.i++;obRender();return;
+ case 'obB':ob.i=Math.max(0,ob.i-1);obRender();return;
+ case 'obS':{const k=b.dataset.k;if(k==='cyc')ob.know=true;ob[k]=Math.min(k==='len'?15:45,Math.max(k==='len'?1:18,ob[k]+Number(v)));obRender();return}
+ case 'obK':ob.know=!ob.know;obRender();return;
+ case 'obG':ob.goal=v;S.set.hideIntim=document.getElementById('obH')?.checked||false;obRender();return;
+ case 'obDone':{const h=document.getElementById('obH');S.set.hideIntim=!!(h&&h.checked);S.set.goal=ob.goal;S.set.len=0;S.set.cyc=0;S.set.cycHint=ob.know?ob.cyc:0;
+  if(!S.periods.length){const e=addD(ob.d,ob.len-1);S.periods.push({s:ob.d,e:e<T?e:null});if(e<T)S.ghusl[ob.d]=1}
+  S.ob=1;S.sample=0;save();document.getElementById('ob').classList.remove('on');tab='today';render();toast('Siap. Tekan "Catat haid" setiap haid mulai dan berhenti.',false);return}
+ }
 });
-document.addEventListener('change',e=>{const b=e.target.closest('[data-act=qd]');if(!b)return;const q=S.qadha.find(x=>x.id==b.dataset.id);if(q){q.d=b.checked;save();render()}});
+document.addEventListener('change',e=>{const b=e.target.closest('[data-act=qd]');if(b){const q=S.qadha.find(x=>x.id==b.dataset.id);if(q){q.d=b.checked;save();render()}}
+ if(e.target.id==='dIn'){tmp.d=e.target.value;document.querySelectorAll('#dch .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===tmp.d))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 document.getElementById('undoBtn').addEventListener('click',()=>{if(undo){S=JSON.parse(undo);undo=null;save();render();close();document.getElementById('toast').classList.remove('on')}});
 const lock=document.getElementById('lock');
-if(S.pin){lock.classList.add('on');document.getElementById('pinGo').addEventListener('click',()=>{if(document.getElementById('pinIn').value===S.pin)lock.classList.remove('on');else document.getElementById('pinMsg').textContent='PIN salah.'})}
-render();
+if(S.set.pin){lock.classList.add('on');document.getElementById('pinGo').addEventListener('click',()=>{if(document.getElementById('pinIn').value===S.set.pin)lock.classList.remove('on');else document.getElementById('pinMsg').textContent='PIN salah.'})}
+render();if(!S.ob)obRender();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
 </script>
