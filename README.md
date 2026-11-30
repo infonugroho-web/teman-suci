@@ -2,18 +2,23 @@
 
 Pendamping haid dan ibadah untuk muslimah Indonesia.
 
-**Versi 0.2 (prototipe uji)**
+**Versi 0.3 (prototipe uji)**
 - Pengenalan awal 4 langkah dan layar utama dengan 2 tombol: **Catat haid** dan **Catat gejala**
 - Status harian: boleh sholat, puasa, dan berhubungan suami-istri atau belum, termasuk tahap mandi wajib
-- Penanda qadha sholat otomatis saat haid mulai atau berhenti di tengah waktu sholat
-- Utang puasa Ramadan dihitung dari catatan haid
-- Kalender, riwayat siklus, prediksi haid dan masa subur, catatan gejala, suasana hati, dan keputihan
-- Wawasan: 19 artikel fikih haid dan kesehatan reproduksi, lengkap dengan rujukan
+- Perkiraan haid dari rata-rata berbobot 6 siklus terakhir; siklus tak wajar tidak dihitung; ditampilkan sebagai rentang tanggal
+- Siklusku: panjang siklus sebelumnya, lama haid sebelumnya, variasi panjang siklus, dan pola siklus
+- Ibadah:
+  - Sholat: jadwal sholat termasuk Imsak, Terbit, dan Dhuha (dihitung di perangkat), lokasi bisa dipilih
+  - Qadha sholat: penanda otomatis saat haid mulai atau berhenti di tengah waktu sholat
+  - Puasa: utang puasa Ramadan, serta jadwal puasa sunnah (Senin-Kamis, Ayyamul Bidh, Arafah, Tasu'a-Asyura, Syawal) dengan tanda perkiraan haid
+  - Al-Qur'an: rasm Utsmani bertajwid berwarna, ketuk ayat untuk terjemah Kemenag
+- Kalender, riwayat siklus, prediksi masa subur, catatan gejala, suasana hati, dan keputihan
+- Wawasan: 21 artikel fikih haid dan kesehatan reproduksi; rujukan dirangkum di Pengaturan > Tentang & rujukan
 - Pengaturan: siklus dan laporan untuk bidan, sembunyikan konten suami-istri, PIN, cadangan data, bantuan
 
-Aturan fikih (default mazhab Syafi'i) dan informasi kesehatan masih rancangan dan **belum ditinjau ustadzah maupun bidan/dokter**. Prediksi masa subur bukan alat kontrasepsi.
+Rujukan fikih (mazhab Syafi'i): *Risalatul Mahidh*, *Al-Ibanah wa al-Ifadhah fi Ahkam al-Haidh wa an-Nifas wa al-Istihadhah*, dan *I'anatun Nisa'*. Seluruh isi masih rancangan dan **belum ditinjau ustadzah maupun bidan/dokter**. Prediksi masa subur bukan alat kontrasepsi.
 
 - Aplikasi: https://infonugroho-web.github.io/teman-suci/
 - Kebijakan privasi: https://infonugroho-web.github.io/teman-suci/privasi.html
 
-Satu file HTML tanpa server; semua data tersimpan di perangkat pengguna. Bisa dipasang di layar utama HP lewat menu browser "Tambahkan ke layar utama".
+Satu file HTML tanpa server; semua data tersimpan di perangkat pengguna. Al-Qur'an dimuat dari Quran.com saat dibuka. Bisa dipasang di layar utama HP lewat menu browser "Tambahkan ke layar utama".
