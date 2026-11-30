@@ -467,7 +467,7 @@ function ibQuran(){const st=status();
  if(!QCH||QCH==='err'){if(!QCH)loadCh();return note+`<div class="card"><p>${QCH==='err'?"Al-Qur'an perlu internet saat pertama kali dibuka.":'Memuat daftar surah…'}</p>${QCH==='err'?'<button class="btn w gh" data-act="qRetry">Coba lagi</button>':''}</div>`}
  const last=S.q&&QCH.find(c=>c.id===S.q.s);
  return note+(last?`<button class="card cta qlast" data-act="qopen" data-v="${last.id}" data-a="${S.q.a}"><div style="flex:1;text-align:left"><small>Terakhir dibaca</small><h3>${esc(last.n)} · ayat ${S.q.a}</h3></div><span class="btn pri">Lanjutkan</span></button>`:'')+
- `<input type="search" id="qFind" placeholder="Cari surah, misalnya Yasin" aria-label="Cari surah" style="width:100%;margin-top:14px"><div class="list qlist" id="qList">${QCH.map(c=>`<button class="row" data-act="qopen" data-v="${c.id}" data-k="${esc((c.n+' '+c.t+' '+c.id).toLowerCase())}"><i class="qn">${c.id}</i><span class="qt"><b>${esc(c.n)}</b><small>${esc(c.t)} · ${c.c} ayat</small></span><span class="qa" lang="ar">${esc(c.ar)}</span></button>`).join('')}</div>`}
+ `<input type="search" id="qFind" placeholder="Cari surah, misalnya Yasin" aria-label="Cari surah" style="width:100%;margin-top:14px"><div class="list qlist" id="qList">${QCH.map(c=>`<button class="row" data-act="qopen" data-v="${c.id}" data-k="${esc((c.n+' '+c.t+' '+c.id).toLowerCase().replace(/[^a-z0-9]/g,''))}"><i class="qn">${c.id}</i><span class="qt"><b>${esc(c.n)}</b><small>${esc(c.t)} · ${c.c} ayat</small></span><span class="qa" lang="ar">${esc(c.ar)}</span></button>`).join('')}</div>`}
 async function qOpen(id,a0){const c=QCH.find(x=>x.id===id);if(!c)return;
  const head=`<div class="shd qhd"><button class="icb" data-act="close" aria-label="Tutup">${IC.back}</button><div style="flex:1"><h3>${esc(c.n)}</h3><small>${esc(c.t)} · ${c.c} ayat</small></div><button class="chip" data-act="qAll" aria-pressed="${qAll}">Terjemah</button></div>`;
  open(head+'<p class="sub" style="text-align:center;margin-top:30px">Memuat surah…</p>',true);let v;
@@ -663,7 +663,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{const b=e.target.closest('[data-act=qd]');if(b){const q=S.qadha.find(x=>x.id==b.dataset.id);if(q){q.d=b.checked;save();render()}}
  if(e.target.id==='dIn'){tmp.d=e.target.value;document.querySelectorAll('#dch .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.v===tmp.d))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-document.addEventListener('input',e=>{if(e.target.id==='qFind'){const q=e.target.value.toLowerCase().trim();document.querySelectorAll('#qList .row').forEach(r=>r.hidden=q&&!r.dataset.k.includes(q))}});
+document.addEventListener('input',e=>{if(e.target.id==='qFind'){const q=e.target.value.toLowerCase().replace(/[^a-z0-9]/g,'');document.querySelectorAll('#qList .row').forEach(r=>r.hidden=q&&!r.dataset.k.includes(q))}});
 document.getElementById('undoBtn').addEventListener('click',()=>{if(undo){S=JSON.parse(undo);undo=null;save();render();close();document.getElementById('toast').classList.remove('on')}});
 const lock=document.getElementById('lock');
 if(S.set.pin){lock.classList.add('on');document.getElementById('pinGo').addEventListener('click',()=>{if(document.getElementById('pinIn').value===S.set.pin)lock.classList.remove('on');else document.getElementById('pinMsg').textContent='PIN salah.'})}
