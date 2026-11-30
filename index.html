@@ -201,6 +201,20 @@ textarea{width:100%;min-height:80px}
 body.noscroll{overflow:hidden}
 #mus{position:fixed;inset:0;z-index:30;background:var(--paper);display:none;flex-direction:column;color:light-dark(#1d1a16,#ece6dc)}
 #mus.on{display:flex}
+#mus.m-light{color-scheme:light;--paper:#fffdf7;--line:#efe6d6;color:#1d1a16}
+#mus.m-sepia{color-scheme:light;--paper:#f5ead6;--line:#e4d5b8;--card:#fbf4e6;--mut:#7a6a55;color:#2b2216}
+#mus.m-dark{color-scheme:dark;--paper:#1b1c20;--line:#2c2e34;--card:#25272c;--mut:#9a9ca4;color:#e9e7e3}
+#mus.m-dark .mwarn{background:#2e2817;color:#f3cf86}
+#mus.m-sepia .sh .o1{fill:#ecdcbc}
+.mtop .icb+.icb{margin-left:-4px}
+.pgw{position:relative}
+.ribs{position:absolute;top:0;left:12px;display:flex;gap:4px;z-index:2}
+.rb{width:16px;height:34px;border:0;padding:0;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%);box-shadow:0 2px 4px rgba(0,0,0,.2);cursor:pointer}
+.mthemes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mthemes button{border:2px solid var(--line);border-radius:16px;padding:10px 4px;font:inherit;font-size:13.5px;font-weight:700;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:6px}
+.mthemes button[aria-pressed=true]{border-color:var(--rose)}
+.mthemes i{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.15);display:block}
+.mt-auto i{background:linear-gradient(135deg,#fffdf7 50%,#1b1c20 50%)}.mt-light i{background:#fffdf7}.mt-sepia i{background:#f5ead6}.mt-dark i{background:#1b1c20}
 .mtop{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
 .mt{flex:1;min-width:0}.mt b{display:block;font-size:17px}.mt small{color:var(--mut);font-size:12.5px}
 .mwarn{background:var(--safl);color:var(--safd);font-size:13.5px;padding:6px 14px;text-align:center}
@@ -486,6 +500,15 @@ function tjQC(h){h=String(h).replace(/<span class=["']?end["']?>[\s\S]*?<\/span>
 const clean=t=>String(t).replace(/<sup[^>]*>[\s\S]*?<\/sup>/g,'').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
 const chOf=id=>QCH&&QCH.find&&QCH.find(c=>c.id===id);
 const isDark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const MMODE={auto:'Otomatis',light:'Terang',sepia:'Sepia',dark:'Gelap'};
+const mMode=()=>{const x=S.set.mTheme||'auto';return x==='auto'?(isDark()?'dark':'light'):x};
+const MBG={light:'#fffdf7',sepia:'#f5ead6',dark:'#1b1c20'};
+function mApply(){const m=document.getElementById('mus');if(!m)return;const md=mMode();m.className=(m.classList.contains('on')?'on ':'')+'m-'+md;
+ const P=document.getElementById('mP');if(P&&P.style.fontFamily){const p=P.style.fontFamily.replace('qp','');P.style.fontPalette=md==='dark'&&FONT[p]?`--qd${p}`:''}
+ let t=document.querySelector('meta[name=theme-color]#mtc');if(!t){t=document.createElement('meta');t.name='theme-color';t.id='mtc';document.head.appendChild(t)}t.content=MBG[md];
+ const rb=document.getElementById('mRib');if(rb){const L=bms().filter(b=>b.p===mPage);rb.innerHTML=[...new Set(L.map(b=>b.c))].map(c=>`<button class="rb" data-act="mList" style="background:${(RIB[c]||RIB.lain)[1]}" aria-label="Pembatas ${(RIB[c]||RIB.lain)[0]} di halaman ini"></button>`).join('')}}
+function mThemeSheet(){const pan=document.getElementById('mPan'),cur=S.set.mTheme||'auto';
+ pan.innerHTML=`<div class="grab"></div><div class="shd"><h3>Tampilan mushaf</h3><button class="icb" data-act="mPanX" aria-label="Tutup">✕</button></div><div class="mthemes">${Object.entries(MMODE).map(([k,n])=>`<button data-act="mSetTheme" data-v="${k}" aria-pressed="${cur===k}" class="mt-${k}"><i></i>${n}</button>`).join('')}</div><p class="sub" style="margin:10px 0 0">Otomatis mengikuti tema HP. Pilihan ini hanya berlaku di halaman mushaf.</p>`;pan.hidden=false}
 async function loadCh(){if(qBusy)return;qBusy=1;let c=null;
  try{const r=await fetch('https://api.quran.com/api/v4/chapters?language=id');if(!r.ok)throw 0;c=(await r.json()).chapters.map(x=>({id:x.id,n:x.name_simple,ar:x.name_arabic,t:x.translated_name.name,c:x.verses_count,p:x.pages[0]}))}catch(e){}
  qBusy=0;if(c&&c.length===114){QCH=c;try{localStorage.setItem('ts_qch2',JSON.stringify(c))}catch(e){}}else QCH=QCH||'err';if(tab==='ibadah'&&ibView==='quran')render()}
@@ -523,18 +546,18 @@ function pageHTML(p,V,mode){const ln={};V.forEach(v=>v.w.forEach(w=>(ln[w.l]=ln[
   else for(let k=0;k<n;k++)out+='<div class="ln"></div>';L=e+1}
  return out}
 function mShell(){let m=document.getElementById('mus');if(m)return m;m=document.createElement('div');m.id='mus';m.setAttribute('role','dialog');m.setAttribute('aria-label',"Mushaf Al-Qur'an");
- m.innerHTML=`<div class="mtop"><button class="icb" data-act="mClose" aria-label="Tutup">${IC.back}</button><div class="mt"><b id="mT"></b><small id="mS"></small></div><button class="icb" data-act="mList" aria-label="Pembatas di halaman ini">${IC.bm||'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'}</button></div><div id="mW" class="mwarn" hidden></div><div class="pgw"><div id="mP" class="pg"></div></div><div class="mbot"><button class="icb" data-act="mNav" data-v="1" aria-label="Halaman berikutnya">‹</button><span id="mN"></span><button class="icb" data-act="mNav" data-v="-1" aria-label="Halaman sebelumnya">›</button></div><div id="mPan" class="mpan" hidden></div>`;
+ m.innerHTML=`<div class="mtop"><button class="icb" data-act="mClose" aria-label="Tutup">${IC.back}</button><div class="mt"><b id="mT"></b><small id="mS"></small></div><button class="icb" data-act="mTheme" aria-label="Tampilan mushaf"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button><button class="icb" data-act="mList" aria-label="Pembatas di halaman ini">${IC.bm||'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12v18l-6-4-6 4z"/></svg>'}</button></div><div id="mW" class="mwarn" hidden></div><div class="pgw"><div id="mRib" class="ribs"></div><div id="mP" class="pg"></div></div><div class="mbot"><button class="icb" data-act="mNav" data-v="1" aria-label="Halaman berikutnya">‹</button><span id="mN"></span><button class="icb" data-act="mNav" data-v="-1" aria-label="Halaman sebelumnya">›</button></div><div id="mPan" class="mpan" hidden></div>`;
  document.body.appendChild(m);let x0=null,y0=0;const pw=m.querySelector('.pgw');
  pw.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  pw.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)mGoto(mPage+(dx>0?1:-1))},{passive:true});
  return m}
-async function mGoto(p,hl){p=Math.max(1,Math.min(604,p|0));mPage=p;mSel=null;const m=mShell();m.classList.add('on');document.body.classList.add('noscroll');
+async function mGoto(p,hl){p=Math.max(1,Math.min(604,p|0));mPage=p;mSel=null;const m=mShell();m.classList.add('on');mApply();document.body.classList.add('noscroll');
  const P=m.querySelector('#mP'),pan=m.querySelector('#mPan');pan.hidden=true;P.className='pg load';P.innerHTML='<p class="sub" style="text-align:center;padding-top:40%">Memuat halaman…</p>';
  m.querySelector('#mN').textContent=p;const st=status();const w=m.querySelector('#mW');w.hidden=!(st.k==='haid'||st.k==='mandi');w.textContent='Saat haid: baca dalam hati, simak, atau baca terjemahnya.';
  let V,f;try{[V,f]=await Promise.all([pageData(p),pageFont(p)])}catch(e){if(mPage!==p)return;P.className='pg';P.innerHTML=`<div class="card" style="margin:30% 16px 0"><p>Halaman gagal dimuat. Periksa koneksi internet.</p><button class="btn w gh" data-act="mNav" data-v="0">Coba lagi</button></div>`;return}
  if(mPage!==p)return;const v0=V[0],c=chOf(V[V.length-1].s)||chOf(v0.s);
  m.querySelector('#mT').textContent=c?c.n:'';m.querySelector('#mS').textContent=`Juz ${v0.j} · Hizb ${v0.h} · Hal. ${p}`;
- P.className='pg'+(f?'':' flowm');P.style.fontFamily=f?`qp${p}`:'';P.style.fontPalette=f==='v4'&&isDark()?`--qd${p}`:'';P.innerHTML=pageHTML(p,V,f?'lines':'flow');
+ P.className='pg'+(f?'':' flowm');P.style.fontFamily=f?`qp${p}`:'';P.style.fontPalette='';P.innerHTML=pageHTML(p,V,f?'lines':'flow');mApply();
  S.q={p,s:c?c.id:v0.s};save();if(hl)mAy(hl,true);
  [p+1,p-1].filter(x=>x>=1&&x<=604).forEach(x=>{pageData(x).catch(()=>{});pageFont(x)})}
 function mAy(k,silent){const V=MP[mPage];if(!V)return;const v=V.find(x=>x.k===k);if(!v)return;mSel=k;
@@ -549,8 +572,8 @@ function mBm(type){const k=mSel;if(!k)return;const L=bms(),note=(document.getEle
  const ex=L.findIndex(b=>b.k===k&&b.c===type);
  if(ex>=0){L.splice(ex,1);toast('Pembatas dihapus.',false)}
  else{if(type!=='lain'){for(let i=L.length-1;i>=0;i--)if(L[i].c===type)L.splice(i,1)}L.push({k,p:mPage,c:type,n:type==='lain'?note.trim():'',t:Date.now()});toast('Pembatas '+RIB[type][0]+' dipasang.',false)}
- save();const P=document.getElementById('mP');const marks=new Set(L.filter(b=>b.p===mPage).map(b=>b.k));P.querySelectorAll('[data-k]').forEach(s=>s.classList.toggle('bm',marks.has(s.dataset.k)));mAy(k)}
-function mClose(){const m=document.getElementById('mus');if(m)m.classList.remove('on');document.body.classList.remove('noscroll');if(tab==='ibadah')render()}
+ save();const P=document.getElementById('mP');const marks=new Set(L.filter(b=>b.p===mPage).map(b=>b.k));P.querySelectorAll('[data-k]').forEach(s=>s.classList.toggle('bm',marks.has(s.dataset.k)));mApply();mAy(k)}
+function mClose(){const m=document.getElementById('mus');if(m)m.classList.remove('on');document.getElementById('mtc')?.remove();document.body.classList.remove('noscroll');if(tab==='ibadah')render()}
 function mList(){const L=bms().filter(b=>b.p===mPage),pan=document.getElementById('mPan');
  pan.innerHTML=`<div class="grab"></div><div class="shd"><h3>Pembatas</h3><button class="icb" data-act="mPanX" aria-label="Tutup">✕</button></div>${bms().length?`<div class="list qlist">${bms().slice().sort((a,b)=>(b.t||0)-(a.t||0)).map(bmRow).join('')}</div>`:'<p>Belum ada pembatas. Ketuk sebuah ayat untuk memasangnya.</p>'}<div class="goto"><input type="number" id="qPg2" min="1" max="604" inputmode="numeric" placeholder="Ke halaman 1–604" aria-label="Ke halaman"><button class="btn pri" data-act="mGo2">Buka</button></div>`;pan.hidden=false}
 
@@ -680,6 +703,8 @@ document.addEventListener('click',e=>{
  case 'mBm':return mBm(b.dataset.c);
  case 'mBmDel':{S.bm=bms().filter(x=>!(x.k===b.dataset.k&&x.c===b.dataset.c));save();if(document.getElementById('mus')?.classList.contains('on'))mList();else render();return}
  case 'mList':return mList();
+ case 'mTheme':return mThemeSheet();
+ case 'mSetTheme':{S.set.mTheme=v;save();mApply();mThemeSheet();return}
  case 'mGo':{const n=+document.getElementById('qPg').value;if(n>=1&&n<=604)mGoto(n);else toast('Isi nomor halaman 1–604.',false);return}
  case 'mGo2':{const n=+document.getElementById('qPg2').value;if(n>=1&&n<=604)mGoto(n);else toast('Isi nomor halaman 1–604.',false);return}
  case 'logP':return logPeriod();
