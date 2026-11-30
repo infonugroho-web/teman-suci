@@ -2,7 +2,7 @@
 
 Pendamping haid dan ibadah untuk muslimah Indonesia.
 
-**Versi 0.3 (prototipe uji)**
+**Versi 0.4.0**
 - Pengenalan awal 4 langkah dan layar utama dengan 2 tombol: **Catat haid** dan **Catat gejala**
 - Status harian: boleh sholat, puasa, dan berhubungan suami-istri atau belum, termasuk tahap mandi wajib
 - Perkiraan haid dari rata-rata berbobot 6 siklus terakhir; siklus tak wajar tidak dihitung; ditampilkan sebagai rentang tanggal
@@ -11,9 +11,10 @@ Pendamping haid dan ibadah untuk muslimah Indonesia.
   - Sholat: jadwal sholat termasuk Imsak, Terbit, dan Dhuha (dihitung di perangkat), lokasi bisa dipilih
   - Qadha sholat: penanda otomatis saat haid mulai atau berhenti di tengah waktu sholat
   - Puasa: utang puasa Ramadan, serta jadwal puasa sunnah (Senin-Kamis, Ayyamul Bidh, Arafah, Tasu'a-Asyura, Syawal) dengan tanda perkiraan haid
-  - Al-Qur'an: rasm Utsmani bertajwid berwarna, ketuk ayat untuk terjemah Kemenag
+  - Al-Qur'an: tampilan per halaman Mushaf Madinah (604 halaman, 15 baris) bertajwid berwarna, geser untuk pindah halaman, ketuk ayat untuk terjemah Kemenag, pembatas Tilawah/Hafalan/Muraja'ah/Lainnya
 - Kalender, riwayat siklus, prediksi masa subur, catatan gejala, suasana hati, dan keputihan
 - Wawasan: 21 artikel fikih haid dan kesehatan reproduksi; rujukan dirangkum di Pengaturan > Tentang & rujukan
+- Tema terang dan gelap
 - Pengaturan: siklus dan laporan untuk bidan, sembunyikan konten suami-istri, PIN, cadangan data, bantuan
 
 Rujukan fikih (mazhab Syafi'i): *Risalatul Mahidh*, *Al-Ibanah wa al-Ifadhah fi Ahkam al-Haidh wa an-Nifas wa al-Istihadhah*, dan *I'anatun Nisa'*. Seluruh isi masih rancangan dan **belum ditinjau ustadzah maupun bidan/dokter**. Prediksi masa subur bukan alat kontrasepsi.

@@ -1,7 +1,7 @@
 {
   "name": "Teman Suci",
   "short_name": "Teman Suci",
-  "description": "Pendamping haid dan ibadah muslimah: status harian sholat dan puasa, mandi wajib, utang puasa, kalender dan prediksi siklus. Prototipe uji.",
+  "description": "Pendamping haid dan ibadah muslimah: status harian sholat dan puasa, mandi wajib, utang puasa, kalender dan prediksi siklus.",
   "lang": "id",
   "start_url": "./",
   "scope": "./",
