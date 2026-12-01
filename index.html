@@ -677,8 +677,7 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="help">Cara memakai Teman Suci<span>›</span></button>
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
-  <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button>
-  <a class="row" href="https://github.com/infonugroho-web/teman-suci/issues" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">Kirim masukan<span>›</span></a></div>
+  <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
  <p class="foot">Teman Suci versi 0.5.0</p>`,true)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
