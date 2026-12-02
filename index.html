@@ -252,16 +252,37 @@ input[type=number]{font:inherit;font-size:16px;border:1.5px solid var(--line);bo
 .mm .wd{font-size:12px;color:var(--mut);padding:4px 0}.mm .wk{padding:2px 0}.mm .wk b{width:34px;height:34px;margin:0 auto}.mm .wk.t{box-shadow:none;background:none}.mm .wk.t b{outline:2px solid var(--ink);outline-offset:1px}
 .mau{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--line);background:var(--card);color:var(--ink)}
 .mau span{flex:1;min-width:0}.mau b{display:block;font-size:14px}.mau small{color:var(--mut);font-size:12px}.mau .icb{font-size:15px}
+.tabs div{grid-template-columns:repeat(5,minmax(0,1fr))}.tab{font-size:12px}
+.sth{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.sth .rg{position:relative;width:104px;height:104px}.sth .rg svg{width:104px;height:104px;transform:rotate(-90deg)}
+.sth .rg b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-size:24px;line-height:1.05;letter-spacing:-.02em}.sth .rg b small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0}
+.stn{font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}.stn small{font-size:15px;font-weight:700;color:var(--mut);margin-left:4px;letter-spacing:0}
+.stm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.stm div{background:var(--bg);border-radius:16px;padding:10px 12px}.stm b{display:block;font-size:20px;letter-spacing:-.02em}.stm span{font-size:12px;color:var(--mut)}
+.wkb{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:128px;margin-top:10px}
+.wkb div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;font-size:11px;color:var(--mut)}
+.wkb i{display:block;width:100%;max-width:26px;border-radius:9px 9px 4px 4px;background:var(--rose);min-height:4px}
+.wkb .z i{background:var(--line)}.wkb .h i{background:repeating-linear-gradient(135deg,var(--rosel) 0 5px,transparent 5px 9px);box-shadow:inset 0 0 0 1.5px var(--rosel)}
+.wkb .t{color:var(--ink);font-weight:800}.wkb em{font-style:normal;font-weight:700;color:var(--ink);font-size:11px}
+.nas{background:var(--plml);border-radius:22px;padding:18px 18px 16px;margin-top:14px;position:relative}
+.nas h3{margin:0 0 6px;font-size:16px;color:var(--plum)}.nas p{margin:0 0 12px;font-size:15px}
+.nas blockquote{margin:0;padding:12px 0 0;border-top:1px solid color-mix(in srgb,var(--plum) 25%,transparent);font-size:16px;line-height:1.55}
+.nas cite{display:block;margin-top:6px;font-size:13px;color:var(--mut);font-style:normal;font-weight:600}
+.lgd{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:10px}.lgd i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--rose);margin-right:5px;vertical-align:-1px}.lgd .h i{background:var(--rosel)}
+.adzx{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:20;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;padding:12px 20px;box-shadow:var(--sh)}
+.opt{display:flex;align-items:center;gap:8px}.opt .row{flex:1}.opt .icb{margin-right:8px}
+.ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}.ck.on{border:7px solid var(--rose)}
 </style>
 </head>
 <body>
 <div class="lock" id="lock"><b style="font-size:22px">Teman Suci</b><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:170px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:170px">Buka</button><p id="pinMsg" style="margin:0"></p></div>
 <div class="ob" id="ob"></div>
-<div class="app"><div id="view"></div><p class="foot">Teman Suci versi 0.5.2 · Isi fikih dan kesehatan telah ditinjau ustadzah serta bidan/dokter, dan tidak menggantikan konsultasi langsung. Data hanya tersimpan di perangkat ini.</p></div>
+<div class="app"><div id="view"></div><p class="foot">Teman Suci versi 0.6.0 · Isi fikih dan kesehatan telah ditinjau ustadzah serta bidan/dokter, dan tidak menggantikan konsultasi langsung. Data hanya tersimpan di perangkat ini.</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
 <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
 <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
 <button class="tab" data-tab="ibadah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>Ibadah</button>
+<button class="tab" data-tab="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistik</button>
 <button class="tab" data-tab="insight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>Wawasan</button>
 </div></nav>
 <div class="shade" id="shade"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
@@ -578,7 +599,7 @@ async function mGoto(p,hl){p=Math.max(1,Math.min(604,p|0));mPage=p;mSel=null;con
  if(mPage!==p)return;const v0=V[0],c=chOf(v0.s);
  m.querySelector('#mT').textContent=c?c.n:'';m.querySelector('#mS').textContent=`Juz ${v0.j} · Hizb ${v0.h} · Hal. ${p}`;
  P.className='pg'+(f?'':' flowm');P.style.fontFamily=f?`qp${p}`:'';P.style.fontPalette='';P.innerHTML=pageHTML(p,V,f?'lines':'flow');mApply();
- S.q={p,s:c?c.id:v0.s};save();if(hl)mAy(hl,true);
+ S.q={p,s:c?c.id:v0.s};save();clearTimeout(mPgT);mPgT=setTimeout(()=>{if(mPage===p&&musOn()){const r=tlD(tday());if(!r.p.includes(p)){r.p.push(p);save()}}},8000);if(hl)mAy(hl,true);
  [p+1,p-1].filter(x=>x>=1&&x<=604).forEach(x=>{pageData(x).catch(()=>{});pageFont(x)})}
 /* Murottal Syaikh Abdurrahman As-Sudais (EveryAyah.com, cadangan Quran.com) */
 let AU=null,auQ=[],auI=0;
@@ -618,6 +639,60 @@ function wlPing(){if(!musOn())return;wlT=Date.now();wlOn()}
 ['pointerdown','touchstart','keydown','wheel','scroll'].forEach(ev=>document.addEventListener(ev,()=>{if(musOn())wlPing()},{passive:true,capture:true}));
 setInterval(()=>{if(!WL)return;if(!musOn())return wlOff();if(!auOn()&&Date.now()-wlT>WL_IDLE)wlOff()},20e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&musOn()&&(auOn()||Date.now()-wlT<WL_IDLE))wlOn()});
+/* Statistik tilawah. Waktu dihitung per 5 detik, hanya bila ada sentuhan dalam 2 menit terakhir
+   (atau murottal sedang diputar), supaya layar yang dibiarkan menyala tidak ikut terhitung.
+   Halaman dihitung bila dibuka minimal 8 detik. Semua tersimpan di HP ini saja. */
+let actT=Date.now(),tlN=0,mPgT=0;
+['pointerdown','touchstart','keydown','wheel','scroll'].forEach(ev=>document.addEventListener(ev,()=>{actT=Date.now()},{passive:true,capture:true}));
+const tday=()=>ds(new Date());
+const tlD=d=>{S.tl=S.tl||{};return S.tl[d]=S.tl[d]||{a:0,m:0,p:[]}};
+setInterval(()=>{if(document.visibilityState!=='visible')return;const act=Date.now()-actT<120e3,mu=musOn(),au=auOn();if(!act&&!(mu&&au))return;
+ const r=tlD(tday());r.a+=5;if(mu)r.m+=5;if(++tlN%6===0)save()},5000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
+const tlR=d=>(S.tl&&S.tl[d])||{a:0,m:0,p:[]};
+const tlDone=r=>r.m>=180||r.p.length>0;
+function tlStreak(){const td=tday(),keys=Object.keys(S.tl||{}).sort();if(!keys.length)return 0;const first=keys[0];let n=0,d=td;
+ if(!tlDone(tlR(d)))d=addD(d,-1);
+ for(let i=0;i<800&&d>=first;i++,d=addD(d,-1)){if(tlDone(tlR(d))){n++;continue}if(inPeriod(d))continue;break}return n}
+const QT={rutin:['Amalan yang paling dicintai Allah adalah yang paling rutin dikerjakan, meskipun sedikit.','HR. Bukhari dan Muslim'],
+ syafaat:["Bacalah Al-Qur'an, karena ia akan datang pada hari kiamat sebagai pemberi syafaat bagi pembacanya.",'HR. Muslim'],
+ huruf:['Siapa yang membaca satu huruf dari Kitabullah, baginya satu kebaikan, dan satu kebaikan dibalas sepuluh kali lipat.','HR. Tirmidzi'],
+ mahir:["Orang yang mahir membaca Al-Qur'an bersama para malaikat yang mulia, dan orang yang membacanya terbata-bata dan merasa berat mendapat dua pahala.",'HR. Bukhari dan Muslim'],
+ khair:["Sebaik-baik kalian adalah orang yang mempelajari Al-Qur'an dan mengajarkannya.",'HR. Bukhari'],
+ tadabbur:['Kitab yang Kami turunkan kepadamu penuh berkah, agar mereka menghayati ayat-ayatnya dan agar orang yang berakal mengambil pelajaran.',"QS. Shad: 29"],
+ tenang:['Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram.',"QS. Ar-Ra'd: 28"],
+ ingat:['Maka ingatlah kepada-Ku, niscaya Aku pun ingat kepadamu.','QS. Al-Baqarah: 152'],
+ dzakir:['Laki-laki dan perempuan yang banyak mengingat Allah, Allah telah menyediakan bagi mereka ampunan dan pahala yang besar.','QS. Al-Ahzab: 35'],
+ aisyah:["Nabi ﷺ biasa bersandar di pangkuanku ketika aku sedang haid, lalu beliau membaca Al-Qur'an.",'HR. Bukhari dan Muslim, dari Aisyah']};
+const mnt=s=>s<60?(s>0?'<1':'0'):String(Math.round(s/60));
+function tlAdvice(r,y,goal,streak,st){const dn=+tday().replace(/-/g,''),pick=a=>QT[a[dn%a.length]];let h,t,q;
+ const dm=Math.round((r.m-y.m)/60);
+ if(st.k==='haid'){h="Saat haid pun tetap dekat dengan Al-Qur'an";t=(r.m>=60?`Masyaa Allah, hari ini ${mnt(r.m)} menit bersama mushaf. `:'')+'Rentetan istiqomah tidak putus selama haid. Isi waktu dengan dzikir, doa, menyimak murottal, atau membaca terjemah.';q=pick(['aisyah','dzakir','tenang','ingat'])}
+ else if(st.k==='mandi'){h='Haid sudah selesai?';t='Segera mandi wajib, lalu sambut lagi mushaf Anda. Satu halaman hari ini sudah menjadi awal yang baik.';q=pick(['syafaat','rutin'])}
+ else if(r.p.length>=goal){h='Target hari ini tercapai';t=`${r.p.length} halaman sudah Anda buka hari ini. Semoga Allah menerima dan menambah kecintaan Anda pada Al-Qur'an.`;q=pick(['mahir','huruf','khair'])}
+ else if(r.m>0&&y.m>0&&dm>=1){h='Lebih lama dari kemarin';t=`Bertambah ${dm} menit dibanding kemarin. Pertahankan, sedikit demi sedikit.`;q=pick(['huruf','syafaat','tadabbur'])}
+ else if(r.m>0&&y.m>0&&dm<=-1){h='Tidak apa-apa, yang penting tersambung';t='Hari ini sedikit lebih singkat dari kemarin. Tetap terhubung setiap hari lebih berharga daripada lama tapi jarang.';q=QT.rutin}
+ else if(r.m>0){h='Langkah yang baik hari ini';t=`Tinggal ${Math.max(0,goal-r.p.length)} halaman lagi untuk mencapai target harian.`;q=pick(['huruf','khair','tadabbur'])}
+ else if(streak>0){h=`Jaga rentetan ${streak} hari Anda`;t='Belum membuka mushaf hari ini. Satu halaman saja sudah cukup untuk menyambungnya.';q=QT.rutin}
+ else{h='Mulai dengan satu halaman';t='Tidak perlu banyak. Buka mushaf, baca satu halaman dengan tenang, dan rasakan bedanya.';q=pick(['syafaat','tadabbur','rutin'])}
+ return `<div class="nas"><h3>${h}</h3><p>${t}</p><blockquote>“${esc(q[0])}”<cite>${esc(q[1])}</cite></blockquote></div>`}
+function vStat(){const td=tday(),r=tlR(td),y=tlR(addD(td,-1)),goal=S.set.tlGoal||2,st=status(),streak=tlStreak(),haid=st.k==='haid';
+ const pct=r.a?Math.min(100,Math.round(r.m/r.a*100)):0,prog=haid?0:Math.min(1,r.p.length/goal),C=2*Math.PI*44;
+ const days=[...Array(7)].map((_,i)=>addD(td,i-6)),mx=Math.max(300,...days.map(d=>tlR(d).m));
+ const DN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
+ const mk=td.slice(0,7),monthP=Object.entries(S.tl||{}).filter(([d])=>d.startsWith(mk)).reduce((a,[,x])=>a+x.p.length,0);
+ const weekM=days.reduce((a,d)=>a+tlR(d).m,0);
+ return `<div class="top"><div><h1>Statistik</h1><small>Tilawah dan waktu di Teman Suci</small></div></div>
+ <div class="card"><div class="sth"><div class="rg"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="${haid?'var(--plum)':'var(--rose)'}" stroke-width="10" stroke-linecap="round" stroke-opacity="${prog?1:0}" stroke-dasharray="${(prog*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${haid?'—':r.p.length+'/'+goal}<small>${haid?'target jeda':'halaman'}</small></b></div>
+ <div><div class="sub" style="margin:0 0 4px">Tilawah hari ini</div><div class="stn">${mnt(r.m)}<small>menit</small></div><p class="sub" style="margin:8px 0 0">${r.a?`${pct}% dari ${mnt(r.a)} menit Anda di Teman Suci`:'Belum ada aktivitas hari ini'}</p></div></div>
+ <div class="stm"><div><b>${streak}</b><span>hari istiqomah</span></div><div><b>${monthP}</b><span>halaman bulan ini</span></div><div><b>${mnt(weekM)}</b><span>menit 7 hari</span></div></div>
+ <div class="two" style="margin:14px 0 0"><button class="btn gh" data-act="tlGoal">Target ${goal} hal</button><button class="btn pri" data-act="mOpen" data-v="${(S.q&&S.q.p)||1}">Buka mushaf</button></div></div>
+ ${tlAdvice(r,y,goal,streak,st)}
+ <div class="lbl">7 hari terakhir</div><div class="card" style="margin-top:0"><div class="wkb">${days.map(d=>{const x=tlR(d),hh=Math.round(x.m/mx*96),cls=(inPeriod(d)?'h ':'')+(x.m?'':'z ')+(d===td?'t':'');return `<div class="${cls}"><em>${x.m>=60?mnt(x.m):''}</em><i style="height:${Math.max(4,hh)}px"></i><span>${d===td?'Hari ini':DN[pd(d).getDay()]}</span></div>`}).join('')}</div>
+ <div class="lgd"><span><i></i>Menit tilawah</span><span class="h"><i></i>Hari haid</span></div></div>
+ <p class="sub" style="margin-top:12px">Waktu dihitung hanya saat Anda berinteraksi dengan aplikasi atau murottal sedang diputar. Halaman dihitung bila dibuka minimal 8 detik. Rentetan istiqomah tidak putus di hari haid. Semua data tersimpan di HP ini saja.</p>`}
+function tlGoalSheet(){const g=S.set.tlGoal||2;open(`<h3>Target harian</h3><p class="sub">Berapa halaman mushaf yang ingin Anda baca setiap hari? Saat haid, target otomatis dijeda.</p><div class="list">${[[1,'1 halaman'],[2,'2 halaman'],[4,'4 halaman (2 lembar)'],[10,'10 halaman (½ juz)'],[20,'20 halaman (1 juz)']].map(([v,n])=>`<button class="row" data-act="tlG" data-v="${v}">${n}<span class="ck ${g===v?'on':''}"></span></button>`).join('')}</div>`)}
+
 function mList(){const L=bms().filter(b=>b.p===mPage),pan=document.getElementById('mPan');
  pan.innerHTML=`<div class="grab"></div><div class="shd"><h3>Pembatas</h3><button class="icb" data-act="mPanX" aria-label="Tutup">✕</button></div>${bms().length?`<div class="list qlist">${bms().slice().sort((a,b)=>(b.t||0)-(a.t||0)).map(bmRow).join('')}</div>`:'<p>Belum ada pembatas. Ketuk sebuah ayat untuk memasangnya.</p>'}<div class="goto"><input type="number" id="qPg2" min="1" max="604" inputmode="numeric" placeholder="Ke halaman 1–604" aria-label="Ke halaman"><button class="btn pri" data-act="mGo2">Buka</button></div>`;pan.hidden=false}
 
@@ -626,7 +701,7 @@ function vInsight(){const v=visibleA();const cats=[['all','Semua'],['pop','Terpo
  return `<div class="top"><div><h1>Wawasan</h1><small>${v.length} artikel · ditinjau ustadzah dan bidan</small></div></div><div class="scrollx" style="margin-top:6px">${cats.map(([k,n])=>`<button class="chip" data-act="ic" data-v="${k}" aria-pressed="${insCat===k}">${n}</button>`).join('')}</div>
  <div class="grid">${list.map(artCard).join('')}</div>${S.set.hideIntim?'<p class="sub" style="margin-top:14px">Konten seputar hubungan suami-istri disembunyikan. Ubah di Pengaturan.</p>':''}`}
 
-function render(){document.getElementById('view').innerHTML={today:vToday,cal:vCal,ibadah:vIbadah,insight:vInsight}[tab]();
+function render(){document.getElementById('view').innerHTML={today:vToday,cal:vCal,ibadah:vIbadah,stat:vStat,insight:vInsight}[tab]();
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'))}
 function snap(){undo=JSON.stringify(S)}
 function toast(m,u=true){document.getElementById('toastMsg').textContent=m;document.getElementById('undoBtn').hidden=!u;const t=document.getElementById('toast');t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4500)}
@@ -674,8 +749,10 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
  <div class="lbl">Ibadah & konten</div><div class="list">
   <button class="row" data-act="locSet">Lokasi waktu sholat<span>${esc(loc().n)}</span></button>
   <button class="row" data-act="tgAdzan" role="switch" aria-checked="${!!S.set.adzan}">Pengingat masuk waktu sholat${sw(S.set.adzan)}</button>
+  ${S.set.adzan?`<button class="row" data-act="adzSheet">Suara pengingat<span>${ADZS[S.set.adzS||'hayya'][0].replace(/^Seruan /,'')}</span></button>
+  <button class="row" data-act="tgAdzH" role="switch" aria-checked="${S.set.adzH!==false}">Saat haid, ganti dengan pengingat dzikir${sw(S.set.adzH!==false)}</button>`:''}
   <button class="row" data-act="tgIntim" role="switch" aria-checked="${S.set.hideIntim}">Sembunyikan konten suami-istri${sw(S.set.hideIntim)}</button></div>
- <p class="sub" style="margin-top:6px">Pengingat berbunyi nada lembut lalu seruan "hayya 'alash shalah" saat aplikasi terbuka atau berjalan di latar belakang.</p>
+ <p class="sub" style="margin-top:6px">Pengingat berbunyi saat aplikasi terbuka atau berjalan di latar belakang. Saat Anda haid, adzan diganti nada lembut dan ajakan dzikir.</p>
  <p class="sub" style="margin-top:6px">Menyembunyikan artikel seputar hubungan suami-istri dan status "Suami-istri" di tab Ibadah.</p>
  <div class="lbl">Privasi & keamanan</div><div class="list">
   <button class="row" data-act="pinSet">Kunci dengan PIN<span>${S.set.pin?'Aktif':'Mati'}</span></button>
@@ -688,7 +765,7 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
   <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
- <p class="foot">Teman Suci versi 0.5.2</p>`,true)}
+ <p class="foot">Teman Suci versi 0.6.0</p>`,true)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
 function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
@@ -708,7 +785,7 @@ function about(){open(`<div class="shd"><button class="icb" data-act="close" ari
  <div class="card"><h3>Data ibadah</h3><p><b>Al-Qur'an:</b> teks rasm Utsmani dan tajwid dari Quran.com, terjemah Kementerian Agama RI.<br><b>Waktu sholat:</b> dihitung di HP Anda; Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyath 2 menit. Untuk sahur, cocokkan batas akhirnya dengan jadwal masjid setempat.<br><b>Kalender Hijriah:</b> Umm al-Qura, bisa selisih satu hari dengan penetapan Kementerian Agama.</p></div>
  <div class="card"><h3>Perkiraan siklus</h3><p>Dihitung dari riwayat Anda sendiri dan bukan alat kontrasepsi.</p></div>
  <div class="card"><h3>Murottal</h3><p>Bacaan Syaikh Abdurrahman As-Sudais, imam Masjidil Haram, dari EveryAyah.com.</p></div>
- <p class="foot">Teman Suci versi 0.5.2</p></div>`,true)}
+ <p class="foot">Teman Suci versi 0.6.0</p></div>`,true)}
 function backup(){open(`<h3>Cadangan & pulihkan</h3><p class="sub">Simpan cadangan sebagai file, lalu simpan file itu di tempat aman, misalnya Google Drive atau kirim ke WhatsApp sendiri. Di HP baru, buka Teman Suci lalu pilih "Pulihkan dari file".</p>
  <button class="btn w pri" data-act="bkSave">Simpan cadangan sebagai file</button><button class="btn w gh" style="margin-top:10px" data-act="bkLoad">Pulihkan dari file</button><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
  <p class="sub" style="margin-top:12px">Memulihkan akan mengganti semua catatan di HP ini dengan isi file cadangan.</p>`)}
@@ -793,6 +870,14 @@ document.addEventListener('click',e=>{
  case 'qx':snap();S.qadha=S.qadha.filter(q=>q.id!=b.dataset.id);commit('Dihapus.');return;
  case 'qadd':snap();S.qadha.push({id:nextQ(),t:document.getElementById('qSh').value+', '+fmt(T),d:false});commit('Ditambahkan.');return;
  case 'tgIntim':S.set.hideIntim=!S.set.hideIntim;save();render();settings();return;
+ case 'adzSheet':return adzSheet();
+ case 'adzS':{S.set.adzS=v;save();adzSheet();return}
+ case 'adzTry':{if(v==='nada'){adzStop();chime();return}adzPlay(v==='full'?'adzan.mp3':'hayya.mp3',v==='full');return}
+ case 'adzStop':return adzStop();
+ case 'adzBack':{adzStop();return settings()}
+ case 'tgAdzH':{S.set.adzH=S.set.adzH===false;save();settings();return}
+ case 'tlGoal':return tlGoalSheet();
+ case 'tlG':{S.set.tlGoal=+v;save();close();render();toast('Target harian: '+v+' halaman.',false);return}
  case 'tgAdzan':{S.set.adzan=!S.set.adzan;save();settings();if(S.set.adzan){chime();try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(e){}toast('Pengingat waktu sholat aktif.',false)}return}
  case 'auOne':return auPlay(b.dataset.k,false);
  case 'auFrom':return auPlay(b.dataset.k,true);
@@ -841,9 +926,16 @@ if(S.set.pin){lock.classList.add('on');document.getElementById('pinGo').addEvent
 let ACX=null,adzLast='';
 function chime(){try{ACX=ACX||new(window.AudioContext||window.webkitAudioContext)();if(ACX.resume)ACX.resume();const t0=ACX.currentTime+.05;
  [[659.25,0],[987.77,.32],[1318.5,.64]].forEach(([f,d])=>{const o=ACX.createOscillator(),g=ACX.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+d);g.gain.linearRampToValueAtTime(.22,t0+d+.03);g.gain.exponentialRampToValueAtTime(.0005,t0+d+1.8);o.connect(g);g.connect(ACX.destination);o.start(t0+d);o.stop(t0+d+1.9)})}catch(e){}}
-function hayya(){try{const a=new Audio('hayya.mp3');a.play().catch(()=>{})}catch(e){}}
-function adzFire(n){const st=status(),haid=st.k==='haid';chime();if(!haid)setTimeout(hayya,2300);if(navigator.vibrate)navigator.vibrate([180,90,180]);
- const msg=haid?`Masuk waktu ${n}. Anda sedang haid, tidak sholat.`:`Masuk waktu ${n}. Hayya 'alash shalah.`;toast(msg,false);
+let ADZ=null;
+function adzStop(){if(ADZ){ADZ.pause();ADZ=null}const x=document.getElementById('adzX');if(x)x.remove()}
+function adzPlay(src,long){adzStop();try{const a=new Audio(src);ADZ=a;a.onended=adzStop;a.play().catch(()=>{});if(long){const b=document.createElement('button');b.id='adzX';b.className='adzx';b.dataset.act='adzStop';b.textContent='■ Hentikan adzan';document.body.appendChild(b)}}catch(e){}}
+const ADZS={hayya:['Seruan "Hayya \'alash sholah"','Potongan adzan, ±20 detik'],full:['Adzan lengkap','Subuh memakai adzan Subuh, ±2,5 menit'],nada:['Nada lembut saja','Tiga denting singkat'],getar:['Getar saja','Tanpa suara']};
+function adzSound(n,mode){if(mode==='getar'){if(navigator.vibrate)navigator.vibrate([180,90,180,90,180]);return}
+ chime();if(navigator.vibrate)navigator.vibrate([180,90,180]);
+ if(mode==='hayya')setTimeout(()=>adzPlay('hayya.mp3'),2300);else if(mode==='full')setTimeout(()=>adzPlay(n==='Subuh'?'adzan_subuh.mp3':'adzan.mp3',1),2300)}
+function adzSheet(){const m=S.set.adzS||'hayya';open(`<div class="shd"><button class="icb" data-act="adzBack" aria-label="Kembali">${IC.back}</button><h3>Suara pengingat</h3></div><p class="sub">Ketuk ▶ untuk mendengar contoh.</p><div class="list">${Object.entries(ADZS).map(([k,[n,d]])=>`<div class="opt"><button class="row" data-act="adzS" data-v="${k}"><span style="text-align:left;flex:1"><b style="display:block;font-weight:600">${n}</b><small style="color:var(--mut);font-size:13px">${d}</small></span><span class="ck ${m===k?'on':''}"></span></button>${k==='getar'?'':`<button class="icb" data-act="adzTry" data-v="${k}" aria-label="Dengarkan ${n}">▶</button>`}</div>`).join('')}</div><p class="sub" style="margin-top:10px">Pengingat hanya berbunyi saat Teman Suci terbuka atau masih berjalan di latar belakang.</p>`)}
+function adzFire(n){const st=status(),haid=st.k==='haid',mode=S.set.adzS||'hayya';adzSound(n,haid&&S.set.adzH!==false?(mode==='getar'?'getar':'nada'):mode);
+ const msg=haid?`Waktu ${n}. Anda sedang haid, tidak sholat. Saatnya dzikir dan doa: subhanallah, alhamdulillah, laa ilaaha illallah, allahu akbar.`:`Masuk waktu ${n}. Hayya 'alash sholah.`;toast(msg,false);
  try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden){navigator.serviceWorker.ready.then(r=>r.showNotification('Teman Suci',{body:msg,icon:'icon-192.png',tag:'waktu-sholat'})).catch(()=>{})}}catch(e){}}
 setInterval(()=>{if(!S.set.adzan)return;const now=new Date(),d=ds(now),t=times(d),h=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600,NMx={subuh:'Subuh',dzuhur:'Dzuhur',ashar:'Ashar',maghrib:'Maghrib',isya:'Isya'};
  for(const k in NMx){const dl=(h-t[k])*60;if(dl>=0&&dl<1.5&&adzLast!==d+k){adzLast=d+k;adzFire(NMx[k])}}},15000);
