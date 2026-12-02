@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "id.temansuci.app",
+      "sha256_cert_fingerprints": [
+        "BE:1B:F5:E0:2E:97:DB:0A:53:50:62:7F:48:4A:46:15:09:4A:2C:01:88:4B:81:6E:37:6A:08:2A:DB:4B:8B:6D",
+        "27:B3:95:F1:FC:CF:ED:FF:2F:80:B7:02:79:24:7A:F9:30:C3:C3:C5:C9:20:99:E3:29:10:9F:F1:B2:65:A8:BA"
+      ]
+    }
+  }
+]
