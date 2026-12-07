@@ -273,12 +273,30 @@ input[type=number]{font:inherit;font-size:16px;border:1.5px solid var(--line);bo
 .adzx{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:20;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;padding:12px 20px;box-shadow:var(--sh)}
 .opt{display:flex;align-items:center;gap:8px}.opt .row{flex:1}.opt .icb{margin-right:8px}
 .ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}.ck.on{border:7px solid var(--rose)}
+.seg.s4{grid-template-columns:repeat(4,minmax(0,1fr))}.seg.s4 button{font-size:14px}
+.arb{font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;direction:rtl;text-align:right;font-size:25px;line-height:2.05;color:var(--ink);margin:6px 0 10px;word-spacing:2px}
+.ltn{font-style:italic;color:var(--plum);font-size:15px;line-height:1.6;margin:0 0 8px}
+.src{font-size:13px;color:var(--mut);margin:8px 0 0}
+.dzc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.dzb{border:0;border-radius:20px;padding:14px;text-align:left;background:var(--card);box-shadow:var(--sh);display:grid;gap:4px;color:var(--ink)}
+.dzb.now{background:var(--plum);color:#fff}.dzb.now small{color:#f3e6ee}.dzb b{font-size:17px}.dzb small{font-size:13px;color:var(--mut)}
+.dzb i{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}.dzb i u{display:block;height:100%;background:var(--rose)}.dzb.now i{background:rgba(255,255,255,.25)}.dzb.now i u{background:#fff}
+.ver{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}.ver .chip[disabled]{opacity:.55}
+.dzh{display:flex;align-items:center;gap:10px;margin-bottom:6px}.dzh h3{flex:1;margin:0}.dzh small{color:var(--mut);font-weight:700}
+.dzp{height:5px;border-radius:9px;background:var(--line);margin:0 0 14px;overflow:hidden}.dzp u{display:block;height:100%;background:var(--rose);transition:width .25s}
+.tap{display:grid;place-items:center;gap:2px;width:100%;min-height:96px;border:0;border-radius:24px;background:var(--rose);color:#fff;font-weight:800;font-size:30px;margin:14px 0 10px;box-shadow:var(--sh);transition:transform .08s}
+.tap:active{transform:scale(.97)}.tap small{font-size:13px;font-weight:600;opacity:.9}.tap.done{background:var(--sage,#2f8f6f)}
+.dzn{display:flex;gap:10px}.dzn .btn{flex:1}
+.rw{display:grid;grid-template-columns:76px 1fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.rw:first-of-type{border-top:0}
+.rw b{font-size:15px}.rw div{display:flex;gap:8px;flex-wrap:wrap}
+.rwc{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+.rwc[aria-pressed=true]{background:var(--sage,#2f8f6f);border-color:var(--sage,#2f8f6f);color:#fff}.rwc em{font-style:normal;font-weight:600;opacity:.7}
 </style>
 </head>
 <body>
 <div class="lock" id="lock"><b style="font-size:22px">Teman Suci</b><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:170px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:170px">Buka</button><p id="pinMsg" style="margin:0"></p></div>
 <div class="ob" id="ob"></div>
-<div class="app"><div id="view"></div><p class="foot">Teman Suci versi 0.7.1 · Isi fikih dan kesehatan telah ditinjau ustadzah serta bidan/dokter, dan tidak menggantikan konsultasi langsung. Data hanya tersimpan di perangkat ini.</p></div>
+<div class="app"><div id="view"></div><p class="foot">Teman Suci versi 0.8.0 · Isi fikih dan kesehatan telah ditinjau ustadzah serta bidan/dokter, dan tidak menggantikan konsultasi langsung. Data hanya tersimpan di perangkat ini.</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
 <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
 <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
@@ -323,6 +341,7 @@ const A=[
 {id:'qadha',c:'fikih',pop:1,m:3,t:'Kapan sholat wajib diqadha saat haid mulai atau berhenti',b:`<p>Sholat yang ditinggalkan selama haid tidak perlu diganti. Namun ada dua kondisi yang membuat sholat wajib diqadha.</p><ul><li><b>Haid datang setelah masuk waktu sholat</b>, dan sebenarnya masih cukup waktu untuk sholat sebelum darah keluar. Sholat waktu itu wajib diqadha setelah suci.</li><li><b>Haid berhenti di akhir waktu</b>. Bila suci di waktu Ashar, wajib Ashar dan juga Dzuhur. Bila suci di waktu Isya, wajib Isya dan juga Maghrib.</li></ul><p>Fitur "Catat haid" menanyakan waktu sholat agar daftar qadha terisi otomatis.</p>`},
 {id:'mandi',c:'fikih',m:2,t:'Tata cara mandi wajib setelah haid',b:`<p>Setelah darah benar-benar berhenti, larangan haid belum berakhir sampai mandi wajib dilakukan.</p><ol><li>Niat dalam hati menghilangkan hadas besar karena haid. Lafal yang biasa diajarkan: <i>Nawaitul ghusla liraf'il hadatsil akbari minal haidhi fardhan lillahi ta'ala</i>.</li><li>Basuh kedua tangan dan bersihkan kemaluan.</li><li>Berwudhu seperti wudhu untuk sholat.</li><li>Siram kepala hingga air sampai ke pangkal rambut.</li><li>Ratakan air ke seluruh tubuh, dimulai dari sisi kanan.</li></ol><p>Yang wajib adalah niat dan meratakan air ke seluruh tubuh. Langkah lain adalah kesempurnaan (sunnah).</p>`},
 {id:'isti',c:'fikih',m:2,t:'Istihadhah: darah lebih dari 15 hari',b:`<p>Darah yang keluar di luar batas haid disebut istihadhah atau darah penyakit. Menurut mazhab Syafi'i, perempuan istihadhah tetap wajib sholat dan puasa, tanpa perbedaan pendapat di dalam mazhab.</p><p>Caranya: bersihkan dan sumbat atau balut tempat keluarnya darah, lalu berwudhu setiap kali masuk waktu sholat.</p><p>Menentukan mana yang haid dan mana yang istihadhah bisa rumit, karena bergantung pada warna darah dan kebiasaan haid sebelumnya. Tanyakan langsung kepada ustadzah. Periksakan juga ke bidan atau dokter, karena perdarahan panjang perlu dicari penyebabnya.</p>`},
+{id:'rawatib',c:'fikih',m:2,t:'Sholat sunnah rawatib: yang muakkad dan yang tidak',b:`<p>Sunnah rawatib adalah sholat sunnah yang mengiringi sholat fardhu, dikerjakan sebelumnya (qabliyah) atau sesudahnya (ba'diyah).</p><p><b>Muakkad (sangat dianjurkan), 10 rakaat:</b></p><ul><li>2 rakaat sebelum Subuh. Keutamaannya lebih baik dari dunia dan seisinya (HR. Muslim).</li><li>2 rakaat sebelum Dzuhur dan 2 rakaat sesudahnya.</li><li>2 rakaat sesudah Maghrib.</li><li>2 rakaat sesudah Isya.</li></ul><p><b>Ghairu muakkad (dianjurkan):</b> tambahan 2 rakaat sebelum dan 2 sesudah Dzuhur, 2 atau 4 rakaat sebelum Ashar, 2 rakaat sebelum Maghrib, dan 2 rakaat sebelum Isya.</p><p>Tidak ada sunnah ba'diyah Subuh dan ba'diyah Ashar, karena setelah keduanya termasuk waktu yang dimakruhkan untuk sholat sunnah tanpa sebab.</p><p>Saat haid dan nifas tidak ada sholat fardhu maupun sunnah, sehingga daftar rawatib disembunyikan.</p><p class="src">Rujukan: kajian fikih sholat mazhab Syafi'i; HR. Muslim dan At-Tirmidzi.</p>`},
 {id:'nifas',c:'fikih',pop:1,m:3,t:'Nifas: lama, batas, dan kapan kembali sholat',b:`<p>Nifas adalah darah yang keluar setelah rahim kosong dari kandungan, yaitu setelah melahirkan. Hukumnya sama dengan haid: tidak sholat, tidak puasa, tidak thawaf, tidak menyentuh mushaf, tidak berdiam di masjid, dan belum boleh berhubungan suami-istri.</p><ul><li><b>Paling sebentar:</b> sekejap. Bila darah berhenti, nifas pun selesai.</li><li><b>Umumnya:</b> 40 hari.</li><li><b>Paling lama:</b> 60 hari. Darah yang masih keluar setelah 60 hari adalah istihadhah: tetap sholat dan puasa, berwudhu setiap masuk waktu sholat.</li></ul><p><b>Tidak harus menunggu 40 hari.</b> Bila darah sudah berhenti, misalnya di hari ke-20, segera mandi wajib lalu kembali sholat dan puasa.</p><p>Darah yang keluar sebelum bayi lahir sempurna bukan nifas. Keguguran juga diikuti nifas bila yang keluar sudah berupa gumpalan darah atau daging calon janin; tanyakan kepada bidan bila ragu.</p><p>Bila darah berhenti lalu keluar lagi sebelum 60 hari, hukumnya bergantung pada lama jeda bersihnya. Catat tanggalnya di Teman Suci dan tanyakan rinciannya kepada ustadzah.</p><p>Puasa Ramadan yang ditinggalkan karena nifas wajib diqadha, sedangkan sholatnya tidak.</p><p class="src">Rujukan: <i>Al-Ibanah wa al-Ifadhah</i>; <i>Risalatul Mahidh</i>.</p>`},
 {id:'fidyah',c:'fikih',m:3,t:'Fidyah: kapan cukup qadha, kapan ditambah fidyah',b:`<p>Fidyah adalah memberi makan orang miskin sebanyak 1 mud makanan pokok (sekitar 6–7 ons beras) untuk setiap hari puasa yang ditinggalkan.</p><ul><li><b>Haid dan nifas:</b> cukup qadha, tanpa fidyah, selama dilunasi sebelum Ramadan berikutnya.</li><li><b>Hamil atau menyusui, khawatir pada diri sendiri</b> (atau pada diri dan anak): cukup qadha.</li><li><b>Hamil atau menyusui, khawatir hanya pada anak:</b> qadha ditambah fidyah 1 mud per hari.</li><li><b>Menunda qadha sampai masuk Ramadan berikutnya tanpa uzur:</b> qadha ditambah fidyah 1 mud per hari, dan bertambah setiap Ramadan yang terlewati. Penundaan karena uzur yang terus berlanjut, misalnya hamil lalu menyusui, tidak menambah fidyah.</li><li><b>Tidak mampu puasa selamanya</b> karena usia lanjut atau sakit yang tidak diharapkan sembuh: cukup fidyah.</li></ul><p>Menurut mazhab Syafi'i, fidyah dibayarkan dalam bentuk makanan pokok. Banyak lembaga zakat menerima fidyah dalam bentuk uang mengikuti pendapat mazhab Hanafi; tanyakan kepada ustadzah bila ragu.</p><p>Teman Suci menandai kartu Ramadan yang utangnya sudah melewati Ramadan berikutnya, lengkap dengan perkiraan jumlah fidyahnya.</p><p class="src">Rujukan: <i>I'anatun Nisa'</i>; kajian fikih puasa mazhab Syafi'i.</p>`},
 {id:'puasa',c:'fikih',m:2,t:'Utang puasa Ramadan karena haid',b:`<p>Perempuan haid tidak berpuasa. Berbeda dengan sholat, puasa Ramadan yang ditinggalkan wajib diganti (qadha) di hari lain.</p><p>Bila darah berhenti sebelum Subuh, puasa hari itu tetap sah walaupun mandi wajib baru dilakukan setelah Subuh, asalkan sudah berniat.</p><p>Teman Suci menghitung utang puasa dari hari haid yang jatuh di bulan Ramadan, lalu mencatat pelunasannya. Usahakan dilunasi sebelum Ramadan berikutnya; bila tertunda melewatinya tanpa uzur, selain qadha juga wajib fidyah.</p>`},
@@ -498,8 +517,8 @@ const nowH=()=>{const n=new Date();return n.getHours()+n.getMinutes()/60};
 function curWaktu(){const t=times(),h=nowH();if(h>=t.isya||h<t.subuh)return'Isya';if(h>=t.maghrib)return'Maghrib';if(h>=t.ashar)return'Ashar';if(h>=t.dzuhur)return'Dzuhur';if(h<t.terbit)return'Subuh';return''}
 let ibView='sholat';
 const PIN='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-function vIbadah(){const seg=`<div class="seg s3">${[['sholat','Sholat'],['puasa','Puasa'],['quran',"Al-Qur'an"]].map(([k,n])=>`<button data-act="iv" data-v="${k}" aria-pressed="${ibView===k}">${n}</button>`).join('')}</div>`;
- return `<div class="top"><div><h1>Ibadah</h1><small>${fmt(T)} · ${esc(hijri())}</small></div></div>${stCard()}${seg}${{sholat:ibSholat,puasa:ibPuasa,quran:ibQuran}[ibView]()}`}
+function vIbadah(){const seg=`<div class="seg s4">${[['sholat','Sholat'],['puasa','Puasa'],['quran',"Al-Qur'an"],['doa','Doa']].map(([k,n])=>`<button data-act="iv" data-v="${k}" aria-pressed="${ibView===k}">${n}</button>`).join('')}</div>`;
+ return `<div class="top"><div><h1>Ibadah</h1><small>${fmt(T)} · ${esc(hijri())}</small></div></div>${stCard()}${seg}${{sholat:ibSholat,puasa:ibPuasa,quran:ibQuran,doa:ibDoa}[ibView]()}`}
 function ibNote(){const st=status(),cur=curWaktu();
  if(st.k==='haid')return `<div class="card note"><h3>Sedang ${st.L&&st.L.n?'nifas':'haid'}, tidak sholat</h3><p>Saat darah berhenti, tekan "Catat ${st.L&&st.L.n?'nifas':'haid'}" di waktu sholat yang sedang berjalan agar sholat yang wajib ditunaikan dan diqadha tercatat.</p></div>`;
  if(st.k==='mandi')return `<div class="card note"><h3>Darah sudah berhenti</h3><p>Segera mandi wajib, lalu tunaikan sholat ${cur||'berikutnya'}.</p></div>`;
@@ -512,9 +531,48 @@ function ibSholat(){const t=times(),h=nowH(),W=['subuh','dzuhur','ashar','maghri
  const qs=S.qadha.map(q=>`<div class="q ${q.d?'done':''}"><input type="checkbox" data-act="qd" data-id="${q.id}" ${q.d?'checked':''} aria-label="Sudah diqadha"><span>${esc(q.t)}</span><button class="x" data-act="qx" data-id="${q.id}" aria-label="Hapus">✕</button></div>`).join('')||'<p>Belum ada sholat yang perlu diqadha.</p>';
  return `${ibNote()}<div class="card pth"><div><small>Menuju ${NM[nx]}</small><b>${PT.hm(nt)}</b><span>${mn>=60?Math.floor(mn/60)+' jam ':''}${mn%60} menit lagi</span></div><button class="chip loc" data-act="locSet">${PIN}${esc(loc().n)}</button></div>
  <div class="card ptl">${rows}</div><p class="sub" style="margin-top:8px">Perkiraan hitungan (Subuh 20°, Isya 18°, ihtiyath 2 menit). Cocokkan dengan jadwal masjid setempat.${loc().def?' Lokasi belum diatur, sementara memakai Jakarta.':''}</p>
+ ${rwCard()}
  <h2>Sholat yang perlu diqadha</h2><p class="sub">Terisi otomatis saat haid mulai atau berhenti di tengah waktu sholat.</p><div class="card">${qs}<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><select id="qSh">${SHOLAT.map(x=>`<option>${x}</option>`).join('')}</select><button class="btn gh" data-act="qadd">Tambah sendiri</button></div></div>
  <button class="link" data-act="read" data-id="qadha">Pelajari aturan qadha sholat</button>`}
 function locSheet(){open(`<h3>Lokasi waktu sholat</h3><p class="sub">Lokasi hanya dipakai di HP ini untuk menghitung jadwal.</p><button class="btn w pri" data-act="locGeo">${PIN} Gunakan lokasi saya</button><div class="lbl">Atau pilih kota</div><div class="chips">${CITY.map(([n],i)=>`<button class="chip" data-act="locCity" data-v="${i}" aria-pressed="${loc().n===n}">${n}</button>`).join('')}</div>`)}
+
+/* ---------- Sunnah rawatib ---------- */
+const RW=[['Subuh',[['sq','Qabliyah',2,1]]],['Dzuhur',[['dq','Qabliyah',2,1],['dq2','Qabliyah',2,0],['db','Ba\'diyah',2,1],['db2','Ba\'diyah',2,0]]],['Ashar',[['aq','Qabliyah',4,0]]],['Maghrib',[['mq','Qabliyah',2,0],['mb','Ba\'diyah',2,1]]],['Isya',[['iq','Qabliyah',2,0],['ib','Ba\'diyah',2,1]]]];
+function rwCard(){const st=status();if(st.k==='haid')return '';const d=(S.rw||{})[T]||{},n=Object.keys(d).length;
+ return `<h2>Sunnah rawatib</h2><p class="sub">Ketuk yang sudah dikerjakan hari ini. <b>Muakkad</b> (sangat dianjurkan) ditandai ★: 2 sebelum Subuh, 2 sebelum dan 2 sesudah Dzuhur, 2 sesudah Maghrib, 2 sesudah Isya.</p>
+ <div class="card">${RW.map(([w,L])=>`<div class="rw"><b>${w}</b><div>${L.map(([k,n2,r,m])=>`<button class="rwc" data-act="rwT" data-v="${k}" aria-pressed="${!!d[k]}">${m?'★ ':''}${n2} <em>${r} rakaat</em></button>`).join('')}</div></div>`).join('')}
+ <p class="sub" style="margin:10px 0 0">${n?`${n} sunnah rawatib dikerjakan hari ini.`:'Belum ada yang dicentang hari ini.'}</p></div>
+ <button class="link" data-act="read" data-id="rawatib">Pelajari sholat sunnah rawatib</button>`}
+const RWH={Subuh:'2 rakaat qabliyah (muakkad)',Dzuhur:'qabliyah dan ba\'diyah (muakkad)',Ashar:'4 rakaat qabliyah',Maghrib:'2 rakaat ba\'diyah (muakkad)',Isya:'2 rakaat ba\'diyah (muakkad)'};
+
+/* ---------- Doa & dzikir (data di doa.js, dimuat saat dibutuhkan) ---------- */
+let DOAP=null;
+function needDoa(){if(window.DOA)return Promise.resolve(window.DOA);if(DOAP)return DOAP;DOAP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='doa.js?v=1';sc.onload=()=>ok(window.DOA);sc.onerror=()=>{DOAP=null;no()};document.head.appendChild(sc)});return DOAP}
+const DZV=[['umum','Umum (Hisnul Muslim)',1],['matsurat',"Al-Ma'tsurat",0],['wirdul','Wirdul Lathif',0]];
+const dzList=w=>(window.DOA?window.DOA.dz:[]).filter(x=>x.w==='ps'||x.w===w);
+const dzKey=w=>T+w;
+const dzDone=w=>{const L=dzList(w),c=(S.dz||{})[dzKey(w)]||[];return L.filter((x,i)=>(c[i]||0)>=x.n).length};
+function ibDoa(){if(!window.DOA){needDoa().then(()=>{if(tab==='ibadah'&&ibView==='doa')render()}).catch(()=>{});return `<div class="card"><p>Memuat doa dan dzikir…</p></div>`}
+ const D=window.DOA,h=nowH(),t=times(),pagi=h>=t.subuh&&h<t.ashar,ver=S.set.dzv||'umum',st=status();
+ const card=(w,nm,sub)=>{const L=dzList(w),dn=dzDone(w);return `<button class="dzb ${(w==='p')===pagi?'now':''}" data-act="dzOpen" data-v="${w}"><b>${nm}</b><small>${sub}</small><small>${dn}/${L.length} bacaan</small><i><u style="width:${Math.round(dn/L.length*100)}%"></u></i></button>`};
+ const row=(x,i)=>`<button class="row" data-act="doaOpen" data-v="${i}">${esc(x.t)}<span>›</span></button>`;
+ return `${st.k==='haid'?`<div class="card note"><h3>Saat haid tetap boleh berdzikir</h3><p>Dzikir, doa, dan shalawat boleh dibaca. Ayat Al-Qur'an di dalam dzikir (Ayat Kursi, tiga Qul) dibaca dengan niat dzikir, bukan niat membaca Al-Qur'an.</p></div>`:''}
+ <h2>Dzikir pagi & petang</h2><div class="ver">${DZV.map(([k,n,ok])=>`<button class="chip" data-act="dzVer" data-v="${k}" aria-pressed="${ver===k}" ${ok?'':'disabled'}>${n}${ok?'':' · segera'}</button>`).join('')}</div>
+ <div class="dzc">${card('p','Dzikir pagi','Setelah Subuh')}${card('s','Dzikir petang','Setelah Ashar')}</div>
+ <p class="sub" style="margin-top:8px">Ketuk layar untuk menghitung. Hitungan tersimpan per hari.</p>
+ <h2>Doa harian</h2><div class="list">${D.doa.map((x,i)=>x.g==='harian'?row(x,i):'').join('')}</div>
+ <h2>Bacaan untuk situasi tertentu</h2><div class="list">${D.doa.map((x,i)=>x.g==='situasi'?row(x,i):'').join('')}</div>
+ <p class="sub" style="margin-top:10px">${esc(D.src)}</p>`}
+function doaOpen(i){const x=window.DOA.doa[i];open(`<div class="shd"><button class="icb" data-act="close" aria-label="Tutup">${IC.back}</button><h3>${esc(x.t)}</h3></div>
+ <p class="arb">${esc(x.ar)}</p><p class="ltn">${esc(x.lt)}</p><p>${esc(x.a)}</p>${x.note?`<p class="sub">${esc(x.note)}</p>`:''}<p class="src">${esc(x.src)}</p>`,true)}
+let dzW='p',dzI=0;
+function dzView(){const L=dzList(dzW),x=L[dzI];if(!x)return close();S.dz=S.dz||{};const c=S.dz[dzKey(dzW)]=S.dz[dzKey(dzW)]||[];const n=c[dzI]||0,ev=dzW==='s';
+ const arx=ev&&x.are?x.are:x.ar,ltx=ev&&x.lte?x.lte:x.lt,ax=ev&&x.ae?x.ae:x.a,dn=dzDone(dzW);
+ open(`<div class="dzh"><button class="icb" data-act="close" aria-label="Tutup">${IC.back}</button><h3>Dzikir ${ev?'petang':'pagi'}</h3><small>${dzI+1}/${L.length}</small></div>
+ <div class="dzp"><u style="width:${Math.round(dn/L.length*100)}%"></u></div>
+ <h3 style="margin:0 0 2px">${esc(ev?x.t.replace(/Ashbaḥnā/g,'Amsainā').replace(/ashbaḥnā/g,'amsainā').replace(/ashbaḥtu/g,'amsaitu').replace(/ashbaḥa/g,'amsā'):x.t)}</h3><p class="arb">${esc(arx)}</p><p class="ltn">${esc(ltx)}</p><p>${esc(ax)}</p><p class="src">${esc(x.src)}</p>
+ <button class="tap ${n>=x.n?'done':''}" data-act="dzTap">${n>=x.n?'✓':n}<small>${n>=x.n?'Selesai, ketuk untuk lanjut':'Ketuk · target '+x.n+'×'}</small></button>
+ <div class="dzn"><button class="btn gh" data-act="dzNav" data-v="-1" ${dzI?'':'disabled'}>Sebelumnya</button><button class="btn gh" data-act="dzNav" data-v="1">${dzI<L.length-1?'Berikutnya':'Selesai'}</button></div>`,true)}
 /* puasa sunnah */
 function sunnahList(){const out=[],H=[];for(let i=0;i<=400;i++){const d=addD(T,i),h=hp(d);if(!h)return[];H.push([d,h])}
  const add=(n,dd,ds2)=>out.push({n,dd,ds:ds2});
@@ -759,7 +817,9 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="locSet">Lokasi waktu sholat<span>${esc(loc().n)}</span></button>
   <button class="row" data-act="tgAdzan" role="switch" aria-checked="${!!S.set.adzan}">Pengingat masuk waktu sholat${sw(S.set.adzan)}</button>
   ${S.set.adzan?`<button class="row" data-act="adzSheet">Suara pengingat<span>${ADZS[S.set.adzS||'hayya'][0].replace(/^Seruan /,'')}</span></button>
-  <button class="row" data-act="tgAdzH" role="switch" aria-checked="${S.set.adzH!==false}">Saat haid, ganti dengan pengingat dzikir${sw(S.set.adzH!==false)}</button>`:''}
+  <button class="row" data-act="tgAdzH" role="switch" aria-checked="${S.set.adzH!==false}">Saat haid, ganti dengan pengingat dzikir${sw(S.set.adzH!==false)}</button>
+  <button class="row" data-act="tgRw" role="switch" aria-checked="${!!S.set.rwRem}">Ingatkan sunnah rawatib${sw(!!S.set.rwRem)}</button>
+  <button class="row" data-act="tgDz" role="switch" aria-checked="${S.set.dzRem!==false}">Ingatkan dzikir pagi & petang${sw(S.set.dzRem!==false)}</button>`:''}
   <button class="row" data-act="tgIntim" role="switch" aria-checked="${S.set.hideIntim}">Sembunyikan konten suami-istri${sw(S.set.hideIntim)}</button></div>
  <p class="sub" style="margin-top:6px">Pengingat berbunyi saat aplikasi terbuka atau berjalan di latar belakang. Saat Anda haid, adzan diganti nada lembut dan ajakan dzikir.</p>
  <p class="sub" style="margin-top:6px">Menyembunyikan artikel seputar hubungan suami-istri dan status "Suami-istri" di tab Ibadah.</p>
@@ -775,10 +835,10 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
   <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
- <p class="foot">Teman Suci versi 0.7.1</p>`,true)}
+ <p class="foot">Teman Suci versi 0.8.0</p>`,true)}
 /* Isi FORM_URL dengan tautan Google Form anonim bila sudah jadi */
 const FORM_URL='',DEV_MAIL='nugrohoapps.dev@gmail.com';
-function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.7.1')}">Kirim email</a>`)}
+function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.8.0')}">Kirim email</a>`)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
 function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
@@ -798,7 +858,7 @@ function about(){open(`<div class="shd"><button class="icb" data-act="close" ari
  <div class="card"><h3>Data ibadah</h3><p><b>Al-Qur'an:</b> teks rasm Utsmani dan tajwid dari Quran.com, terjemah Kementerian Agama RI.<br><b>Waktu sholat:</b> dihitung di HP Anda; Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyath 2 menit. Untuk sahur, cocokkan batas akhirnya dengan jadwal masjid setempat.<br><b>Kalender Hijriah:</b> Umm al-Qura, bisa selisih satu hari dengan penetapan Kementerian Agama.</p></div>
  <div class="card"><h3>Perkiraan siklus</h3><p>Dihitung dari riwayat Anda sendiri dan bukan alat kontrasepsi.</p></div>
  <div class="card"><h3>Murottal</h3><p>Bacaan Syaikh Abdurrahman As-Sudais, imam Masjidil Haram, dari EveryAyah.com.</p></div>
- <p class="foot">Teman Suci versi 0.7.1</p></div>`,true)}
+ <p class="foot">Teman Suci versi 0.8.0</p></div>`,true)}
 function backup(){open(`<h3>Cadangan & pulihkan</h3><p class="sub">Simpan cadangan sebagai file, lalu simpan file itu di tempat aman, misalnya Google Drive atau kirim ke WhatsApp sendiri. Di HP baru, buka Teman Suci lalu pilih "Pulihkan dari file".</p>
  <button class="btn w pri" data-act="bkSave">Simpan cadangan sebagai file</button><button class="btn w gh" style="margin-top:10px" data-act="bkLoad">Pulihkan dari file</button><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
  <p class="sub" style="margin-top:12px">Memulihkan akan mengganti semua catatan di HP ini dengan isi file cadangan.</p>`)}
@@ -888,8 +948,18 @@ document.addEventListener('click',e=>{
  case 'adzTry':{if(v==='nada'){adzStop();chime();return}adzPlay(v==='full'?'adzan.mp3':'hayya.mp3',v==='full');return}
  case 'adzStop':return adzStop();
  case 'adzBack':{adzStop();return settings()}
+ case 'tgRw':{S.set.rwRem=!S.set.rwRem;save();settings();return}
+ case 'tgDz':{S.set.dzRem=S.set.dzRem===false;save();settings();return}
  case 'tgAdzH':{S.set.adzH=S.set.adzH===false;save();settings();return}
  case 'tlGoal':return tlGoalSheet();
+ case 'rwT':{S.rw=S.rw||{};const d=S.rw[T]=S.rw[T]||{};if(d[v])delete d[v];else d[v]=1;for(const k in S.rw)if(k<addD(T,-60))delete S.rw[k];save();render();return}
+ case 'dzVer':{S.set.dzv=v;save();render();return}
+ case 'dzOpen':return needDoa().then(()=>{dzW=v;const L=dzList(v),c=(S.dz||{})[dzKey(v)]||[];dzI=Math.max(0,L.findIndex((x,i)=>(c[i]||0)<x.n));dzView()}).catch(()=>toast('Gagal memuat. Periksa koneksi lalu coba lagi.',false));
+ case 'doaOpen':return needDoa().then(()=>doaOpen(+v));
+ case 'dzNav':{const L=dzList(dzW);dzI+=+v;if(dzI>=L.length){close();render();toast('Dzikir '+(dzW==='p'?'pagi':'petang')+' selesai. Semoga Allah menerima.',false);return}dzI=Math.max(0,dzI);return dzView()}
+ case 'dzTap':{const L=dzList(dzW),x=L[dzI],c=S.dz[dzKey(dzW)];if((c[dzI]||0)>=x.n){dzI++;if(dzI>=L.length){close();render();toast('Dzikir '+(dzW==='p'?'pagi':'petang')+' selesai. Semoga Allah menerima.',false);return}return dzView()}
+  c[dzI]=(c[dzI]||0)+1;if(navigator.vibrate)navigator.vibrate(c[dzI]>=x.n?[30,60,30]:12);for(const k in S.dz)if(k.slice(0,10)<addD(T,-14))delete S.dz[k];save();
+  const bt=b;if(c[dzI]>=x.n){bt.classList.add('done');bt.innerHTML='✓<small>Selesai, ketuk untuk lanjut</small>';const u=document.querySelector('.dzp u');if(u)u.style.width=Math.round(dzDone(dzW)/L.length*100)+'%'}else bt.firstChild.textContent=c[dzI];return}
  case 'feedback':return feedback();
  case 'pickT':{tmp.n=v==='n'?1:0;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));const t=document.getElementById('lpT'),h=document.getElementById('lpH');if(t)t.textContent=tmp.n?'Kapan darah nifas mulai keluar?':'Kapan haid dimulai?';if(h)h.hidden=!tmp.n;return}
  case 'tlG':{S.set.tlGoal=+v;save();close();render();toast('Target harian: '+v+' halaman.',false);return}
@@ -950,7 +1020,8 @@ function adzSound(n,mode){if(mode==='getar'){if(navigator.vibrate)navigator.vibr
  if(mode==='hayya')setTimeout(()=>adzPlay('hayya.mp3'),2300);else if(mode==='full')setTimeout(()=>adzPlay(n==='Subuh'?'adzan_subuh.mp3':'adzan.mp3',1),2300)}
 function adzSheet(){const m=S.set.adzS||'hayya';open(`<div class="shd"><button class="icb" data-act="adzBack" aria-label="Kembali">${IC.back}</button><h3>Suara pengingat</h3></div><p class="sub">Ketuk ▶ untuk mendengar contoh.</p><div class="list">${Object.entries(ADZS).map(([k,[n,d]])=>`<div class="opt"><button class="row" data-act="adzS" data-v="${k}"><span style="text-align:left;flex:1"><b style="display:block;font-weight:600">${n}</b><small style="color:var(--mut);font-size:13px">${d}</small></span><span class="ck ${m===k?'on':''}"></span></button>${k==='getar'?'':`<button class="icb" data-act="adzTry" data-v="${k}" aria-label="Dengarkan ${n}">▶</button>`}</div>`).join('')}</div><p class="sub" style="margin-top:10px">Pengingat hanya berbunyi saat Teman Suci terbuka atau masih berjalan di latar belakang.</p>`)}
 function adzFire(n){const st=status(),haid=st.k==='haid',mode=S.set.adzS||'hayya';adzSound(n,haid&&S.set.adzH!==false?(mode==='getar'?'getar':'nada'):mode);
- const msg=haid?`Waktu ${n}. Anda sedang haid, tidak sholat. Saatnya dzikir dan doa: subhanallah, alhamdulillah, laa ilaaha illallah, allahu akbar.`:`Masuk waktu ${n}. Hayya 'alash sholah.`;toast(msg,false);
+ const dzr=S.set.dzRem!==false&&(n==='Subuh'||n==='Ashar')?` Jangan lupa dzikir ${n==='Subuh'?'pagi':'petang'}.`:'',rwr=!haid&&S.set.rwRem&&RWH[n]?` Sunnah ${RWH[n]}.`:'';
+ const msg=(haid?`Waktu ${n}. Anda sedang haid, tidak sholat. Saatnya dzikir dan doa: subhanallah, alhamdulillah, laa ilaaha illallah, allahu akbar.`:`Masuk waktu ${n}. Hayya 'alash sholah.`)+rwr+dzr;toast(msg,false);
  try{if('Notification' in window&&Notification.permission==='granted'&&document.hidden){navigator.serviceWorker.ready.then(r=>r.showNotification('Teman Suci',{body:msg,icon:'icon-192.png',tag:'waktu-sholat'})).catch(()=>{})}}catch(e){}}
 setInterval(()=>{if(!S.set.adzan)return;const now=new Date(),d=ds(now),t=times(d),h=now.getHours()+now.getMinutes()/60+now.getSeconds()/3600,NMx={subuh:'Subuh',dzuhur:'Dzuhur',ashar:'Ashar',maghrib:'Maghrib',isya:'Isya'};
  for(const k in NMx){const dl=(h-t[k])*60;if(dl>=0&&dl<1.5&&adzLast!==d+k){adzLast=d+k;adzFire(NMx[k])}}},15000);
