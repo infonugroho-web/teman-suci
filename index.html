@@ -308,12 +308,26 @@ details.fold>div{padding:0 0 14px}
 .jg i{width:14px;height:14px;border-radius:50%;background:var(--line);justify-self:center}.jg i.y{background:var(--sage,#2f8f6f)}.jg i.h{background:transparent;box-shadow:inset 0 0 0 1.5px var(--rosel)}
 .jg .d{text-align:center;font-weight:700}
 .appver{text-align:center;margin:28px 0 8px;font:500 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--mut);opacity:.75}
+html[data-th=langit]{--bg:light-dark(#eef5fc,#0d1219);--card:light-dark(#ffffff,#161d27);--ink:light-dark(#1b2633,#eaf1f8);--mut:light-dark(#66778a,#9aa9b9);--line:light-dark(#dde9f5,#243040);--rose:light-dark(#4a8fd6,#4f97e3);--rosed:light-dark(#2c6cb0,#a6cdf7);--rosel:light-dark(#dcebfa,#16283d);--plum:light-dark(#3a5a86,#a9c4ea);--plml:light-dark(#e3ecf7,#1b2535);--paper:light-dark(#fbfdff,#121821);--sh:0 8px 28px light-dark(rgba(44,108,176,.10),rgba(0,0,0,.45))}
+html[data-th=lavender]{--bg:light-dark(#f5f1fc,#110e18);--card:light-dark(#ffffff,#1b1724);--ink:light-dark(#271d36,#f0ebf8);--mut:light-dark(#756a88,#aaa1bb);--line:light-dark(#e9e1f6,#2c2638);--rose:light-dark(#8a63d2,#9472e6);--rosed:light-dark(#6a43b3,#c9b2f7);--rosel:light-dark(#ece3fb,#2a1f40);--plum:light-dark(#5b3c8f,#cdb6ee);--plml:light-dark(#efe8f9,#241d33);--paper:light-dark(#fdfcff,#16131d);--sh:0 8px 28px light-dark(rgba(106,67,179,.10),rgba(0,0,0,.45))}
+html[data-th=krem]{--bg:light-dark(#f8f2e9,#14110d);--card:light-dark(#fffdf9,#1e1a15);--ink:light-dark(#3a2c20,#f3ece2);--mut:light-dark(#857262,#b3a796);--line:light-dark(#ece2d3,#302a22);--rose:light-dark(#c0835a,#c98457);--rosed:light-dark(#9a6038,#f0c4a3);--rosel:light-dark(#f6e7d8,#3a2a1d);--plum:light-dark(#7a5a3f,#e2c5a6);--plml:light-dark(#f2e8dc,#2a231b);--paper:light-dark(#fffdf8,#19160f);--sh:0 8px 28px light-dark(rgba(154,96,56,.10),rgba(0,0,0,.45))}
+html[data-th=matcha]{--bg:light-dark(#f1f6f0,#0e130f);--card:light-dark(#ffffff,#171e18);--ink:light-dark(#1e2a20,#ebf3ec);--mut:light-dark(#6a7c6c,#9fb2a2);--line:light-dark(#e0ebdf,#26312a);--rose:light-dark(#5f9a6b,#4f9e63);--rosed:light-dark(#3f7a4c,#b0e0b9);--rosel:light-dark(#e0f0e2,#1a3020);--plum:light-dark(#3f6648,#b5d8bc);--plml:light-dark(#e6f0e7,#1d2a20);--paper:light-dark(#fbfdfa,#131a14);--sh:0 8px 28px light-dark(rgba(63,122,76,.10),rgba(0,0,0,.45))}
+html[data-th] .disc.mandi{background:radial-gradient(120% 120% at 30% 20%,light-dark(color-mix(in srgb,var(--rose) 80%,#fff),color-mix(in srgb,var(--rose) 75%,#000)),light-dark(var(--rosed),color-mix(in srgb,var(--rose) 45%,#000)) 78%)}
+html[data-th] .disc.suci{background:radial-gradient(120% 120% at 30% 20%,var(--card),var(--rosel) 75%);box-shadow:inset 0 0 0 2px var(--line)}
+html[data-mode=terang]{color-scheme:light}html[data-mode=gelap]{color-scheme:dark}
+.thg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:4px}
+.thg button{border:2px solid var(--line);border-radius:18px;padding:10px 2px 8px;background:var(--card);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;display:grid;justify-items:center;gap:6px}
+.thg button[aria-pressed=true]{border-color:var(--rose)}
+.thg i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.mdg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--sh)}
+.mdg button{border:0;border-radius:999px;padding:9px 0;background:transparent;color:var(--mut);font:inherit;font-size:14px;font-weight:700}
+.mdg button[aria-pressed=true]{background:var(--rose);color:#fff}
 </style>
 </head>
 <body>
 <div class="lock" id="lock"><b style="font-size:22px">Teman Suci</b><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:170px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:170px">Buka</button><p id="pinMsg" style="margin:0"></p></div>
 <div class="ob" id="ob"></div>
-<div class="app"><div id="view"></div><p class="appver">Teman Suci v0.8.1</p></div>
+<div class="app"><div id="view"></div><p class="appver">Teman Suci v0.8.2</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
 <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
 <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
@@ -817,7 +831,7 @@ function vInsight(){const v=visibleA();const cats=[['all','Semua'],['pop','Terpo
  return `<div class="top"><div><h1>Wawasan</h1><small>${v.length} artikel · ditinjau ustadzah dan bidan</small></div></div><div class="scrollx" style="margin-top:6px">${cats.map(([k,n])=>`<button class="chip" data-act="ic" data-v="${k}" aria-pressed="${insCat===k}">${n}</button>`).join('')}</div>
  <div class="grid">${list.map(artCard).join('')}</div>${S.set.hideIntim?'<p class="sub" style="margin-top:14px">Konten seputar hubungan suami-istri disembunyikan. Ubah di Pengaturan.</p>':''}`}
 
-function render(){document.getElementById('view').innerHTML={today:vToday,cal:vCal,ibadah:vIbadah,stat:vStat,insight:vInsight}[tab]();
+function render(){applyTheme();document.getElementById('view').innerHTML={today:vToday,cal:vCal,ibadah:vIbadah,stat:vStat,insight:vInsight}[tab]();
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'))}
 function snap(){undo=JSON.stringify(S)}
 function toast(m,u=true){document.getElementById('toastMsg').textContent=m;document.getElementById('undoBtn').hidden=!u;const t=document.getElementById('toast');t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4500)}
@@ -855,6 +869,10 @@ function logSym(d){const lg=S.logs[d]||{};const grp=(k,arr,sel)=>arr.map(x=>`<bu
 function reader(id){const a=A.find(x=>x.id===id);if(!a)return;const[n,c]=CAT[a.c];const rev=a.c==='fikih'?'ustadzah':a.c==='pasutri'?'ustadzah & dokter':'bidan/dokter';
  open(`<div class="shd"><button class="icb" data-act="close" aria-label="Tutup">${IC.back}</button><span style="flex:1"></span></div><div class="reader"><span class="tag">Ditinjau ${rev}</span><p style="color:${c};font-weight:700;margin:14px 0 0">${n} · ${a.m} menit baca</p><h1>${esc(a.t)}</h1>${a.b}
  ${a.k?`<div class="card ket"><h3>Keterangan</h3>${a.k}</div>`:''}<button class="link" data-act="about">Rujukan aplikasi</button></div>`,true)}
+const THEMES={"mawar": ["Mawar", "linear-gradient(135deg,#fde4eb,#e2557b)"], "langit": ["Langit", "linear-gradient(135deg,#dcebfa,#4a8fd6)"], "lavender": ["Lavender", "linear-gradient(135deg,#ece3fb,#8a63d2)"], "krem": ["Krem", "linear-gradient(135deg,#f6e7d8,#c0835a)"], "matcha": ["Matcha", "linear-gradient(135deg,#e0f0e2,#5f9a6b)"]};
+function applyTheme(){const r=document.documentElement,t=(S.set&&S.set.th)||'mawar',m=(S.set&&S.set.mode)||'auto';
+ if(t==='mawar')r.removeAttribute('data-th');else r.dataset.th=t;if(m==='auto')r.removeAttribute('data-mode');else r.dataset.mode=m;
+ requestAnimationFrame(()=>{const bg=getComputedStyle(document.body).backgroundColor;document.querySelectorAll('meta[name=theme-color]').forEach(x=>x.setAttribute('content',bg))})}
 function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></span>`;
  open(`<div class="shd"><button class="icb" data-act="close" aria-label="Tutup">${IC.back}</button><h3>Pengaturan</h3></div>
  <div class="lbl">Siklus</div><div class="list">
@@ -862,6 +880,8 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="setLen">Lama haid<span>${s.len} hari${S.set.len?'':' (otomatis)'}</span></button>
   <button class="row" data-act="setGoal">Tujuan<span>${{pantau:'Pantau siklus',hamil:'Program hamil',jarang:'Belum ingin hamil'}[S.set.goal]}</span></button>
   <button class="row" data-act="hist">Riwayat siklus<span>›</span></button></div>
+ <div class="lbl">Tema</div><div class="thg">${Object.entries(THEMES).map(([k,[n,g]])=>`<button data-act="setTh" data-v="${k}" aria-pressed="${(S.set.th||'mawar')===k}"><i style="background:${g}"></i>${n}</button>`).join('')}</div>
+ <div class="mdg">${[['auto','Otomatis'],['terang','Terang'],['gelap','Gelap']].map(([k,n])=>`<button data-act="setMode" data-v="${k}" aria-pressed="${(S.set.mode||'auto')===k}">${n}</button>`).join('')}</div>
  <div class="lbl">Ibadah & konten</div><div class="list">
   <button class="row" data-act="locSet">Lokasi waktu sholat<span>${esc(loc().n)}</span></button>
   <button class="row" data-act="tgAdzan" role="switch" aria-checked="${!!S.set.adzan}">Pengingat masuk waktu sholat${sw(S.set.adzan)}</button>
@@ -884,10 +904,10 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
   <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
- <p class="foot">Teman Suci versi 0.8.1</p>`,true)}
+ <p class="foot">Teman Suci versi 0.8.2</p>`,true)}
 /* Isi FORM_URL dengan tautan Google Form anonim bila sudah jadi */
 const FORM_URL='',DEV_MAIL='nugrohoapps.dev@gmail.com';
-function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.8.1')}">Kirim email</a>`)}
+function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.8.2')}">Kirim email</a>`)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
 function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
@@ -907,7 +927,7 @@ function about(){open(`<div class="shd"><button class="icb" data-act="close" ari
  <div class="card"><h3>Data ibadah</h3><p><b>Al-Qur'an:</b> teks rasm Utsmani dan tajwid dari Quran.com, terjemah Kementerian Agama RI.<br><b>Waktu sholat:</b> dihitung di HP Anda; Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyath 2 menit. Untuk sahur, cocokkan batas akhirnya dengan jadwal masjid setempat.<br><b>Kalender Hijriah:</b> Umm al-Qura, bisa selisih satu hari dengan penetapan Kementerian Agama.</p></div>
  <div class="card"><h3>Perkiraan siklus</h3><p>Dihitung dari riwayat Anda sendiri dan bukan alat kontrasepsi.</p></div>
  <div class="card"><h3>Murottal</h3><p>Bacaan Syaikh Abdurrahman As-Sudais, imam Masjidil Haram, dari EveryAyah.com.</p></div>
- <p class="foot">Teman Suci versi 0.8.1</p></div>`,true)}
+ <p class="foot">Teman Suci versi 0.8.2</p></div>`,true)}
 function backup(){open(`<h3>Cadangan & pulihkan</h3><p class="sub">Simpan cadangan sebagai file, lalu simpan file itu di tempat aman, misalnya Google Drive atau kirim ke WhatsApp sendiri. Di HP baru, buka Teman Suci lalu pilih "Pulihkan dari file".</p>
  <button class="btn w pri" data-act="bkSave">Simpan cadangan sebagai file</button><button class="btn w gh" style="margin-top:10px" data-act="bkLoad">Pulihkan dari file</button><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
  <p class="sub" style="margin-top:12px">Memulihkan akan mengganti semua catatan di HP ini dengan isi file cadangan.</p>`)}
@@ -1001,6 +1021,8 @@ document.addEventListener('click',e=>{
  case 'tgDz':{S.set.dzRem=S.set.dzRem===false;save();settings();return}
  case 'tgAdzH':{S.set.adzH=S.set.adzH===false;save();settings();return}
  case 'tlGoal':return tlGoalSheet();
+ case 'setTh':{S.set.th=v;save();applyTheme();render();return settings()}
+ case 'setMode':{S.set.mode=v;save();applyTheme();render();return settings()}
  case 'jGo':{tab='ibadah';ibView=v;window.scrollTo(0,0);return render()}
  case 'jPs':{if(status().k==='haid')return;S.ps=S.ps||{};if(S.ps[T])delete S.ps[T];else S.ps[T]=1;for(const k in S.ps)if(k<addD(T,-60))delete S.ps[k];save();render();if(S.ps[T])toast('Puasa sunnah hari ini dicatat.',false);return}
  case 'rwT':{S.rw=S.rw||{};const d=S.rw[T]=S.rw[T]||{};if(d[v])delete d[v];else d[v]=1;for(const k in S.rw)if(k<addD(T,-60))delete S.rw[k];save();render();return}
