@@ -322,12 +322,17 @@ html[data-mode=terang]{color-scheme:light}html[data-mode=gelap]{color-scheme:dar
 .mdg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;background:var(--card);border-radius:999px;padding:4px;box-shadow:var(--sh)}
 .mdg button{border:0;border-radius:999px;padding:9px 0;background:transparent;color:var(--mut);font:inherit;font-size:14px;font-weight:700}
 .mdg button[aria-pressed=true]{background:var(--rose);color:#fff}
+.jg .jd{border:0;background:transparent;font:inherit;font-weight:700;color:var(--mut);display:grid;justify-items:center;gap:1px;padding:4px 0;border-radius:10px;font-size:12px}
+.jg .jd small{font-size:11px;font-weight:600;opacity:.8}.jg .jd.td{color:var(--ink);background:var(--rosel)}
+.jrow{display:flex;align-items:center;gap:12px}.jrow>div:first-child{flex:1;display:grid;gap:2px}.jrow small{color:var(--mut);font-size:12.5px}
+.stp{display:flex;gap:8px}.stp .icb{font-size:20px;font-weight:700}.stp .icb[disabled]{opacity:.35}
+.rwc[disabled]{opacity:1}
 </style>
 </head>
 <body>
 <div class="lock" id="lock"><b style="font-size:22px">Teman Suci</b><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:170px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:170px">Buka</button><p id="pinMsg" style="margin:0"></p></div>
 <div class="ob" id="ob"></div>
-<div class="app"><div id="view"></div><p class="appver">Teman Suci v0.8.2</p></div>
+<div class="app"><div id="view"></div><p class="appver">Teman Suci v0.8.3</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
 <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
 <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
@@ -757,7 +762,8 @@ setInterval(()=>{if(document.visibilityState!=='visible')return;const act=Date.n
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')save()});
 document.addEventListener('toggle',e=>{const f=e.target.dataset&&e.target.dataset.fold;if(f){S.set[f]=e.target.open;save()}},true);
 const tlR=d=>(S.tl&&S.tl[d])||{a:0,m:0,p:[]};
-const tlDone=r=>r.m>=180||r.p.length>0;
+const tlP=r=>r.p.length+(r.x||0);
+const tlDone=r=>r.m>=180||tlP(r)>0;
 function tlStreak(){const td=tday(),keys=Object.keys(S.tl||{}).sort();if(!keys.length)return 0;const first=keys[0];let n=0,d=td;
  if(!tlDone(tlR(d)))d=addD(d,-1);
  for(let i=0;i<800&&d>=first;i++,d=addD(d,-1)){if(tlDone(tlR(d))){n++;continue}if(inPeriod(d))continue;break}return n}
@@ -776,21 +782,21 @@ function tlAdvice(r,y,goal,streak,st){const dn=+tday().replace(/-/g,''),pick=a=>
  const dm=Math.round((r.m-y.m)/60);
  if(st.k==='haid'){h="Saat haid pun tetap dekat dengan Al-Qur'an";t=(r.m>=60?`Masyaa Allah, hari ini ${mnt(r.m)} menit bersama mushaf. `:'')+'Rentetan istiqomah tidak putus selama haid. Isi waktu dengan dzikir, doa, menyimak murottal, atau membaca terjemah.';q=pick(['aisyah','dzakir','tenang','ingat'])}
  else if(st.k==='mandi'){h='Haid sudah selesai?';t='Segera mandi wajib, lalu sambut lagi mushaf Anda. Satu halaman hari ini sudah menjadi awal yang baik.';q=pick(['syafaat','rutin'])}
- else if(r.p.length>=goal){h='Target hari ini tercapai';t=`${r.p.length} halaman sudah Anda buka hari ini. Semoga Allah menerima dan menambah kecintaan Anda pada Al-Qur'an.`;q=pick(['mahir','huruf','khair'])}
+ else if(tlP(r)>=goal){h='Target hari ini tercapai';t=`${tlP(r)} halaman sudah Anda buka hari ini. Semoga Allah menerima dan menambah kecintaan Anda pada Al-Qur'an.`;q=pick(['mahir','huruf','khair'])}
  else if(r.m>0&&y.m>0&&dm>=1){h='Lebih lama dari kemarin';t=`Bertambah ${dm} menit dibanding kemarin. Pertahankan, sedikit demi sedikit.`;q=pick(['huruf','syafaat','tadabbur'])}
  else if(r.m>0&&y.m>0&&dm<=-1){h='Tidak apa-apa, yang penting tersambung';t='Hari ini sedikit lebih singkat dari kemarin. Tetap terhubung setiap hari lebih berharga daripada lama tapi jarang.';q=QT.rutin}
- else if(r.m>0){h='Langkah yang baik hari ini';t=`Tinggal ${Math.max(0,goal-r.p.length)} halaman lagi untuk mencapai target harian.`;q=pick(['huruf','khair','tadabbur'])}
+ else if(r.m>0){h='Langkah yang baik hari ini';t=`Tinggal ${Math.max(0,goal-tlP(r))} halaman lagi untuk mencapai target harian.`;q=pick(['huruf','khair','tadabbur'])}
  else if(streak>0){h=`Jaga rentetan ${streak} hari Anda`;t='Belum membuka mushaf hari ini. Satu halaman saja sudah cukup untuk menyambungnya.';q=QT.rutin}
  else{h='Mulai dengan satu halaman';t='Tidak perlu banyak. Buka mushaf, baca satu halaman dengan tenang, dan rasakan bedanya.';q=pick(['syafaat','tadabbur','rutin'])}
  return `<div class="nas"><h3>${h}</h3><p>${t}</p><blockquote>“${esc(q[0])}”<cite>${esc(q[1])}</cite></blockquote></div>`}
 function vStat(){const td=tday(),r=tlR(td),y=tlR(addD(td,-1)),goal=S.set.tlGoal||2,st=status(),streak=tlStreak(),haid=st.k==='haid';
- const pct=r.a?Math.min(100,Math.round(r.m/r.a*100)):0,prog=haid?0:Math.min(1,r.p.length/goal),C=2*Math.PI*44;
+ const pct=r.a?Math.min(100,Math.round(r.m/r.a*100)):0,prog=haid?0:Math.min(1,tlP(r)/goal),C=2*Math.PI*44;
  const days=[...Array(7)].map((_,i)=>addD(td,i-6)),mx=Math.max(300,...days.map(d=>tlR(d).m));
  const DN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
- const mk=td.slice(0,7),monthP=Object.entries(S.tl||{}).filter(([d])=>d.startsWith(mk)).reduce((a,[,x])=>a+x.p.length,0);
+ const mk=td.slice(0,7),monthP=Object.entries(S.tl||{}).filter(([d])=>d.startsWith(mk)).reduce((a,[,x])=>a+tlP(x),0);
  const weekM=days.reduce((a,d)=>a+tlR(d).m,0);
  return `<div class="top"><div><h1>Statistik</h1><small>Tilawah dan waktu di Teman Suci</small></div></div>
- <div class="card"><div class="sth"><div class="rg"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="${haid?'var(--plum)':'var(--rose)'}" stroke-width="10" stroke-linecap="round" stroke-opacity="${prog?1:0}" stroke-dasharray="${(prog*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${haid?'—':r.p.length+'/'+goal}<small>${haid?'target jeda':'halaman'}</small></b></div>
+ <div class="card"><div class="sth"><div class="rg"><svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="44" fill="none" stroke="var(--line)" stroke-width="10"/><circle cx="52" cy="52" r="44" fill="none" stroke="${haid?'var(--plum)':'var(--rose)'}" stroke-width="10" stroke-linecap="round" stroke-opacity="${prog?1:0}" stroke-dasharray="${(prog*C).toFixed(1)} ${C.toFixed(1)}"/></svg><b>${haid?'—':tlP(r)+'/'+goal}<small>${haid?'target jeda':'halaman'}</small></b></div>
  <div><div class="sub" style="margin:0 0 4px">Tilawah hari ini</div><div class="stn">${mnt(r.m)}<small>menit</small></div><p class="sub" style="margin:8px 0 0">${r.a?`${pct}% dari ${mnt(r.a)} menit Anda di Teman Suci`:'Belum ada aktivitas hari ini'}</p></div></div>
  <div class="stm"><div><b>${streak}</b><span>hari istiqomah</span></div><div><b>${monthP}</b><span>halaman bulan ini</span></div><div><b>${mnt(weekM)}</b><span>menit 7 hari</span></div></div>
  <div class="two" style="margin:14px 0 0"><button class="btn gh" data-act="tlGoal">Target ${goal} hal</button><button class="btn pri" data-act="mOpen" data-v="${(S.q&&S.q.p)||1}">Buka mushaf</button></div></div>
@@ -801,10 +807,10 @@ function vStat(){const td=tday(),r=tlR(td),y=tlR(addD(td,-1)),goal=S.set.tlGoal|
  <p class="sub" style="margin-top:12px">Waktu dihitung hanya saat Anda berinteraksi dengan aplikasi atau murottal sedang diputar. Halaman dihitung bila dibuka minimal 8 detik. Rentetan istiqomah tidak putus di hari haid. Semua data tersimpan di HP ini saja.</p>`}
 
 /* Jurnal ibadah: ringkasan hari ini + 7 hari, semuanya dari data yang sudah dicatat */
-function jDay(d){const tl=tlR(d),rw=(S.rw||{})[d]||{},ps=!!(S.ps||{})[d],dz=S.dz||{},hd=inPeriod(d);
+function jDay(d){const tl=tlR(d),dm=(S.dzm||{})[d]||{},rw=(S.rw||{})[d]||{},ps=!!(S.ps||{})[d],dz=S.dz||{},hd=inPeriod(d);
  const dzp=window.DOA?(dzList('p').length&&dzList('p').every((x,i)=>((dz[d+'p']||[])[i]||0)>=x.n)):false,dzs=window.DOA?(dzList('s').length&&dzList('s').every((x,i)=>((dz[d+'s']||[])[i]||0)>=x.n)):false;
  const dza=(dz[d+'p']||[]).some(Boolean)||(dz[d+'s']||[]).some(Boolean);
- return {tl:tl.p.length,tlm:tl.m,rw:RWM.filter(k=>rw[k]).length,rwa:Object.keys(rw).length,ps,dzp,dzs,dza,hd}}
+ return {tl:tlP(tl),tlm:tl.m,rw:RWM.filter(k=>rw[k]).length,rwa:Object.keys(rw).length,ps,dzp:dzp||!!dm.p,dzs:dzs||!!dm.s,dza,hd}}
 function vJurnal(){if(!window.DOA)needDoa().then(()=>{if(tab==='stat')render()}).catch(()=>{});
  const td=tday(),j=jDay(td),st=status(),haid=st.k==='haid',days=[...Array(7)].map((_,i)=>addD(td,i-6)),J=days.map(jDay);
  const sn=sunnahList().find(x=>x.dd.includes(td)),DN=['M','S','S','R','K','J','S'];
@@ -815,12 +821,24 @@ function vJurnal(){if(!window.DOA)needDoa().then(()=>{if(tab==='stat')render()})
  ${tile('jGo','sholat','Sunnah rawatib',haid?'Libur':j.rw+'/5',haid?'Sedang haid':'muakkad'+(j.rwa>j.rw?' + '+(j.rwa-j.rw)+' lainnya':''),j.rw>0,haid)}
  ${tile('jPs','','Puasa sunnah',haid?'Libur':j.ps?'Puasa ✓':'Tidak',haid?'Sedang haid':sn?sn.n:'Ketuk bila berpuasa',j.ps,haid)}
  ${tile('jGo','doa','Dzikir',(j.dzp?'Pagi ✓':'Pagi –')+' '+(j.dzs?'Petang ✓':'Petang –'),j.dzp&&j.dzs?'Lengkap hari ini':j.dza?'Sedang berjalan':'Belum mulai',j.dzp||j.dzs,false)}</div>
- <div class="card" style="margin-top:10px"><div class="jg"><span></span>${days.map((d,i)=>`<span class="d" style="${d===td?'color:var(--ink)':''}">${DN[pd(d).getDay()]}</span>`).join('')}
+ <div class="card" style="margin-top:10px"><div class="jg"><span></span>${days.map((d,i)=>`<button class="d jd ${d===td?'td':''}" data-act="jDay" data-d="${d}" aria-label="Lengkapi jurnal ${fmt(d)}">${DN[pd(d).getDay()]}<small>${pd(d).getDate()}</small></button>`).join('')}
  <span>Tilawah</span>${J.map(x=>dot(x.tl>0||x.tlm>=180,0)).join('')}
  <span>Rawatib</span>${J.map(x=>dot(x.rwa>0,x.hd)).join('')}
  <span>Puasa</span>${J.map(x=>dot(x.ps,x.hd)).join('')}
  <span>Dzikir</span>${J.map(x=>dot(x.dzp||x.dzs||x.dza,0)).join('')}</div>
- <div class="lgd" style="margin-top:12px"><span><i style="background:var(--sage,#2f8f6f)"></i>Dikerjakan</span><span class="h"><i style="background:transparent;box-shadow:inset 0 0 0 1.5px var(--rosel)"></i>Libur haid</span></div></div>`}
+ <div class="lgd" style="margin-top:12px"><span><i style="background:var(--sage,#2f8f6f)"></i>Dikerjakan</span><span class="h"><i style="background:transparent;box-shadow:inset 0 0 0 1.5px var(--rosel)"></i>Libur haid</span></div>
+ <p class="sub" style="margin:10px 0 0">Lupa mencatat? Ketuk tanggal di atas untuk melengkapi.</p></div>`}
+function jSheet(d){const td=tday(),hd=inPeriod(d),rw=(S.rw||{})[d]||{},ps=!!(S.ps||{})[d],j=jDay(d),tl=tlR(d),dm=(S.dzm||{})[d]||{};
+ const ch=(act,v,on,txt,dis)=>`<button class="rwc" data-act="${act}" data-d="${d}" data-v="${v}" aria-pressed="${on}" ${dis?'disabled':''}>${txt}</button>`;
+ const H=['Ahad','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][pd(d).getDay()];
+ open(`<div class="shd"><h3>${d===td?'Jurnal hari ini':'Jurnal '+H+', '+fs(d)}</h3><button class="icb" data-act="close" aria-label="Tutup">✕</button></div>
+ <p class="sub" style="margin-top:0">${d===td?'Centang yang sudah dikerjakan.':'Lengkapi yang terlupa dicatat. Bisa diisi sampai 7 hari ke belakang.'}</p>
+ <div class="lbl">Tilawah</div><div class="card jrow"><div><b>${j.tl} halaman</b><small>${tl.p.length?tl.p.length+' dibuka di aplikasi'+(tl.x?' + '+tl.x+' dicatat manual':''):tl.x?'dicatat manual':'Membaca dari mushaf kertas? Tambahkan di sini.'}</small></div>
+  <div class="stp"><button class="icb" data-act="jTl" data-d="${d}" data-v="-1" ${tl.x?'':'disabled'} aria-label="Kurangi">−</button><button class="icb" data-act="jTl" data-d="${d}" data-v="1" aria-label="Tambah">+</button></div></div>
+ <div class="lbl">Sunnah rawatib</div><div class="card">${hd?'<p class="sub" style="margin:0">Hari ini termasuk masa haid, jadi tidak ada sholat sunnah.</p>':RW.map(([w,L])=>`<div class="rw"><b>${w}</b><div>${L.map(([k,n2,r,m])=>ch('jRw',k,!!rw[k],`${m?'★ ':''}${n2} <em>${r}</em>`)).join(' ')}</div></div>`).join('')}</div>
+ <div class="lbl">Puasa & dzikir</div><div class="card"><div class="rw"><b>Puasa</b><div>${hd?'<span class="sub">Libur haid</span>':ch('jPsD','1',ps,ps?'Puasa sunnah ✓':'Puasa sunnah')}</div></div>
+  <div class="rw"><b>Dzikir</b><div>${ch('jDz','p',j.dzp,'Pagi',j.dzp&&!dm.p)} ${ch('jDz','s',j.dzs,'Petang',j.dzs&&!dm.s)}</div></div></div>
+ <button class="btn pri w" data-act="close" style="margin-top:16px">Selesai</button>`)}
 function tlGoalSheet(){const g=S.set.tlGoal||2;open(`<h3>Target harian</h3><p class="sub">Berapa halaman mushaf yang ingin Anda baca setiap hari? Saat haid, target otomatis dijeda.</p><div class="list">${[[1,'1 halaman'],[2,'2 halaman'],[4,'4 halaman (2 lembar)'],[10,'10 halaman (½ juz)'],[20,'20 halaman (1 juz)']].map(([v,n])=>`<button class="row" data-act="tlG" data-v="${v}">${n}<span class="ck ${g===v?'on':''}"></span></button>`).join('')}</div>`)}
 
 function mList(){const L=bms().filter(b=>b.p===mPage),pan=document.getElementById('mPan');
@@ -904,10 +922,10 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
   <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
- <p class="foot">Teman Suci versi 0.8.2</p>`,true)}
+ <p class="foot">Teman Suci versi 0.8.3</p>`,true)}
 /* Isi FORM_URL dengan tautan Google Form anonim bila sudah jadi */
 const FORM_URL='',DEV_MAIL='nugrohoapps.dev@gmail.com';
-function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.8.2')}">Kirim email</a>`)}
+function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.8.3')}">Kirim email</a>`)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
 function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
@@ -927,7 +945,7 @@ function about(){open(`<div class="shd"><button class="icb" data-act="close" ari
  <div class="card"><h3>Data ibadah</h3><p><b>Al-Qur'an:</b> teks rasm Utsmani dan tajwid dari Quran.com, terjemah Kementerian Agama RI.<br><b>Waktu sholat:</b> dihitung di HP Anda; Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyath 2 menit. Untuk sahur, cocokkan batas akhirnya dengan jadwal masjid setempat.<br><b>Kalender Hijriah:</b> Umm al-Qura, bisa selisih satu hari dengan penetapan Kementerian Agama.</p></div>
  <div class="card"><h3>Perkiraan siklus</h3><p>Dihitung dari riwayat Anda sendiri dan bukan alat kontrasepsi.</p></div>
  <div class="card"><h3>Murottal</h3><p>Bacaan Syaikh Abdurrahman As-Sudais, imam Masjidil Haram, dari EveryAyah.com.</p></div>
- <p class="foot">Teman Suci versi 0.8.2</p></div>`,true)}
+ <p class="foot">Teman Suci versi 0.8.3</p></div>`,true)}
 function backup(){open(`<h3>Cadangan & pulihkan</h3><p class="sub">Simpan cadangan sebagai file, lalu simpan file itu di tempat aman, misalnya Google Drive atau kirim ke WhatsApp sendiri. Di HP baru, buka Teman Suci lalu pilih "Pulihkan dari file".</p>
  <button class="btn w pri" data-act="bkSave">Simpan cadangan sebagai file</button><button class="btn w gh" style="margin-top:10px" data-act="bkLoad">Pulihkan dari file</button><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
  <p class="sub" style="margin-top:12px">Memulihkan akan mengganti semua catatan di HP ini dengan isi file cadangan.</p>`)}
@@ -1023,6 +1041,11 @@ document.addEventListener('click',e=>{
  case 'tlGoal':return tlGoalSheet();
  case 'setTh':{S.set.th=v;save();applyTheme();render();return settings()}
  case 'setMode':{S.set.mode=v;save();applyTheme();render();return settings()}
+ case 'jDay':return jSheet(d);
+ case 'jRw':{S.rw=S.rw||{};const o=S.rw[d]=S.rw[d]||{};if(o[v])delete o[v];else o[v]=1;if(!Object.keys(o).length)delete S.rw[d];save();render();return jSheet(d)}
+ case 'jPsD':{S.ps=S.ps||{};if(S.ps[d])delete S.ps[d];else S.ps[d]=1;save();render();return jSheet(d)}
+ case 'jDz':{S.dzm=S.dzm||{};const o=S.dzm[d]=S.dzm[d]||{};if(o[v])delete o[v];else o[v]=1;if(!o.p&&!o.s)delete S.dzm[d];for(const k in S.dzm)if(k<addD(T,-60))delete S.dzm[k];save();render();return jSheet(d)}
+ case 'jTl':{S.tl=S.tl||{};const o=S.tl[d]=S.tl[d]||{a:0,m:0,p:[]};o.x=Math.max(0,(o.x||0)+(+v));if(!o.x)delete o.x;save();render();return jSheet(d)}
  case 'jGo':{tab='ibadah';ibView=v;window.scrollTo(0,0);return render()}
  case 'jPs':{if(status().k==='haid')return;S.ps=S.ps||{};if(S.ps[T])delete S.ps[T];else S.ps[T]=1;for(const k in S.ps)if(k<addD(T,-60))delete S.ps[k];save();render();if(S.ps[T])toast('Puasa sunnah hari ini dicatat.',false);return}
  case 'rwT':{S.rw=S.rw||{};const d=S.rw[T]=S.rw[T]||{};if(d[v])delete d[v];else d[v]=1;for(const k in S.rw)if(k<addD(T,-60))delete S.rw[k];save();render();return}
