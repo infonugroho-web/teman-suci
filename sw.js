@@ -1,6 +1,6 @@
 // Network-first: selalu ambil versi terbaru kalau online, pakai cache kalau offline.
 // no-cache = selalu tanya server dulu (pakai ETag), supaya cache HTTP 10 menit GitHub tidak menahan versi lama.
-const C='temansuci-v19';
+const C='temansuci-v20';
 const CORE=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','hayya.mp3','doa.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
