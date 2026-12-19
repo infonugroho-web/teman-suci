@@ -337,7 +337,7 @@ html[data-mode=terang]{color-scheme:light}html[data-mode=gelap]{color-scheme:dar
 <body>
 <div class="lock" id="lock"><b style="font-size:22px">Teman Suci</b><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:170px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:170px">Buka</button><p id="pinMsg" style="margin:0"></p></div>
 <div class="ob" id="ob"></div>
-<div class="app"><div id="view"></div><p class="appver" id="appver">Teman Suci v0.9.10</p></div>
+<div class="app"><div id="view"></div><p class="appver" id="appver">Teman Suci v0.9.11</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
 <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
 <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
@@ -604,7 +604,7 @@ const RWH={Subuh:'2 rakaat qabliyah (muakkad)',Dzuhur:'qabliyah dan ba\'diyah (m
 
 /* ---------- Doa & dzikir (data di doa.js, dimuat saat dibutuhkan) ---------- */
 let DOAP=null;
-function needDoa(){if(window.DOA)return Promise.resolve(window.DOA);if(DOAP)return DOAP;DOAP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='doa.js?v=3';sc.onload=()=>ok(window.DOA);sc.onerror=()=>{DOAP=null;no()};document.head.appendChild(sc)});return DOAP}
+function needDoa(){if(window.DOA)return Promise.resolve(window.DOA);if(DOAP)return DOAP;DOAP=new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='doa.js?v=4';sc.onload=()=>ok(window.DOA);sc.onerror=()=>{DOAP=null;no()};document.head.appendChild(sc)});return DOAP}
 const DZV=[['umum','Umum (Hisnul Muslim)',1],['matsurat',"Al-Ma'tsurat",0],['wirdul','Wirdul Lathif',0]];
 const dzList=w=>!window.DOA?[]:w==='b'?(window.DOA.bs||[]).filter(x=>!x.only||x.only.includes(curWaktu())):window.DOA.dz.filter(x=>x.w==='ps'||x.w===w);
 const dzKey=w=>w==='b'?T+'b'+(curWaktu()||'x'):T+w;
@@ -756,13 +756,14 @@ function mAy(k,silent){const V=MP[mPage];if(!V)return;const v=V.find(x=>x.k===k)
  const c=chOf(v.s),have=bms().filter(b=>b.k===k);const pan=document.getElementById('mPan');
  pan.innerHTML=`<div class="grab"></div><div class="shd"><h3>${c?esc(c.n):'QS '+v.s} · ayat ${v.a}</h3><button class="icb" data-act="mPanX" aria-label="Tutup">✕</button></div><p class="mtr">${esc(v.tr)}</p><div class="two" style="margin:8px 0 4px"><button class="btn" data-act="auOne" data-k="${k}">▶ Dengarkan ayat</button><button class="btn pri" data-act="auFrom" data-k="${k}">▶ Sampai akhir surah</button></div>
  <div class="lbl">Pasang pembatas</div><div class="chips">${Object.entries(RIB).map(([key,[n,col]])=>`<button class="chip" data-act="mBm" data-c="${key}" aria-pressed="${have.some(b=>b.c===key)}"><i class="rib" style="background:${col}"></i>${n}</button>`).join('')}</div>
- <input type="text" id="mNote" maxlength="40" placeholder="Catatan pembatas (opsional), misalnya Kajian Jumat" style="width:100%;margin-top:10px" value="${esc((have.find(b=>b.c==='lain')||{}).n||'')}">
- <p class="sub" style="margin:8px 0 0">Tilawah, Hafalan, dan Muraja'ah masing-masing satu pembatas yang berpindah. Lainnya bisa banyak.</p>`;
+ <input type="text" id="mNote" maxlength="40" placeholder="Nama pembatas Lainnya, misalnya Kajian Jumat" style="width:100%;margin-top:10px" value="${esc((have.find(b=>b.c==='lain')||{}).n||'')}">
+ <p class="sub" style="margin:8px 0 0">Nama ini menggantikan tulisan "Lainnya" di daftar Pembatas, dan tersimpan otomatis saat diketik. Tilawah, Hafalan, dan Muraja'ah masing-masing satu pembatas yang berpindah. Lainnya bisa banyak.</p>`;
  pan.hidden=false;if(silent)pan.hidden=true}
+let mNoteT=0;
 function mBm(type){const k=mSel;if(!k)return;const L=bms(),note=(document.getElementById('mNote')||{}).value||'';
  const ex=L.findIndex(b=>b.k===k&&b.c===type);
  if(ex>=0){L.splice(ex,1);toast('Pembatas dihapus.',false)}
- else{if(type!=='lain'){for(let i=L.length-1;i>=0;i--)if(L[i].c===type)L.splice(i,1)}L.push({k,p:mPage,c:type,n:type==='lain'?note.trim():'',t:Date.now()});toast('Pembatas '+RIB[type][0]+' dipasang.',false)}
+ else{if(type!=='lain'){for(let i=L.length-1;i>=0;i--)if(L[i].c===type)L.splice(i,1)}L.push({k,p:mPage,c:type,n:type==='lain'?note.trim():'',t:Date.now()});toast('Pembatas '+(type==='lain'&&note.trim()?'"'+note.trim()+'"':RIB[type][0])+' dipasang.',false)}
  save();const P=document.getElementById('mP');const marks=new Set(L.filter(b=>b.p===mPage).map(b=>b.k));P.querySelectorAll('[data-k]').forEach(s=>s.classList.toggle('bm',marks.has(s.dataset.k)));mApply();mAy(k)}
 function mClose(){auStop();wlOff();const m=document.getElementById('mus');if(m)m.classList.remove('on');document.getElementById('mtc')?.remove();document.body.classList.remove('noscroll');if(tab==='ibadah')render()}
 /* Layar tetap menyala saat membaca mushaf: aktif selama ada sentuhan/gulir dalam 10 menit terakhir, atau murottal sedang diputar */
@@ -962,10 +963,10 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
   <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
- <p class="foot">Teman Suci versi 0.9.10</p>`,true)}
+ <p class="foot">Teman Suci versi 0.9.11</p>`,true)}
 /* Isi FORM_URL dengan tautan Google Form anonim bila sudah jadi */
 const FORM_URL='',DEV_MAIL='nugrohoapps.dev@gmail.com';
-function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.9.10')}">Kirim email</a>`)}
+function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.9.11')}">Kirim email</a>`)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
 function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
@@ -985,7 +986,7 @@ function about(){open(`<div class="shd"><button class="icb" data-act="close" ari
  <div class="card"><h3>Data ibadah</h3><p><b>Al-Qur'an:</b> teks rasm Utsmani dan tajwid dari Quran.com, terjemah Kementerian Agama RI.<br><b>Waktu sholat:</b> dihitung di HP Anda; Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyath 2 menit. Untuk sahur, cocokkan batas akhirnya dengan jadwal masjid setempat.<br><b>Kalender Hijriah:</b> Umm al-Qura, bisa selisih satu hari dengan penetapan Kementerian Agama.</p></div>
  <div class="card"><h3>Perkiraan siklus</h3><p>Dihitung dari riwayat Anda sendiri dan bukan alat kontrasepsi.</p></div>
  <div class="card"><h3>Murottal</h3><p>Bacaan Syaikh Abdurrahman As-Sudais, imam Masjidil Haram, dari EveryAyah.com.</p></div>
- <p class="foot">Teman Suci versi 0.9.10</p></div>`,true)}
+ <p class="foot">Teman Suci versi 0.9.11</p></div>`,true)}
 function backup(){open(`<h3>Cadangan & pulihkan</h3><p class="sub">Simpan cadangan sebagai file, lalu simpan file itu di tempat aman, misalnya Google Drive atau kirim ke WhatsApp sendiri. Di HP baru, buka Teman Suci lalu pilih "Pulihkan dari file".</p>
  <button class="btn w pri" data-act="bkSave">Simpan cadangan sebagai file</button><button class="btn w gh" style="margin-top:10px" data-act="bkLoad">Pulihkan dari file</button><input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
  <p class="sub" style="margin-top:12px">Memulihkan akan mengganti semua catatan di HP ini dengan isi file cadangan.</p>`)}
@@ -1140,7 +1141,7 @@ document.addEventListener('change',e=>{if(e.target.id==='bkFile'&&e.target.files
 document.addEventListener('keydown',e=>{const m=document.getElementById('mus');if(m&&m.classList.contains('on')){if(e.key==='Escape')return mClose();if(e.key==='ArrowLeft')return mGoto(mPage+1);if(e.key==='ArrowRight')return mGoto(mPage-1)}if(e.key==='Escape')close()});
 const qPlain=x=>String(x).toLowerCase().replace(/\b(surat|surah|qs)\b/g,'').replace(/[^a-z0-9]/g,'');
 const qSkel=x=>qPlain(x).replace(/sy|sh/g,'s').replace(/dh|dz|dl/g,'d').replace(/th|ts/g,'t').replace(/kh|q/g,'k').replace(/gh/g,'g').replace(/[aiueo]/g,'').replace(/(.)\1+/g,'$1');
-document.addEventListener('input',e=>{if(e.target.id==='qFind'){const raw=e.target.value,q=qPlain(raw),k=qSkel(raw);
+document.addEventListener('input',e=>{if(e.target.id==='mNote'){const b=mSel&&bms().find(x=>x.k===mSel&&x.c==='lain');if(b){b.n=e.target.value.trim();clearTimeout(mNoteT);mNoteT=setTimeout(save,400)}return}if(e.target.id==='qFind'){const raw=e.target.value,q=qPlain(raw),k=qSkel(raw);
  document.querySelectorAll('#qList .row').forEach(r=>{if(!q){r.hidden=false;return}const id=r.dataset.n,pl=r.dataset.k,sk=r.dataset.s||'';r.hidden=!(/^\d+$/.test(q)?id===q:(pl.includes(q)||(k.length>=2&&sk.includes(k))))});const em=document.getElementById('qNone');if(em)em.hidden=!q||!!document.querySelector('#qList .row:not([hidden])')}});
 document.getElementById('undoBtn').addEventListener('click',()=>{if(undo){S=JSON.parse(undo);undo=null;save();render();close();document.getElementById('toast').classList.remove('on')}});
 const lock=document.getElementById('lock');
