@@ -338,7 +338,7 @@ html[data-mode=terang]{color-scheme:light}html[data-mode=gelap]{color-scheme:dar
 <body>
 <div class="lock" id="lock"><b style="font-size:22px">Teman Suci</b><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:170px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:170px">Buka</button><p id="pinMsg" style="margin:0"></p></div>
 <div class="ob" id="ob"></div>
-<div class="app"><div id="view"></div><p class="appver" id="appver">Teman Suci v0.9.14</p></div>
+<div class="app"><div id="view"></div><p class="appver" id="appver">Teman Suci v0.9.15</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
 <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
 <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
@@ -966,10 +966,10 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
   <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
- <p class="foot">Teman Suci versi 0.9.14</p>`,true)}
+ <p class="foot">Teman Suci versi 0.9.15</p>`,true)}
 /* Google Form anonim "Masukan untuk Teman Suci" (akun nugrohoapps.dev). entry.966463164 = Versi aplikasi, diisi otomatis */
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSd9H4CBFwWbSSFTBRPiSb2TAXgAAH-24pF4clsE0EH_x3o3Og/viewform',DEV_MAIL='nugrohoapps.dev@gmail.com';
-function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}?usp=pp_url&entry.966463164=${encodeURIComponent(APPV+(typeof VIA==='string'?' · '+VIA:''))}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.9.14')}">Kirim email</a>`)}
+function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}?usp=pp_url&entry.966463164=${encodeURIComponent(APPV+(typeof VIA==='string'?' · '+VIA:''))}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.9.15')}">Kirim email</a>`)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
 function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
@@ -989,9 +989,9 @@ function about(){open(`<div class="shd"><button class="icb" data-act="close" ari
  <div class="card"><h3>Data ibadah</h3><p><b>Al-Qur'an:</b> teks rasm Utsmani dan tajwid dari Quran.com, terjemah Kementerian Agama RI.<br><b>Waktu sholat:</b> dihitung di HP Anda; Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyath 2 menit. Untuk sahur, cocokkan batas akhirnya dengan jadwal masjid setempat.<br><b>Kalender Hijriah:</b> Umm al-Qura, bisa selisih satu hari dengan penetapan Kementerian Agama.</p></div>
  <div class="card"><h3>Perkiraan siklus</h3><p>Dihitung dari riwayat Anda sendiri dan bukan alat kontrasepsi.</p></div>
  <div class="card"><h3>Murottal</h3><p>Bacaan Syaikh Abdurrahman As-Sudais, imam Masjidil Haram, dari EveryAyah.com.</p></div>
- <p class="foot">Teman Suci versi 0.9.14</p></div>`,true)}
+ <p class="foot">Teman Suci versi 0.9.15</p></div>`,true)}
 /* ===== Cadangan otomatis ke Google Drive milik pengguna (folder tersembunyi appDataFolder, tidak lewat server kita) ===== */
-const GD_CID='',GD_FILE='temansuci-cadangan.json',GD_SCOPE='openid email https://www.googleapis.com/auth/drive.appdata';
+const GD_CID='492864130100-iev1b2q95jhal4pusj28spqeeli7r1ci.apps.googleusercontent.com',GD_FILE='temansuci-cadangan.json',GD_SCOPE='openid email https://www.googleapis.com/auth/drive.appdata';
 const gdG=k=>{try{return JSON.parse(localStorage.getItem('ts_gd')||'{}')[k]}catch(e){return undefined}};
 function gdS(o){try{const c=JSON.parse(localStorage.getItem('ts_gd')||'{}');localStorage.setItem('ts_gd',JSON.stringify(Object.assign(c,o)))}catch(e){}}
 const gdOn=()=>!!(GD_CID&&gdG('email'));
@@ -1262,7 +1262,7 @@ document.addEventListener('touchend',e=>{if(wy===null)return;const dy=e.changedT
 render();if(!S.ob)obRender();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* Cek versi baru: aplikasi Play sering hanya dilanjutkan dari latar belakang, jadi halaman lama tetap jalan. ver.txt diperbarui tiap rilis. */
-const APPV='0.9.14';let updLast=0;
+const APPV='0.9.15';let updLast=0;
 async function updCheck(force){if(!force&&Date.now()-updLast<5*60e3)return;updLast=Date.now();
  try{const v=(await (await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();let later=0;try{later=+localStorage.getItem('ts_updLater')||0}catch(e){}if(/^\d+\.\d+\.\d+$/.test(v)&&v!==APPV&&Date.now()-later>6*3600e3)document.getElementById('upd').hidden=false}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});setTimeout(()=>updCheck(1),4000);setInterval(updCheck,30*60e3);
