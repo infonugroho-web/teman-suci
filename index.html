@@ -342,7 +342,7 @@ html[data-mode=terang]{color-scheme:light}html[data-mode=gelap]{color-scheme:dar
 <body>
 <div class="lock" id="lock"><b style="font-size:22px">Teman Suci</b><p style="margin:0">Masukkan PIN</p><input type="password" id="pinIn" inputmode="numeric" maxlength="6" style="width:170px;text-align:center"><button class="btn" id="pinGo" style="color:var(--ink);min-width:170px">Buka</button><p id="pinMsg" style="margin:0"></p></div>
 <div class="ob" id="ob"></div>
-<div class="app"><div id="view"></div><p class="appver" id="appver">Teman Suci v0.9.16</p></div>
+<div class="app"><div id="view"></div><p class="appver" id="appver">Teman Suci v0.9.17</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
 <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
 <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
@@ -732,19 +732,23 @@ function mShell(){let m=document.getElementById('mus');if(m)return m;m=document.
   if(!drag){if(Math.abs(dx)>8&&Math.abs(dx)>Math.abs(dy)*1.2)drag=1;else{if(Math.abs(dy)>10)x0=null;return}}
   if(e.cancelable)e.preventDefault();let d=dx;if((d>0&&mPage>=604)||(d<0&&mPage<=1))d*=.25;tr.style.transform=`translateX(${d}px)`},{passive:false});
  const end=()=>{if(x0===null)return;x0=null;if(!drag)return;const W=pw.clientWidth,v=dx/Math.max(1,Date.now()-t0),dir=dx>0?1:-1,tp=mPage+dir;
-  mSlide((Math.abs(dx)>W*.22||Math.abs(v)>.4)&&tp>=1&&tp<=604?dir:0)};
+  mSlide((Math.abs(dx)>W*.15||Math.abs(v)>.3)&&tp>=1&&tp<=604?dir:0)};
  pw.addEventListener('touchend',end,{passive:true});pw.addEventListener('touchcancel',()=>{if(x0!==null&&drag){x0=null;mSlide(0)}else x0=null},{passive:true});
  return m}
 let mSliding=0;const FD={};
 function mSlide(dir){const m=document.getElementById('mus');if(!m)return;const pw=m.querySelector('.pgw'),tr=m.querySelector('.ptrk'),W=pw.clientWidth+20;
  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;tr.style.transition=`transform ${rm?120:dir?260:200}ms cubic-bezier(.22,.8,.25,1)`;tr.style.transform=`translateX(${dir*W}px)`;
  if(!dir)return;mSliding=1;const tp=mPage+dir;
- setTimeout(()=>{const g=m.querySelector(dir>0?'#mGn .pg':'#mGp .pg'),P=m.querySelector('#mP');
-  if(g.dataset.p==tp){P.className=g.className;P.style.fontFamily=g.style.fontFamily;P.style.fontPalette=g.style.fontPalette;P.innerHTML=g.innerHTML}
+ setTimeout(()=>{const g=m.querySelector(dir>0?'#mGn .pg':'#mGp .pg'),o=m.querySelector(dir>0?'#mGp .pg':'#mGn .pg'),P=m.querySelector('#mP');
+  /* Halaman lama pindah ke sisi seberang, jadi bisa langsung digeser balik tanpa menunggu */
+  if(P.dataset.p&&!P.classList.contains('load')){o.className=P.className;o.style.fontFamily=P.style.fontFamily;o.style.fontPalette=P.style.fontPalette;o.innerHTML=P.innerHTML;o.dataset.p=P.dataset.p}else{o.innerHTML='';o.dataset.p=''}
+  if(g.dataset.p==tp){P.className=g.className;P.style.fontFamily=g.style.fontFamily;P.style.fontPalette=g.style.fontPalette;P.innerHTML=g.innerHTML;P.dataset.p=tp}
+  else{P.className='pg load';P.innerHTML='<p class="sub" style="text-align:center;padding-top:40%">Memuat halaman…</p>';P.dataset.p=''}
+  g.innerHTML='';g.dataset.p='';
   tr.style.transition='none';tr.style.transform='';pw.scrollTop=0;mSliding=0;mGoto(tp)},rm?130:270)}
 function mStep(dir){const tp=mPage+dir;if(tp<1||tp>604||mSliding)return;const g=document.querySelector(dir>0?'#mGn .pg':'#mGp .pg');if(g&&g.dataset.p==tp)return mSlide(dir);mGoto(tp)}
 async function mGhosts(p){for(const[id,q]of[['#mGn',p+1],['#mGp',p-1]]){const g=document.querySelector(id+' .pg');if(!g)continue;
- if(q<1||q>604){g.dataset.p='';g.innerHTML='';continue}if(g.dataset.p==q)continue;g.dataset.p='';g.innerHTML='';
+ if(q<1||q>604){g.dataset.p='';g.innerHTML='';continue}if(g.dataset.p==q)continue;g.dataset.p='';g.className='pg load';g.innerHTML='<p class="sub" style="text-align:center;padding-top:40%">Memuat halaman…</p>';
  try{const[V,f]=await Promise.all([pageData(q),pageFont(q)]);if(mPage!==p)return;g.className='pg'+(f?'':' flowm');g.style.fontFamily=f?`qp${q}`:'';g.style.fontPalette=mMode()==='dark'&&f?`--qd${q}`:'';g.innerHTML=pageHTML(q,V,f?'lines':'flow');g.dataset.p=q}catch(e){}}}
 async function mGoto(p,hl){p=Math.max(1,Math.min(604,p|0));mPage=p;mSel=null;const m=mShell();m.classList.add('on');mApply();document.body.classList.add('noscroll');wlPing();
  const P=m.querySelector('#mP'),pan=m.querySelector('#mPan');pan.hidden=true;if(!(MP[p]&&p in FD)){P.className='pg load';P.innerHTML='<p class="sub" style="text-align:center;padding-top:40%">Memuat halaman…</p>'}
@@ -987,10 +991,10 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
   <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
- <p class="foot">Teman Suci versi 0.9.16</p>`,true)}
+ <p class="foot">Teman Suci versi 0.9.17</p>`,true)}
 /* Google Form anonim "Masukan untuk Teman Suci" (akun nugrohoapps.dev). entry.966463164 = Versi aplikasi, diisi otomatis */
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSd9H4CBFwWbSSFTBRPiSb2TAXgAAH-24pF4clsE0EH_x3o3Og/viewform',DEV_MAIL='nugrohoapps.dev@gmail.com';
-function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}?usp=pp_url&entry.966463164=${encodeURIComponent(APPV+(typeof VIA==='string'?' · '+VIA:''))}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.9.16')}">Kirim email</a>`)}
+function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}?usp=pp_url&entry.966463164=${encodeURIComponent(APPV+(typeof VIA==='string'?' · '+VIA:''))}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.9.17')}">Kirim email</a>`)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
 function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
@@ -1010,7 +1014,7 @@ function about(){open(`<div class="shd"><button class="icb" data-act="close" ari
  <div class="card"><h3>Data ibadah</h3><p><b>Al-Qur'an:</b> teks rasm Utsmani dan tajwid dari Quran.com, terjemah Kementerian Agama RI.<br><b>Waktu sholat:</b> dihitung di HP Anda; Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyath 2 menit. Untuk sahur, cocokkan batas akhirnya dengan jadwal masjid setempat.<br><b>Kalender Hijriah:</b> Umm al-Qura, bisa selisih satu hari dengan penetapan Kementerian Agama.</p></div>
  <div class="card"><h3>Perkiraan siklus</h3><p>Dihitung dari riwayat Anda sendiri dan bukan alat kontrasepsi.</p></div>
  <div class="card"><h3>Murottal</h3><p>Bacaan Syaikh Abdurrahman As-Sudais, imam Masjidil Haram, dari EveryAyah.com.</p></div>
- <p class="foot">Teman Suci versi 0.9.16</p></div>`,true)}
+ <p class="foot">Teman Suci versi 0.9.17</p></div>`,true)}
 /* ===== Cadangan otomatis ke Google Drive milik pengguna (folder tersembunyi appDataFolder, tidak lewat server kita) ===== */
 const GD_CID='492864130100-iev1b2q95jhal4pusj28spqeeli7r1ci.apps.googleusercontent.com',GD_FILE='temansuci-cadangan.json',GD_SCOPE='openid email https://www.googleapis.com/auth/drive.appdata';
 const gdG=k=>{try{return JSON.parse(localStorage.getItem('ts_gd')||'{}')[k]}catch(e){return undefined}};
@@ -1283,7 +1287,7 @@ document.addEventListener('touchend',e=>{if(wy===null)return;const dy=e.changedT
 render();if(!S.ob)obRender();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* Cek versi baru: aplikasi Play sering hanya dilanjutkan dari latar belakang, jadi halaman lama tetap jalan. ver.txt diperbarui tiap rilis. */
-const APPV='0.9.16';let updLast=0;
+const APPV='0.9.17';let updLast=0;
 async function updCheck(force){if(!force&&Date.now()-updLast<5*60e3)return;updLast=Date.now();
  try{const v=(await (await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();let later=0;try{later=+localStorage.getItem('ts_updLater')||0}catch(e){}if(/^\d+\.\d+\.\d+$/.test(v)&&v!==APPV&&Date.now()-later>6*3600e3)document.getElementById('upd').hidden=false}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});setTimeout(()=>updCheck(1),4000);setInterval(updCheck,30*60e3);
