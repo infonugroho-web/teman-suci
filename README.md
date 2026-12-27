@@ -2,7 +2,7 @@
 
 Pendamping haid dan ibadah untuk muslimah Indonesia.
 
-**Versi 0.5.0 (pra-rilis)**
+**Versi terbaru: lihat `ver.txt`**
 - Pengenalan awal 4 langkah dan layar utama dengan 2 tombol: **Catat haid** dan **Catat gejala**
 - Status harian: boleh sholat, puasa, dan berhubungan suami-istri atau belum, termasuk tahap mandi wajib
 - Perkiraan haid dari rata-rata berbobot 6 siklus terakhir; siklus tak wajar tidak dihitung; ditampilkan sebagai rentang tanggal
