@@ -352,7 +352,7 @@ html[data-mode=terang]{color-scheme:light}html[data-mode=gelap]{color-scheme:dar
 <h2>Yang bisa dilakukan</h2><ul><li>Mencatat haid, nifas, dan flek, lalu melihat status hari ini: boleh sholat dan puasa atau belum, dan kapan harus mandi wajib.</li><li>Memperkirakan haid berikutnya dan masa subur dari riwayat sendiri.</li><li>Menghitung utang puasa Ramadan dan sholat yang perlu diqadha.</li><li>Jadwal dan pengingat sholat, Al-Qur'an per halaman mushaf, doa, serta dzikir pagi dan petang.</li><li>Artikel fikih haid dan kesehatan perempuan.</li></ul>
 <h2>Isi dan rujukan</h2><p>Ketentuan fikih mengikuti mazhab Syafi'i dan telah ditinjau ustadzah. Isi kesehatan telah ditinjau bidan dan dokter. Aplikasi ini tidak menggantikan bimbingan guru maupun pemeriksaan tenaga kesehatan.</p>
 <h2>Privasi</h2><p>Catatan tersimpan di perangkat Anda. Cadangan ke Google Drive milik Anda sendiri hanya aktif bila Anda memilihnya. Teman Suci tidak meminta akses SMS, kontak, atau rekening bank. Kunci PIN bersifat pilihan dan dibuat sendiri di Pengaturan. Selengkapnya di <a href="privasi.html">kebijakan privasi</a>.</p>
-<p>Aktifkan JavaScript di browser untuk memakai aplikasi ini.</p></section></div><p class="appver" id="appver">Teman Suci v0.9.25</p></div>
+<p>Aktifkan JavaScript di browser untuk memakai aplikasi ini.</p></section></div><p class="appver" id="appver">Teman Suci v0.9.26</p></div>
 <nav class="tabs" aria-label="Menu utama"><div>
 <button class="tab" data-tab="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="3.5" r="2" fill="currentColor"/></svg>Hari Ini</button>
 <button class="tab" data-tab="cal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kalender</button>
@@ -376,7 +376,7 @@ const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','S
 const HR=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];
 const fmt=s=>{const d=pd(s);return d.getDate()+' '+BLN[d.getMonth()].slice(0,3)+' '+d.getFullYear()};
 const fs=s=>{const d=pd(s);return d.getDate()+' '+BLN[d.getMonth()].slice(0,3)};
-const T=ds(new Date());
+let T=ds(new Date());
 const HB=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syakban','Ramadan','Syawal','Zulkaidah','Zulhijah'];
 let HF=null;try{HF=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'})}catch(e){}
 /* Koreksi ±1 hari disimpan sebagai riwayat [{f:tanggal mulai berlaku,o:selisih}], supaya koreksi bulan ini tidak menggeser bulan yang sudah lewat. */
@@ -448,6 +448,7 @@ const A=[
 ];
 
 /* ---------- state ---------- */
+function asli(){try{const o=JSON.parse(localStorage.getItem('ts_asli'));return o&&o.v===2&&Array.isArray(o.periods)?o:null}catch(e){return null}}
 function blank(){return {v:2,ob:0,set:{cyc:0,len:0,goal:'pantau',hideIntim:false,pin:''},periods:[],spots:[],ghusl:{},logs:{},paid:{},qadha:[]}}
 function sample(){const s=blank();s.ob=1;s.sample=1;
  s.periods=[{s:addD(T,-91),e:addD(T,-85)},{s:addD(T,-63),e:addD(T,-57)},{s:addD(T,-34),e:addD(T,-28)},{s:addD(T,-6),e:T},{s:'2026-03-03',e:'2026-03-09'}];
@@ -556,7 +557,7 @@ function vToday(){const st=status(),pr=predict(1)[0],s=stats();let lb,bg,sb,cls=
  const hist=cycles().length?`<div class="card"><div class="shd"><h3>Siklusku</h3><button class="link" data-act="hist">Riwayat lengkap</button></div>${insight()}</div>`:'';
  const rec=pickArticles(st);
  return `<div class="top"><div><h1>${greet()}</h1><small>${fmt(T)} · ${esc(hijri())}</small></div><button class="icb" data-act="settings" aria-label="Pengaturan">${IC.gear}</button></div>
- ${S.sample?`<div class="card cta" style="margin-top:6px"><div style="flex:1"><h3>Ini data contoh</h3><p>Coba dulu, lalu mulai dengan data Anda.</p></div><button class="btn pri" data-act="restart">Mulai</button></div>`:''}
+ ${S.sample?`<div class="card cta" style="margin-top:6px"><div style="flex:1"><h3>Ini data contoh</h3><p>${asli()?'Catatan asli Anda aman dan tidak berubah.':'Coba dulu, lalu mulai dengan data Anda.'}</p></div><button class="btn pri" data-act="restart">${asli()?'Kembali':'Mulai'}</button></div>`:''}
  <div class="weekw" id="weekw">${wkOpen?monthMini():`<div class="week">${wk}</div>`}<button class="wkh" data-act="wkT" aria-label="${wkOpen?'Tutup kalender bulan':'Buka kalender bulan'}"><i></i>${wkOpen?'Tutup':'Lihat sebulan'}</button></div>
  <div class="hero">${ring(st)}<div class="disc ${cls}"><div class="lb">${lb}</div><div class="bg">${bg}</div><div class="sb">${sb}</div></div></div>
  <div class="two"><button class="btn pri" data-act="logP">${st.k==='haid'&&st.L.n?'Catat nifas':'Catat haid'}</button><button class="btn" data-act="logS" data-d="${T}">Catat gejala</button></div>
@@ -957,6 +958,11 @@ function vInsight(){const v=visibleA();const cats=[['all','Semua'],['pop','Terpo
 
 function render(){hijSync();applyTheme();document.getElementById('view').innerHTML={today:vToday,cal:vCal,ibadah:vIbadah,stat:vStat,insight:vInsight}[tab]();
  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'))}
+/* Aplikasi sering dilanjutkan dari latar belakang: bila tanggal sudah berganti, perbarui "hari ini" sebelum apa pun dicatat. */
+function dayRoll(){const n=ds(new Date());if(n===T)return false;const o=T;T=n;HSIG='';wkM=null;if(ds(calM).slice(0,7)===o.slice(0,7)){calM=pd(T);calM.setDate(1)}
+ if(!S.ob)ob.d=addD(T,-10);else if(!musOn()&&!shade.classList.contains('on'))render();return true}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')dayRoll()});window.addEventListener('pageshow',dayRoll);setInterval(dayRoll,20e3);
+document.addEventListener('click',e=>{if(dayRoll()&&!shade.classList.contains('on')&&S.ob){e.stopImmediatePropagation();e.preventDefault();toast('Tanggal sudah berganti ke '+fmt(T)+'. Silakan ketuk lagi.',false)}},true);
 function snap(){undo=JSON.stringify(S)}
 function toast(m,u=true){document.getElementById('toastMsg').textContent=m;document.getElementById('undoBtn').hidden=!u;const t=document.getElementById('toast');t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),4500)}
 function commit(m,u=true){S.sample=S.sample&&1;save();render();if(m)toast(m,u)}
@@ -1045,10 +1051,10 @@ function settings(){const s=stats(),sw=on=>`<span class="sw ${on?'on':''}"></spa
   <button class="row" data-act="about">Tentang & rujukan<span>›</span></button>
   <button class="row" data-act="restart">Ulangi pengenalan<span>›</span></button>
   <button class="row" data-act="loadSample">Coba dengan data contoh<span>›</span></button></div>
- <p class="foot">Teman Suci versi 0.9.25</p>`,true)}
+ <p class="foot">Teman Suci versi 0.9.26</p>`,true)}
 /* Google Form anonim "Masukan untuk Teman Suci" (akun nugrohoapps.dev). entry.966463164 = Versi aplikasi, diisi otomatis */
 const FORM_URL='https://docs.google.com/forms/d/e/1FAIpQLSd9H4CBFwWbSSFTBRPiSb2TAXgAAH-24pF4clsE0EH_x3o3Og/viewform',DEV_MAIL='nugrohoapps.dev@gmail.com';
-function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}?usp=pp_url&entry.966463164=${encodeURIComponent(APPV+(typeof VIA==='string'?' · '+VIA:''))}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.9.25')}">Kirim email</a>`)}
+function feedback(){const ab='display:block;text-align:center;text-decoration:none;line-height:24px';open(`<h3>Kirim masukan</h3><p class="sub">Saran, laporan masalah, atau pertanyaan tentang isi aplikasi. Setiap masukan dibaca dan dipakai untuk memperbaiki Teman Suci.</p>${FORM_URL?`<a class="btn w pri" style="${ab}" href="${FORM_URL}?usp=pp_url&entry.966463164=${encodeURIComponent(APPV+(typeof VIA==='string'?' · '+VIA:''))}" target="_blank" rel="noopener">Isi formulir anonim</a><p class="sub" style="margin:6px 0 0">Formulir tidak meminta nama atau email.</p>`:''}<a class="btn w ${FORM_URL?'gh':'pri'}" style="${ab};margin-top:12px" href="mailto:${DEV_MAIL}?subject=${encodeURIComponent('Masukan Teman Suci '+'0.9.26')}">Kirim email</a>`)}
 function stepper(title,key,min,max,def,help){const v=S.set[key]||def;open(`<h3>${title}</h3><p class="sub">${help}</p><div class="step" style="justify-content:center;margin:20px 0"><button data-act="stp" data-v="-1" aria-label="Kurangi">−</button><b id="stv">${v}</b><button data-act="stp" data-v="1" aria-label="Tambah">+</button></div><span hidden id="stk" data-k="${key}" data-min="${min}" data-max="${max}"></span>
  <button class="btn w pri" data-act="stpSave">Simpan</button><button class="btn w gh" style="margin-top:10px" data-act="stpAuto">Hitung otomatis dari catatan</button>`)}
 function report(){const s=stats(),cy=cycles();const txt='Laporan siklus haid (Teman Suci)\nDibuat: '+fmt(T)+'\nHari pertama haid terakhir: '+(lastStart()?fmt(lastStart().s):'-')+'\nRata-rata siklus: '+s.cyc+' hari\nRata-rata lama haid: '+s.len+' hari\nVariasi siklus: '+(s.known?s.vari+' hari':'-')+'\n\nRiwayat:\n'+cy.map(c=>'- '+fmt(c.s)+': haid '+c.len+' hari'+(c.cl?', siklus '+c.cl+' hari':' (berjalan)')).join('\n');
@@ -1068,7 +1074,7 @@ function about(){open(`<div class="shd"><button class="icb" data-act="close" ari
  <div class="card"><h3>Data ibadah</h3><p><b>Al-Qur'an:</b> teks rasm Utsmani dan tajwid dari Quran.com, terjemah Kementerian Agama RI.<br><b>Waktu sholat:</b> dihitung di HP Anda; Subuh 20°, Isya 18°, Ashar mazhab Syafi'i, ihtiyath 2 menit. Untuk sahur, cocokkan batas akhirnya dengan jadwal masjid setempat.<br><b>Kalender Hijriah:</b> Umm al-Qura, bisa selisih satu hari dengan penetapan Kementerian Agama. Bisa disesuaikan di Pengaturan. Ramadan 1446 dan 1447 H memakai penetapan Kementerian Agama.</p></div>
  <div class="card"><h3>Perkiraan siklus</h3><p>Dihitung dari riwayat Anda sendiri dan bukan alat kontrasepsi.</p></div>
  <div class="card"><h3>Murottal</h3><p>Bacaan Syaikh Abdurrahman As-Sudais, imam Masjidil Haram, dari EveryAyah.com.</p></div>
- <p class="foot">Teman Suci versi 0.9.25</p></div>`,true)}
+ <p class="foot">Teman Suci versi 0.9.26</p></div>`,true)}
 /* ===== Cadangan otomatis ke Google Drive milik pengguna (folder tersembunyi appDataFolder, tidak lewat server kita) ===== */
 const GD_CID='492864130100-iev1b2q95jhal4pusj28spqeeli7r1ci.apps.googleusercontent.com',GD_FILE='temansuci-cadangan.json',GD_SCOPE='openid email https://www.googleapis.com/auth/drive.appdata';
 const gdG=k=>{try{return JSON.parse(localStorage.getItem('ts_gd')||'{}')[k]}catch(e){return undefined}};
@@ -1088,23 +1094,23 @@ async function gdApi(path,opt={}){const t=gdTok();if(!t)throw 'tok';
  const r=await fetch('https://www.googleapis.com/'+path,Object.assign({},opt,{headers:Object.assign({Authorization:'Bearer '+t},opt.headers||{})}));
  if(r.status===401){gdS({tok:''});throw 'tok'}if(!r.ok)throw 'http'+r.status;return r}
 async function gdFind(){const j=await (await gdApi('drive/v3/files?spaces=appDataFolder&fields=files(id,modifiedTime)&q='+encodeURIComponent("name='"+GD_FILE+"'"))).json();return (j.files||[])[0]||null}
-async function gdPush(retry){const id=gdG('fid')||'',bd='ts'+Date.now(),meta=id?{}:{name:GD_FILE,parents:['appDataFolder']};
+async function gdPush(retry){if(S.sample)throw 'contoh';const id=gdG('fid')||'',bd='ts'+Date.now(),meta=id?{}:{name:GD_FILE,parents:['appDataFolder']};
  const body=`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify({app:'temansuci',at:Date.now(),data:S})}\r\n--${bd}--`;
  try{const j=await (await gdApi('upload/drive/v3/files'+(id?'/'+id:'')+'?uploadType=multipart&fields=id',{method:id?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body})).json();gdS({fid:j.id,last:Date.now(),dirty:0})}
  catch(e){if(e==='http404'&&!retry){gdS({fid:''});return gdPush(1)}throw e}}
 async function gdPull(id){const o=await (await gdApi('drive/v3/files/'+id+'?alt=media')).json(),d=o&&o.data;
  if(!d||d.v!==2||!Array.isArray(d.periods))throw 'isi';snap();S=d;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}gdS({fid:id,last:Date.now(),dirty:0});close();render();if(typeof natSync==='function')natSync(1);toast('Catatan dipulihkan dari Google Drive.',false)}
-function gdDirty(){try{if(!gdOn())return}catch(e){return}gdS({dirty:1});clearTimeout(gdT);gdT=setTimeout(gdSync,15000)}
-async function gdSync(){if(gdBusy||!gdOn()||!gdG('dirty')||!gdTok()||navigator.onLine===false)return;gdBusy=1;try{await gdPush()}catch(e){}gdBusy=0}
+function gdDirty(){try{if(!gdOn()||S.sample)return}catch(e){return}gdS({dirty:1});clearTimeout(gdT);gdT=setTimeout(gdSync,15000)}
+async function gdSync(){if(S.sample||gdBusy||!gdOn()||!gdG('dirty')||!gdTok()||navigator.onLine===false)return;gdBusy=1;try{await gdPush()}catch(e){}gdBusy=0}
 function gdAskPull(f){if(!gdHas(S))return gdPull(f.id);
  open(`<h3>Ada cadangan di Google Drive</h3><p class="sub">Disimpan ${esc(new Date(f.modifiedTime).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}))}. HP ini juga sudah punya catatan. Pilih yang dipakai.</p>
  <button class="btn w pri" data-act="gdPull" data-v="${esc(f.id)}">Pulihkan dari Google Drive</button><button class="btn w gh" style="margin-top:10px" data-act="gdKeep">Pakai catatan di HP ini</button>
  <p class="sub" style="margin-top:12px">Memulihkan mengganti semua catatan di HP ini. Memakai catatan HP ini menimpa cadangan di Drive.</p>`)}
-async function gdAfter(){try{if(!gdG('email')){const u=await (await gdApi('oauth2/v3/userinfo')).json();gdS({email:u.email})}
+async function gdAfter(){if(S.sample)return;try{if(!gdG('email')){const u=await (await gdApi('oauth2/v3/userinfo')).json();gdS({email:u.email})}
  const f=await gdFind(),act=gdG('after');gdS({fid:f?f.id:'',after:''});
  if(f&&(act==='pull'||!gdG('last')))return gdAskPull(f);
  await gdPush();if(act)toast('Cadangan tersimpan di Google Drive.',false)}catch(e){toast('Belum bisa tersambung ke Google Drive. Coba lagi nanti.',false)}}
-function gdSheet(){const on=gdOn(),last=gdG('last');
+function gdSheet(){if(S.sample){toast('Keluar dari data contoh dulu untuk memakai cadangan.',false);return}const on=gdOn(),last=gdG('last');
  open(on?`<h3>Cadangan Google Drive</h3><p class="sub">Tersambung dengan <b>${esc(gdG('email'))}</b>. Catatan dicadangkan otomatis setiap ada perubahan, ke folder tersembunyi di Google Drive Anda sendiri.</p>
  <div class="card" style="margin:10px 0"><p style="margin:0">Cadangan terakhir: <b>${last?esc(new Date(last).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'})):'belum ada'}</b>${gdG('need')?'<br><span class="sub">Sesi Google berakhir. Ketuk "Cadangkan sekarang" untuk masuk lagi.</span>':''}</p></div>
  <button class="btn w pri" data-act="gdNow">Cadangkan sekarang</button><button class="btn w gh" style="margin-top:10px" data-act="gdRestore">Pulihkan dari Google Drive</button><button class="link" data-act="gdOff">Putuskan sambungan</button>`
@@ -1267,8 +1273,10 @@ document.addEventListener('click',e=>{
  case 'pinOff':S.set.pin='';save();settings();toast('PIN dimatikan.',false);return;
  case 'reset':open('<h3>Hapus semua data?</h3><p class="sub">Semua catatan di perangkat ini akan hilang dan tidak bisa dikembalikan.</p><div class="two"><button class="btn gh" data-act="close">Batal</button><button class="btn pri" data-act="resetOk">Hapus</button></div>');return;
  case 'resetOk':S=blank();save();close();ob.i=0;obRender();return;
- case 'restart':{const keep=S.sample?blank().set:S.set;S=S.sample?blank():S;S.set=keep;S.ob=0;save();close();ob.i=0;obRender();return}
- case 'loadSample':S=sample();save();close();document.getElementById('ob').classList.remove('on');tab='today';render();toast('Data contoh dimuat. Kembali kapan saja lewat Mulai.',false);return;
+ case 'restart':{const as=S.sample&&asli();if(as){S=as;S.ob=1;undo=null;save();try{localStorage.removeItem('ts_asli')}catch(e){}close();tab='today';render();toast('Kembali ke catatan Anda.',false);return}
+  const keep=S.sample?blank().set:S.set;S=S.sample?blank():S;S.set=keep;S.ob=0;save();close();ob.i=0;obRender();return}
+ case 'loadSample':{if(!S.sample){try{if(S.ob||gdHas(S))localStorage.setItem('ts_asli',JSON.stringify(S));else localStorage.removeItem('ts_asli')}catch(e){toast('Memori HP penuh, data contoh tidak dimuat agar catatan Anda aman.',false);return}}
+  const n=sample();n.set={...S.set,cyc:n.set.cyc,len:n.set.len};S=n;undo=null;save();close();document.getElementById('ob').classList.remove('on');tab='today';render();toast(asli()?'Data contoh dimuat. Catatan asli Anda aman.':'Data contoh dimuat. Kembali kapan saja lewat Mulai.',false);return}
  case 'obN':if(ob.i===1){const x=document.getElementById('obD').value;if(x&&x<=T)ob.d=x}ob.i++;obRender();return;
  case 'obB':ob.i=Math.max(0,ob.i-1);obRender();return;
  case 'obS':{const k=b.dataset.k;if(k==='cyc')ob.know=true;if(k==='len')ob.len=Math.min(15,Math.max(1,ob.len+Number(v)));else ob.cyc=Math.min(60,Math.max(ob.len+15,ob.cyc+Number(v)));if(ob.cyc<ob.len+15)ob.cyc=ob.len+15;obRender();return}
@@ -1352,8 +1360,8 @@ render();if(!S.ob)obRender();
 if(GO&&S.ob)setTimeout(()=>{try{if(GO==='haid'){logPeriod()}else if(GO==='quran'){tab='ibadah';ibView='quran';render();const lp=S.q&&(S.q.p||(chOf(S.q.s)||{}).p);if(lp)mGoto(lp)}else if(GO==='sholat'){tab='ibadah';ibView='sholat';render()}}catch(e){}},300);
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 /* Cek versi baru: aplikasi Play sering hanya dilanjutkan dari latar belakang, jadi halaman lama tetap jalan. ver.txt diperbarui tiap rilis. */
-const APPV='0.9.25';let updLast=0;
-async function updCheck(force){if(!force&&Date.now()-updLast<5*60e3)return;updLast=Date.now();
+const APPV='0.9.26';let updLast=0;
+async function updCheck(force){if(!S.ob||!force&&Date.now()-updLast<5*60e3)return;updLast=Date.now();
  try{const v=(await (await fetch('ver.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();let later=0;try{later=+localStorage.getItem('ts_updLater')||0}catch(e){}if(/^\d+\.\d+\.\d+$/.test(v)&&v!==APPV&&Date.now()-later>6*3600e3)document.getElementById('upd').hidden=false}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)updCheck()});setTimeout(()=>updCheck(1),4000);setInterval(updCheck,30*60e3);
 }
