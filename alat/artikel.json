@@ -1,0 +1,128 @@
+{
+ "batas": {
+  "slug": "batas-haid-dan-suci-menurut-mazhab-syafii",
+  "pub": "2026-12-31",
+  "h": "69a2a37fdacf",
+  "mod": "2026-12-31"
+ },
+ "flek": {
+  "slug": "flek-dan-darah-yang-terputus-putus",
+  "pub": "2026-12-31",
+  "h": "dcbd4fc34e3b",
+  "mod": "2026-12-31"
+ },
+ "qadha": {
+  "slug": "kapan-sholat-wajib-diqadha-saat-haid-mulai-atau-berhenti",
+  "pub": "2026-12-31",
+  "h": "854912abcd1a",
+  "mod": "2026-12-31"
+ },
+ "mandi": {
+  "slug": "tata-cara-mandi-wajib-setelah-haid",
+  "pub": "2026-12-31",
+  "h": "9217c3ce29d2",
+  "mod": "2026-12-31"
+ },
+ "isti": {
+  "slug": "istihadhah-darah-lebih-dari-15-hari",
+  "pub": "2026-12-31",
+  "h": "0af99b783695",
+  "mod": "2026-12-31"
+ },
+ "rawatib": {
+  "slug": "sholat-sunnah-rawatib-yang-muakkad-dan-yang-tidak",
+  "pub": "2026-12-31",
+  "h": "5c80d404f25c",
+  "mod": "2026-12-31"
+ },
+ "nifas": {
+  "slug": "nifas-lama-batas-dan-kapan-kembali-sholat",
+  "pub": "2026-12-31",
+  "h": "3c2271f26d24",
+  "mod": "2026-12-31"
+ },
+ "umrohHaid": {
+  "slug": "haid-saat-umrah-atau-haji-apa-yang-tetap-jalan-apa-yang-ditunda",
+  "pub": "2026-12-31",
+  "h": "bb78006e9a37",
+  "mod": "2026-12-31"
+ },
+ "fidyah": {
+  "slug": "fidyah-kapan-cukup-qadha-kapan-ditambah-fidyah",
+  "pub": "2026-12-31",
+  "h": "30fe33910bdb",
+  "mod": "2026-12-31"
+ },
+ "puasa": {
+  "slug": "utang-puasa-ramadan-karena-haid",
+  "pub": "2026-12-31",
+  "h": "e5ba18d47671",
+  "mod": "2026-12-31"
+ },
+ "quranhaid": {
+  "slug": "membaca-al-quran-saat-haid",
+  "pub": "2026-12-31",
+  "h": "9da72d04edd5",
+  "mod": "2026-12-31"
+ },
+ "sunnah": {
+  "slug": "puasa-sunnah-dan-haid",
+  "pub": "2026-12-31",
+  "h": "5da593210a56",
+  "mod": "2026-12-31"
+ },
+ "normal": {
+  "slug": "siklus-haid-normal-itu-berapa-hari",
+  "pub": "2026-12-31",
+  "h": "d79e7e7b6eb8",
+  "mod": "2026-12-31"
+ },
+ "berhenti": {
+  "slug": "haid-tiba-tiba-berhenti-atau-telat",
+  "pub": "2026-12-31",
+  "h": "db2d89637a13",
+  "mod": "2026-12-31"
+ },
+ "nyeri": {
+  "slug": "solusi-praktis-atasi-nyeri-haid",
+  "pub": "2026-12-31",
+  "h": "9f42436e9c9a",
+  "mod": "2026-12-31"
+ },
+ "mood": {
+  "slug": "mood-yang-berubah-menjelang-haid",
+  "pub": "2026-12-31",
+  "h": "3a491f2aaa21",
+  "mod": "2026-12-31"
+ },
+ "masalah": {
+  "slug": "panduan-masalah-haid-kapan-perlu-periksa",
+  "pub": "2026-12-31",
+  "h": "581a8bbe199d",
+  "mod": "2026-12-31"
+ },
+ "keputihan": {
+  "slug": "keputihan-normal-atau-tidak",
+  "pub": "2026-12-31",
+  "h": "277cac1e0a8f",
+  "mod": "2026-12-31"
+ },
+ "jamur": {
+  "slug": "infeksi-jamur-pada-vagina",
+  "pub": "2026-12-31",
+  "h": "4a1f49bdb154",
+  "mod": "2026-12-31"
+ },
+ "gineko": {
+  "slug": "panduan-ke-bidan-atau-dokter-kandungan",
+  "pub": "2026-12-31",
+  "h": "d9d508e0c85c",
+  "mod": "2026-12-31"
+ },
+ "peri": {
+  "slug": "perimenopause-tanda-dan-cara-menghadapinya",
+  "pub": "2026-12-31",
+  "h": "9ea3dc2f4144",
+  "mod": "2026-12-31"
+ }
+}
