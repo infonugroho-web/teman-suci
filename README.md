@@ -19,7 +19,11 @@ Pendamping haid dan ibadah untuk muslimah Indonesia.
 
 Rujukan fikih (mazhab Syafi'i): *Risalatul Mahidh*, *Al-Ibanah wa al-Ifadhah fi Ahkam al-Haidh wa an-Nifas wa al-Istihadhah*, dan *I'anatun Nisa'*. Isi fikih telah ditinjau ustadzah dan isi kesehatan telah ditinjau bidan serta dokter; aplikasi ini tidak menggantikan bimbingan guru maupun pemeriksaan tenaga kesehatan. Prediksi masa subur bukan alat kontrasepsi.
 
-- Aplikasi: https://infonugroho-web.github.io/teman-suci/
-- Kebijakan privasi: https://infonugroho-web.github.io/teman-suci/privasi.html
+- Aplikasi: https://temansuci.id/
+- Kebijakan privasi: https://temansuci.id/privasi.html
 
 Satu file HTML tanpa server; semua data tersimpan di perangkat pengguna. Al-Qur'an dimuat dari Quran.com saat dibuka. Bisa dipasang di layar utama HP lewat menu browser "Tambahkan ke layar utama".
+
+## Hak cipta
+
+© 2026-2027 Nugroho Apps. Semua hak dilindungi. Bukan sumber terbuka; lihat berkas `LICENSE`.
